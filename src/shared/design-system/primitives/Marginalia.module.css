@@ -1,0 +1,7 @@
+.note {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  font: 500 var(--text-marginalia) / 1.2 var(--font-hand);
+  transform: rotate(var(--tilt));
+}

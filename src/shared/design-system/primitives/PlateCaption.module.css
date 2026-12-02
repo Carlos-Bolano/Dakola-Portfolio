@@ -1,0 +1,15 @@
+.caption {
+  display: grid;
+  gap: 2px;
+  padding-top: 12px;
+}
+
+.meta {
+  font: 500 var(--text-caption) / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.title {
+  font: 400 21px / 1.25 var(--font-display);
+}

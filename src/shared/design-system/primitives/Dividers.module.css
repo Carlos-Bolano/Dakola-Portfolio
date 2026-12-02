@@ -1,0 +1,32 @@
+.torn {
+  height: 28px;
+  background: var(--divider-color, currentColor);
+  clip-path: var(--torn);
+}
+
+.flip {
+  transform: scaleY(-1);
+}
+
+/* Approximation: the design sheet has no ink-wash specimen. */
+.wash {
+  height: 18px;
+  background:
+    radial-gradient(
+      ellipse 40% 100% at 18% 50%,
+      var(--divider-color, currentColor),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 35% 80% at 55% 55%,
+      var(--divider-color, currentColor),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 30% 100% at 88% 45%,
+      var(--divider-color, currentColor),
+      transparent
+    );
+  opacity: 0.18;
+  filter: url("#ds-wobble");
+}

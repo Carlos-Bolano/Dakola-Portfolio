@@ -1,0 +1,55 @@
+/* Motion utilities. Reduced motion is handled globally in globals.css. */
+@keyframes ds-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(var(--fade-up-distance));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ds-reveal {
+  from {
+    opacity: 0;
+    transform: scale(var(--reveal-scale-from));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ds-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.ds-fade-up {
+  animation: ds-fade-up var(--duration-fade-up) var(--ease-soft) both;
+}
+
+.ds-reveal {
+  animation: ds-reveal var(--duration-reveal) var(--ease-soft) both;
+}
+
+/* Stagger siblings: set --i (0, 1, 2, ...) on each child. */
+.ds-stagger {
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+.ds-hover-scale {
+  transition: transform var(--duration-hover) var(--ease-standard);
+}
+
+.ds-hover-scale:hover {
+  transform: scale(var(--hover-scale));
+}

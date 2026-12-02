@@ -1,0 +1,7 @@
+.room {
+  background-color: var(--room-bg);
+  color: var(--room-fg);
+  transition:
+    background-color var(--duration-wash) var(--ease-standard),
+    color var(--duration-wash) var(--ease-standard);
+}

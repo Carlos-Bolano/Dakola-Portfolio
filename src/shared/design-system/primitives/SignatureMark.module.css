@@ -1,0 +1,6 @@
+.mark {
+  display: block;
+  width: max-content;
+  font: 500 var(--text-signature) / 1 var(--font-hand);
+  transform: rotate(-5deg);
+}

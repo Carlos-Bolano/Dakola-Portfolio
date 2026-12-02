@@ -1,0 +1,43 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin: 0;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-meta);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  border: 0;
+  padding: 16px 28px;
+  font-size: 12px;
+  /* Hand-cut edge. */
+  clip-path: polygon(1% 6%, 99% 0, 100% 92%, 2% 100%);
+}
+
+/* clip-path would cut the focus ring, so drop it while focused. */
+.primary:focus-visible {
+  clip-path: none;
+}
+
+.quiet {
+  background: transparent;
+  color: inherit;
+  border: 1.5px solid currentColor;
+  padding: 14px 20px;
+  font-size: 11px;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

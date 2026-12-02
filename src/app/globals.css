@@ -1,4 +1,44 @@
-/* Global styles. Design tokens arrive in Phase 1. */
+@import "../shared/design-system/tokens.css";
+@import "../shared/design-system/motion.css";
+
 body {
   margin: 0;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font: 400 var(--text-body) / 1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+/* Paper grain over everything, never intercepting input. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background-image: var(--grain);
+  opacity: 0.04;
+  mix-blend-mode: multiply;
+}
+
+/* The ring sits outside the element, against the surrounding room, so it
+   takes the room's text color, not the element's own (which may match the
+   page, e.g. cream text on the primary button over a cream page). */
+:focus-visible {
+  outline: 2px solid var(--room-fg, var(--color-ink));
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

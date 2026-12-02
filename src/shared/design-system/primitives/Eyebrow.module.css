@@ -1,0 +1,7 @@
+.eyebrow {
+  margin: 0;
+  /* Line height of at least 1.5 so Á É Ñ never clip. */
+  font: 500 var(--text-caption) / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}

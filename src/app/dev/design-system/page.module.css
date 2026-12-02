@@ -1,0 +1,387 @@
+.sheet {
+  --gutter: clamp(20px, 6vw, 112px);
+
+  container-type: inline-size;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font: 400 var(--text-body) / 1.6 var(--font-body);
+  padding: clamp(24px, 5vw, 72px) var(--gutter) 112px;
+  overflow-x: clip;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 72px;
+}
+
+.headerEyebrow {
+  margin-bottom: 12px;
+}
+
+.sheetTitle {
+  margin: 0;
+  font: 300 var(--text-sheet-title) / 1.05 var(--font-display);
+  letter-spacing: var(--tracking-title);
+}
+
+.section {
+  margin-bottom: 72px;
+}
+
+.columns,
+.columnsThree {
+  display: grid;
+  gap: 48px;
+  margin-bottom: 72px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+
+.columnsThree {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.sectionTitle {
+  margin: 0 0 20px;
+}
+
+.sectionTitleSpaced {
+  margin: 48px 0 20px;
+}
+
+/* Colors */
+.swatches {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+}
+
+.swatch {
+  position: relative;
+  box-sizing: border-box;
+  height: 96px;
+  padding: 10px;
+  border: 1px solid var(--color-hairline);
+  font: 400 22px / 1 var(--font-display);
+}
+
+.swatchGrain {
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain);
+  opacity: 0.2;
+  mix-blend-mode: multiply;
+}
+
+.swatchName {
+  margin: 8px 0 0;
+  font-weight: 500;
+}
+
+.mono {
+  margin: 0;
+  font: 400 11px / 1.5 var(--font-mono);
+}
+
+.prose,
+.proseNarrow,
+.proseTight,
+.proseSpaced {
+  margin: 20px 0 0;
+  max-width: 76ch;
+}
+
+.proseNarrow {
+  margin-top: 16px;
+  max-width: 52ch;
+}
+
+.proseTight {
+  margin: 12px 0 24px;
+}
+
+.proseSpaced {
+  margin: 16px 0 8px;
+}
+
+.code {
+  font: 400 13px var(--font-mono);
+}
+
+/* Type */
+.display {
+  margin: 0;
+  font: 300 var(--text-display) / 1.04 var(--font-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.title {
+  margin: 0;
+  font: 400 var(--text-section-title) / 1.08 var(--font-display);
+}
+
+.lead {
+  margin: 0;
+  font: italic 400 var(--text-lead) / 1.4 var(--font-display);
+}
+
+.body {
+  margin: 0;
+  max-width: 44ch;
+}
+
+.spec {
+  margin: 4px 0 20px;
+  font: 400 11px / 1.5 var(--font-mono);
+}
+
+.specTight {
+  margin: 8px 0 0;
+  font: 400 11px / 1.5 var(--font-mono);
+}
+
+/* Hats */
+.hats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.hatItem {
+  text-align: center;
+}
+
+.hatLabel {
+  margin: 4px 0 0;
+  font: 500 10px / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta-tight);
+  text-transform: uppercase;
+}
+
+.tornDemo {
+  margin-top: 0;
+}
+
+.tornBlock {
+  height: 40px;
+  margin-top: -1px;
+  background: var(--color-sage);
+}
+
+/* Buttons and links */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.linkRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.langRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  font: 500 11px / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta);
+}
+
+.lang {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.langItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.langButton {
+  position: relative;
+  padding: 14px 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+.langUnderline {
+  position: absolute;
+  left: 5px;
+  bottom: 8px;
+  width: calc(100% - 10px);
+  height: 6px;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path var(--duration-underline) var(--ease-out);
+}
+
+.langButton[aria-pressed="true"] .langUnderline,
+.langButton:hover .langUnderline {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Forms */
+.studioPanel {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-hairline);
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--color-hairline);
+  font: 500 11px / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta-tight);
+}
+
+.tab,
+.tabOn {
+  padding: 10px 12px;
+}
+
+.tabOn {
+  margin-bottom: -1px;
+  border-bottom: 2px solid var(--color-ink);
+}
+
+.status {
+  letter-spacing: var(--tracking-meta-tight);
+}
+
+.dashed {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px dashed var(--color-ink);
+  font-size: 14px;
+}
+
+.fallbackNote {
+  width: fit-content;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px dashed currentColor;
+  font: 500 11px / 1.6 var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.publicFields {
+  display: grid;
+  gap: 24px;
+  max-width: 360px;
+}
+
+/* Plate, spacing, motion */
+.plate {
+  max-width: 280px;
+}
+
+.spacing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.spaceItem {
+  text-align: center;
+}
+
+.spaceBar {
+  background: var(--color-burnt-orange);
+}
+
+.spaceLabel {
+  font: 400 10px / 1.8 var(--font-mono);
+}
+
+.motion {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+}
+
+.motionRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.motionValue {
+  margin: 0;
+  text-align: right;
+  font: 400 12px / 1.7 var(--font-mono);
+}
+
+.placeholders {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+
+/* Night blue notes */
+.nightEdge {
+  margin: 0 calc(-1 * var(--gutter)) -1px;
+}
+
+.night {
+  margin: 0 calc(-1 * var(--gutter)) -112px;
+  padding: 72px var(--gutter) 112px;
+  background: var(--color-night-blue);
+  color: var(--color-cream);
+}
+
+.nightTitle {
+  margin: 0 0 40px;
+  font: 400 var(--text-section-title) / 1.08 var(--font-display);
+}
+
+.notes {
+  display: grid;
+  gap: 40px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+.noteTitle {
+  margin: 0 0 12px;
+}
+
+.noteList {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.noteItem {
+  display: flex;
+  gap: 10px;
+}
+
+.bullet {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 5px;
+  color: var(--color-firefly);
+}
