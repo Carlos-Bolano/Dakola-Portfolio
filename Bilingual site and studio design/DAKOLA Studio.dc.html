@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DAKOLA Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500&display=swap">
+<style>
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+body{margin:0;background:#DDD3BF}
+a{color:inherit}a:hover{color:inherit}
+:focus-visible{outline:2px solid #C4672F;outline-offset:2px}
+span[lang=es]{display:none}[data-lang=es] span[lang=es]{display:inline}[data-lang=es] span[lang=en]{display:none}
+@keyframes pulse{from{background:#E8D15A}to{background:transparent}}
+</style>
+</helmet>
+<div data-lang="{{ lang }}" style="min-height:100vh">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="s-hat" viewBox="0 0 24 24"><path d="M12 4 L18.6 19.4 Q12.2 21.6 5.2 19.6 Z"></path><circle cx="12" cy="3.4" r="1.9"></circle></symbol></svg>
+<div style="container-type:inline-size;max-width:{{ frameW }};margin:0 auto;min-height:100vh;background:#F1E8D6;color:#38291F;font:400 15px/1.55 'DM Sans',sans-serif;display:flex;flex-wrap:wrap;align-items:stretch">
+
+<sc-if value="{{ is.login }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Studio login" style="flex:1 1 100%;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;background:#1C2430">
+  <form onSubmit="{{ signIn }}" style="width:100%;max-width:380px;background:#F1E8D6;padding:40px 32px;box-sizing:border-box;display:grid;gap:20px">
+    <div><p style="font:italic 400 28px/1 'Fraunces',serif;margin:0 0 6px">Dakola</p><h1 style="font:500 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.16em;margin:0">DAKOLA STUDIO</h1></div>
+    <label style="display:grid;gap:6px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase"><span><span lang="en">Email</span><span lang="es">Correo electrónico</span></span><input type="email" autocomplete="username" defaultValue="hello@dakola.studio" style="width:100%;box-sizing:border-box;padding:12px;background:#FBF6EA;border:1px solid #9C8E78;color:#38291F;font:400 16px/1.4 'DM Sans',sans-serif;border-radius:2px"></label>
+    <label style="display:grid;gap:6px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase"><span><span lang="en">Password</span><span lang="es">Contraseña</span></span><input type="password" autocomplete="current-password" defaultValue="········" style="width:100%;box-sizing:border-box;padding:12px;background:#FBF6EA;border:1px solid #9C8E78;color:#38291F;font:400 16px/1.4 'DM Sans',sans-serif;border-radius:2px"></label>
+    <button type="submit" style="background:#38291F;color:#F1E8D6;border:0;padding:15px 20px;font:500 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-radius:2px"><span lang="en">Sign in</span><span lang="es">Entrar</span></button>
+    <div style="display:flex;gap:4px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em"><sc-for list="{{ langs }}" as="l" hint-placeholder-count="2"><button type="button" onClick="{{ l.set }}" aria-pressed="{{ l.active }}" style="background:none;border:0;border-bottom:2px solid {{ l.line }};color:inherit;font:inherit;letter-spacing:inherit;padding:10px 8px;cursor:pointer">{{ l.code }}</button></sc-for></div>
+  </form>
+</div>
+</sc-if>
+
+<sc-if value="{{ app }}" hint-placeholder-val="{{ true }}">
+<aside style="flex:{{ sideFlex }};background:#1C2430;color:#F1E8D6;padding:{{ sidePad }};box-sizing:border-box;display:flex;flex-direction:{{ sideDir }};gap:{{ sideGap }};align-items:{{ sideAlign }};overflow-x:auto">
+  <div style="flex:none"><p style="font:italic 400 24px/1 'Fraunces',serif;margin:0">Dakola</p><p style="font:500 10px/1.5 'IBM Plex Mono',monospace;letter-spacing:.16em;margin:4px 0 0">STUDIO</p></div>
+  <nav style="display:flex;flex-direction:{{ sideDir }};gap:2px;flex:1 0 auto">
+    <sc-for list="{{ nav }}" as="n" hint-placeholder-count="5">
+      <a href="#" onClick="{{ n.go }}" aria-current="{{ n.cur }}" style="display:flex;align-items:center;gap:8px;text-decoration:none;padding:12px 10px;white-space:nowrap;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;background:{{ n.bg }};border-radius:2px;transition:background .15s" style-hover="background:#2A3443">{{ n.label }}</a>
+    </sc-for>
+  </nav>
+  <div style="flex:none;display:flex;flex-direction:{{ sideDir }};gap:4px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase">
+    <div style="display:flex;gap:2px"><sc-for list="{{ langs }}" as="l" hint-placeholder-count="2"><button onClick="{{ l.set }}" aria-pressed="{{ l.active }}" style="background:none;border:0;border-bottom:2px solid {{ l.lineDark }};color:inherit;font:inherit;letter-spacing:inherit;padding:10px;cursor:pointer">{{ l.code }}</button></sc-for></div>
+    <a href="DAKOLA Site.dc.html" style="padding:10px;text-decoration:none;white-space:nowrap"><span lang="en">View site ↗</span><span lang="es">Ver el sitio ↗</span></a>
+    <a href="#" onClick="{{ signOut }}" style="padding:10px;text-decoration:none;white-space:nowrap"><span lang="en">Sign out</span><span lang="es">Salir</span></a>
+  </div>
+</aside>
+
+<main style="flex:1 1 0;min-width:min(100%,320px);padding:clamp(20px,4cqw,48px);box-sizing:border-box">
+
+<sc-if value="{{ is.dashboard }}" hint-placeholder-val="{{ true }}">
+<div data-screen-label="Dashboard" style="display:grid;gap:40px">
+  <div><p style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px">{{ today }}</p><h1 style="font:400 clamp(28px,4cqw,40px)/1.1 'Fraunces',serif;margin:0"><span lang="en">Good morning, Dakola</span><span lang="es">Buenos días, Dakola</span></h1></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1px;background:#C9BCA3;border:1px solid #C9BCA3">
+    <sc-for list="{{ stats }}" as="s" hint-placeholder-count="3"><div style="background:#F1E8D6;padding:20px"><p style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;margin:0">{{ s.k }}</p><p style="font:400 40px/1.1 'Fraunces',serif;margin:8px 0 0">{{ s.v }}</p></div></sc-for>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:40px">
+    <section><h2 style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;margin:0 0 16px"><span lang="en">Recent work</span><span lang="es">Trabajo reciente</span></h2>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px"><sc-for list="{{ recent }}" as="r" hint-placeholder-count="4"><a href="#" onClick="{{ go.edit }}" style="text-decoration:none"><div style="aspect-ratio:3 / 4;background:{{ r.color }};position:relative"><div style="position:absolute;inset:0;background-image:var(--grain);opacity:.22;mix-blend-mode:multiply"></div></div><span style="display:block;font-size:13px;line-height:1.3;margin-top:6px">{{ r.title }}</span></a></sc-for></div>
+    </section>
+    <section><h2 style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;margin:0 0 16px"><span lang="en">Top work</span><span lang="es">Lo más visto</span></h2>
+      <ol style="list-style:none;margin:0;padding:0"><sc-for list="{{ top }}" as="r" hint-placeholder-count="4"><li style="display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;padding:10px 0;border-bottom:1px solid #C9BCA3"><span style="font:400 17px/1.3 'Fraunces',serif">{{ r.title }}</span><span style="font:400 12px/1.6 'IBM Plex Mono',monospace">{{ r.meta }}</span></li></sc-for></ol>
+    </section>
+  </div>
+  <section><h2 style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;margin:0 0 16px"><span lang="en">Recent activity</span><span lang="es">Actividad reciente</span></h2>
+    <ul style="list-style:none;margin:0;padding:0;display:grid;gap:8px"><sc-for list="{{ activity }}" as="t" hint-placeholder-count="4"><li style="display:flex;gap:10px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;flex:none;margin-top:4px;fill:#C4672F"><use href="#s-hat"></use></svg>{{ t }}</li></sc-for></ul>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.artworks }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Illustrations">
+  <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-bottom:28px"><h1 style="font:400 clamp(28px,4cqw,40px)/1.1 'Fraunces',serif;margin:0"><span lang="en">Illustrations</span><span lang="es">Ilustraciones</span></h1><button onClick="{{ go.edit }}" style="background:#38291F;color:#F1E8D6;border:0;padding:13px 20px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:2px"><span lang="en">+ Add new artwork</span><span lang="es">+ Agregar nueva obra</span></button></div>
+  <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;gap:16px;padding:0 0 10px;border-bottom:1px solid #38291F;font:500 10px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase">
+      <span style="flex:0 0 44px"></span><span style="flex:1 1 180px"><span lang="en">Title</span><span lang="es">Título</span></span><span style="flex:0 0 160px"><span lang="en">Collection</span><span lang="es">Colección</span></span><span style="flex:0 0 48px"><span lang="en">Year</span><span lang="es">Año</span></span><span style="flex:0 0 150px"><span lang="en">Status</span><span lang="es">Estado</span></span><span style="flex:0 0 64px;text-align:right"><span lang="en">Views</span><span lang="es">Vistas</span></span><span style="flex:0 0 84px;text-align:right"><span lang="en">Downloads</span><span lang="es">Descargas</span></span><span style="flex:0 0 190px"></span>
+    </div>
+  </sc-if>
+  <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+    <div style="display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:12px 0;border-bottom:1px solid #C9BCA3">
+      <span aria-hidden="true" style="flex:0 0 44px;height:56px;background:{{ r.color }};position:relative"><span style="position:absolute;inset:0;background-image:var(--grain);opacity:.22;mix-blend-mode:multiply"></span></span>
+      <span style="flex:1 1 180px;min-width:0"><span style="display:block;font:400 18px/1.25 'Fraunces',serif">{{ r.title }}</span><span style="font:400 11px/1.5 'IBM Plex Mono',monospace">{{ r.no }}</span></span>
+      <span style="flex:0 0 160px">{{ r.col }}</span>
+      <span style="flex:0 0 48px;font:400 12px/1.5 'IBM Plex Mono',monospace">{{ r.year }}</span>
+      <span style="flex:0 0 150px;font:500 10px/1.6 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase"><span style="display:inline-block;padding:2px 7px;background:{{ r.sbg }};color:{{ r.sfg }}">{{ r.status }}</span><span style="display:block;margin-top:3px">{{ r.tr }}</span></span>
+      <span style="flex:{{ numFlex }} 64px;text-align:{{ numAlign }};font:400 12px/1.5 'IBM Plex Mono',monospace">{{ r.views }}</span>
+      <span style="flex:{{ numFlex }} 84px;text-align:{{ numAlign }};font:400 12px/1.5 'IBM Plex Mono',monospace">{{ r.dl }}</span>
+      <span style="flex:0 0 190px;display:flex;gap:2px;font:500 10px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase">
+        <a href="#" onClick="{{ go.edit }}" style="padding:12px 8px"><span lang="en">Edit</span><span lang="es">Editar</span></a><a href="DAKOLA Site.dc.html" style="padding:12px 8px"><span lang="en">View</span><span lang="es">Ver</span></a><button style="background:none;border:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:#8A3A1A;padding:12px 8px;cursor:pointer;text-decoration:underline"><span lang="en">Delete</span><span lang="es">Eliminar</span></button>
+      </span>
+    </div>
+  </sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.collections }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Collection management">
+  <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-bottom:28px"><h1 style="font:400 clamp(28px,4cqw,40px)/1.1 'Fraunces',serif;margin:0"><span lang="en">Collections</span><span lang="es">Colecciones</span></h1><button style="background:#38291F;color:#F1E8D6;border:0;padding:13px 20px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:2px"><span lang="en">+ New collection</span><span lang="es">+ Nueva colección</span></button></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px;align-items:start">
+    <ol style="list-style:none;margin:0;padding:0;border-top:1px solid #38291F">
+      <sc-for list="{{ cols }}" as="c" hint-placeholder-count="6">
+        <li style="display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 6px;border-bottom:1px solid #C9BCA3;background:{{ c.bg }}">
+          <span style="display:flex;flex-direction:column"><button onClick="{{ c.up }}" aria-label="{{ c.upLabel }}" style="background:none;border:0;color:inherit;cursor:pointer;width:32px;height:22px;font-size:12px">▲</button><button onClick="{{ c.down }}" aria-label="{{ c.downLabel }}" style="background:none;border:0;color:inherit;cursor:pointer;width:32px;height:22px;font-size:12px">▼</button></span>
+          <span aria-hidden="true" style="flex:0 0 40px;height:40px;background:{{ c.color }}"></span>
+          <button onClick="{{ c.pick }}" style="flex:1 1 140px;min-width:0;text-align:left;background:none;border:0;color:inherit;cursor:pointer;padding:6px 0"><span style="display:block;font:400 18px/1.25 'Fraunces',serif">{{ c.name }}</span><span style="font:400 11px/1.5 'IBM Plex Mono',monospace">{{ c.meta }}</span></button>
+          <label style="display:flex;align-items:center;gap:8px;min-height:44px;font:500 10px/1.5 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase">{{ c.pubLabel }}<button role="switch" aria-checked="{{ c.on }}" onClick="{{ c.flip }}" style="width:44px;height:26px;border-radius:13px;border:0;background:{{ c.tbg }};position:relative;cursor:pointer;transition:background .2s"><span style="position:absolute;top:3px;left:{{ c.tx }};width:20px;height:20px;border-radius:50%;background:#F1E8D6;transition:left .2s"></span></button></label>
+        </li>
+      </sc-for>
+    </ol>
+    <form onSubmit="{{ save }}" style="display:grid;gap:18px;background:#FBF6EA;padding:24px;border:1px solid #C9BCA3">
+      <h2 style="font:400 24px/1.2 'Fraunces',serif;margin:0">{{ sel.name }}</h2>
+      <div role="tablist" style="display:flex;gap:4px;border-bottom:1px solid #C9BCA3"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{ t.active }}" onClick="{{ t.set }}" style="background:none;border:0;border-bottom:2px solid {{ t.line }};margin-bottom:-1px;color:inherit;padding:10px 12px;cursor:pointer;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em">{{ t.label }}</button></sc-for></div>
+      <label style="display:grid;gap:6px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase"><span><span lang="en">Collection name</span><span lang="es">Nombre de la colección</span> · {{ flCode }}</span><input value="{{ sel.nameL }}" readOnly style="width:100%;box-sizing:border-box;padding:11px 12px;background:#F1E8D6;border:1px solid #9C8E78;color:#38291F;font:400 15px/1.4 'DM Sans',sans-serif;border-radius:2px"></label>
+      <label style="display:grid;gap:6px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase"><span><span lang="en">Description</span><span lang="es">Descripción</span> · {{ flCode }}</span><textarea rows="3" value="{{ sel.descL }}" readOnly style="width:100%;box-sizing:border-box;padding:11px 12px;background:#F1E8D6;border:1px solid #9C8E78;color:#38291F;font:400 15px/1.4 'DM Sans',sans-serif;border-radius:2px;resize:vertical"></textarea></label>
+      <div style="display:flex;flex-wrap:wrap;gap:18px">
+        <div style="display:grid;gap:6px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase"><span><span lang="en">Cover artwork</span><span lang="es">Obra de portada</span></span><button type="button" style="width:96px;height:120px;background:{{ sel.color }};border:0;cursor:pointer;color:#38291F;font:inherit;letter-spacing:inherit;display:grid;place-items:end start;padding:6px"><span style="background:#F1E8D6;padding:2px 6px"><span lang="en">Change</span><span lang="es">Cambiar</span></span></button></div>
+        <label style="display:grid;gap:6px;align-content:start;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase"><span><span lang="en">Display order</span><span lang="es">Orden</span></span><input value="{{ sel.order }}" readOnly style="width:80px;box-sizing:border-box;padding:11px 12px;background:#F1E8D6;border:1px solid #9C8E78;color:#38291F;font:400 15px/1.4 'DM Sans',sans-serif;border-radius:2px"></label>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button type="submit" style="background:#38291F;color:#F1E8D6;border:0;padding:13px 20px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:2px"><span lang="en">Save</span><span lang="es">Guardar</span></button><button type="button" style="background:none;border:0;color:#8A3A1A;text-decoration:underline;padding:13px 8px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer"><span lang="en">Delete collection</span><span lang="es">Eliminar colección</span></button><sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}"><span role="status" style="padding:4px 8px;animation:pulse .8s ease-out both;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase">✓ <span lang="en">Saved</span><span lang="es">Guardado</span></span></sc-if></div>
+    </form>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.edit }}" hint-placeholder-val="{{ false }}">
+<form data-screen-label="Artwork edit" onSubmit="{{ save }}">
+  <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-bottom:28px">
+    <div><a href="#" onClick="{{ go.artworks }}" style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;display:inline-block;padding:8px 0"><span lang="en">← Illustrations</span><span lang="es">← Ilustraciones</span></a><h1 style="font:400 clamp(28px,4cqw,40px)/1.1 'Fraunces',serif;margin:0">{{ editTitle }}</h1><p style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;margin:8px 0 0">{{ trStatus }}</p></div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+      <sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}"><span role="status" style="padding:4px 8px;animation:pulse .8s ease-out both;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase">✓ <span lang="en">Saved</span><span lang="es">Guardado</span></span></sc-if>
+      <div role="radiogroup" style="display:flex;border:1px solid #38291F;border-radius:2px"><sc-for list="{{ vis }}" as="v" hint-placeholder-count="2"><button type="button" role="radio" aria-checked="{{ v.on }}" onClick="{{ v.set }}" style="background:{{ v.bg }};color:{{ v.fg }};border:0;padding:12px 14px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer">{{ v.label }}</button></sc-for></div>
+      <button type="submit" style="background:#38291F;color:#F1E8D6;border:0;padding:13px 20px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:2px"><span lang="en">Save</span><span lang="es">Guardar</span></button>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px;align-items:start">
+    <section style="display:grid;gap:18px;background:#FBF6EA;padding:24px;border:1px solid #C9BCA3">
+      <div><h2 style="font:400 22px/1.2 'Fraunces',serif;margin:0 0 4px"><span lang="en">Words</span><span lang="es">Palabras</span></h2><p style="margin:0;font-size:14px"><span lang="en">Write in whichever language comes first. Nothing here is required.</span><span lang="es">Escribe en el idioma que te salga primero. Nada de esto es obligatorio.</span></p></div>
+      <div role="tablist" style="display:flex;gap:4px;border-bottom:1px solid #C9BCA3"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2"><button type="button" role="tab" aria-selected="{{ t.active }}" onClick="{{ t.set }}" style="background:none;border:0;border-bottom:2px solid {{ t.line }};margin-bottom:-1px;color:inherit;padding:10px 12px;cursor:pointer;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em">{{ t.label }}</button></sc-for></div>
+      <sc-for list="{{ words }}" as="f" hint-placeholder-count="7">
+        <label style="display:grid;gap:6px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase"><span>{{ f.label }} · {{ flCode }}</span>
+          <sc-if value="{{ f.single }}" hint-placeholder-val="{{ true }}"><input name="{{ f.k }}" value="{{ f.val }}" onChange="{{ setField }}" placeholder="{{ f.ph }}" style="width:100%;box-sizing:border-box;padding:11px 12px;background:#F1E8D6;border:1px solid #9C8E78;color:#38291F;font:400 15px/1.4 'DM Sans',sans-serif;border-radius:2px"></sc-if>
+          <sc-if value="{{ f.multi }}" hint-placeholder-val="{{ false }}"><textarea name="{{ f.k }}" rows="3" value="{{ f.val }}" onChange="{{ setField }}" placeholder="{{ f.ph }}" style="width:100%;box-sizing:border-box;padding:11px 12px;background:#F1E8D6;border:1px solid #9C8E78;color:#38291F;font:400 15px/1.5 'DM Sans',sans-serif;border-radius:2px;resize:vertical"></textarea></sc-if>
+        </label>
+      </sc-for>
+      <label style="display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px"><input type="checkbox" checked="{{ sharedSlug }}" onChange="{{ flipSlug }}" style="width:18px;height:18px;accent-color:#2F5D5E"><span><span lang="en">Use the same slug for both languages</span><span lang="es">Usar el mismo slug en ambos idiomas</span></span></label>
+      <sc-if value="{{ esMissing }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:10px 12px;border:1px dashed #38291F;font-size:14px"><span lang="en">Spanish isn't finished. Until it is, visitors reading in Spanish will see the English text with a small note.</span><span lang="es">Falta terminar el español. Mientras tanto, quien lea en español verá el texto en inglés con una nota pequeña.</span></p></sc-if>
+    </section>
+    <div style="display:grid;gap:40px">
+      <section style="display:grid;gap:18px">
+        <h2 style="font:400 22px/1.2 'Fraunces',serif;margin:0"><span lang="en">Facts</span><span lang="es">Datos</span></h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:18px"><sc-for list="{{ facts }}" as="f" hint-placeholder-count="6"><label style="display:grid;gap:6px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase"><span>{{ f.label }}</span><input defaultValue="{{ f.val }}" style="width:100%;box-sizing:border-box;padding:11px 12px;background:#FBF6EA;border:1px solid #9C8E78;color:#38291F;font:400 15px/1.4 'DM Sans',sans-serif;border-radius:2px"></label></sc-for></div>
+      </section>
+      <section style="display:grid;gap:18px">
+        <h2 style="font:400 22px/1.2 'Fraunces',serif;margin:0"><span lang="en">Pictures</span><span lang="es">Imágenes</span></h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px"><sc-for list="{{ uploads }}" as="u" hint-placeholder-count="4"><button type="button" style="min-height:112px;background:transparent;border:1.5px dashed #9C8E78;color:inherit;cursor:pointer;padding:12px;text-align:left;display:grid;align-content:space-between;border-radius:2px" style-hover="background:#FBF6EA"><span style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase">{{ u.label }}</span><span style="font-size:13px">{{ u.hint }}</span></button></sc-for></div>
+      </section>
+      <section style="display:grid;gap:4px">
+        <h2 style="font:400 22px/1.2 'Fraunces',serif;margin:0 0 8px"><span lang="en">What the page shows</span><span lang="es">Lo que muestra la página</span></h2>
+        <sc-for list="{{ toggles }}" as="t" hint-placeholder-count="4"><label style="display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px;border-bottom:1px solid #C9BCA3;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase">{{ t.label }}<button type="button" role="switch" aria-checked="{{ t.on }}" onClick="{{ t.flip }}" style="flex:none;width:44px;height:26px;border-radius:13px;border:0;background:{{ t.tbg }};position:relative;cursor:pointer;transition:background .2s"><span style="position:absolute;top:3px;left:{{ t.tx }};width:20px;height:20px;border-radius:50%;background:#F1E8D6;transition:left .2s"></span></button></label></sc-for>
+      </section>
+    </div>
+  </div>
+</form>
+</sc-if>
+
+<sc-if value="{{ is.analytics }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Analytics" style="display:grid;gap:40px">
+  <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center"><h1 style="font:400 clamp(28px,4cqw,40px)/1.1 'Fraunces',serif;margin:0"><span lang="en">Who's been visiting</span><span lang="es">Quién ha pasado por aquí</span></h1>
+    <div role="radiogroup" style="display:flex;border:1px solid #38291F;border-radius:2px"><sc-for list="{{ ranges }}" as="v" hint-placeholder-count="3"><button role="radio" aria-checked="{{ v.on }}" onClick="{{ v.set }}" style="background:{{ v.bg }};color:{{ v.fg }};border:0;padding:12px 14px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer">{{ v.label }}</button></sc-for></div></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1px;background:#C9BCA3;border:1px solid #C9BCA3">
+    <sc-for list="{{ aStats }}" as="s" hint-placeholder-count="3"><div style="background:#F1E8D6;padding:20px"><p style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;margin:0">{{ s.k }}</p><p style="font:400 clamp(26px,3.4cqw,40px)/1.15 'Fraunces',serif;margin:8px 0 0">{{ s.v }}</p></div></sc-for>
+  </div>
+  <section><h2 style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;margin:0 0 16px"><span lang="en">Views over time</span><span lang="es">Vistas en el tiempo</span></h2>
+    <svg viewBox="0 0 600 160" preserveAspectRatio="none" role="img" aria-label="{{ trendAlt }}" style="display:block;width:100%;height:180px;background:#FBF6EA;border-bottom:1px solid #38291F"><polygon points="{{ trendArea }}" fill="#A9C3CB"></polygon><polyline points="{{ trend }}" fill="none" stroke="#2F5D5E" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"></polyline></svg>
+  </section>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:40px">
+    <sc-for list="{{ charts }}" as="ch" hint-placeholder-count="2"><section><h2 style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;margin:0 0 16px">{{ ch.title }}</h2>
+      <ol style="list-style:none;margin:0;padding:0;display:grid;gap:12px"><sc-for list="{{ ch.items }}" as="b" hint-placeholder-count="4"><li><div style="display:flex;justify-content:space-between;gap:12px"><span>{{ b.title }}</span><span style="font:400 12px/1.8 'IBM Plex Mono',monospace">{{ b.n }}</span></div><div style="height:10px;background:#E4D9C2;margin-top:4px"><div style="height:100%;width:{{ b.w }};background:{{ ch.color }};transition:width .25s"></div></div></li></sc-for></ol>
+    </section></sc-for>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.settings }}" hint-placeholder-val="{{ false }}">
+<form data-screen-label="Settings" onSubmit="{{ save }}" style="display:grid;gap:40px;max-width:760px">
+  <h1 style="font:400 clamp(28px,4cqw,40px)/1.1 'Fraunces',serif;margin:0"><span lang="en">Settings</span><span lang="es">Ajustes</span></h1>
+  <sc-for list="{{ settings }}" as="g" hint-placeholder-count="3">
+    <section style="display:grid;gap:18px"><h2 style="font:400 22px/1.2 'Fraunces',serif;margin:0;padding-bottom:8px;border-bottom:1px solid #C9BCA3">{{ g.title }}</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px"><sc-for list="{{ g.fields }}" as="f" hint-placeholder-count="3"><label style="display:grid;gap:6px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase"><span>{{ f.label }}</span><input defaultValue="{{ f.val }}" style="width:100%;box-sizing:border-box;padding:11px 12px;background:#FBF6EA;border:1px solid #9C8E78;color:#38291F;font:400 15px/1.4 'DM Sans',sans-serif;border-radius:2px"></label></sc-for></div>
+    </section>
+  </sc-for>
+  <section style="display:grid;gap:18px"><h2 style="font:400 22px/1.2 'Fraunces',serif;margin:0;padding-bottom:8px;border-bottom:1px solid #C9BCA3"><span lang="en">Language</span><span lang="es">Idioma</span></h2>
+    <label style="display:grid;gap:6px;max-width:320px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase"><span><span lang="en">Default language of the site</span><span lang="es">Idioma predeterminado del sitio</span></span><select defaultValue="en" style="width:100%;box-sizing:border-box;padding:11px 12px;background:#FBF6EA;border:1px solid #9C8E78;color:#38291F;font:400 15px/1.4 'DM Sans',sans-serif;border-radius:2px"><option value="en">English</option><option value="es">Español</option></select></label>
+    <p style="margin:0;font-size:14px;max-width:60ch"><span lang="en">Visitors see their browser's language first. They can always switch, and the site remembers.</span><span lang="es">Cada visitante ve primero el idioma de su navegador. Siempre puede cambiarlo, y el sitio lo recuerda.</span></p>
+  </section>
+  <div style="display:flex;gap:12px;align-items:center"><button type="submit" style="background:#38291F;color:#F1E8D6;border:0;padding:13px 20px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:2px"><span lang="en">Save settings</span><span lang="es">Guardar ajustes</span></button><sc-if value="{{ saved }}" hint-placeholder-val="{{ false }}"><span role="status" style="padding:4px 8px;animation:pulse .8s ease-out both;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase">✓ <span lang="en">Saved</span><span lang="es">Guardado</span></span></sc-if></div>
+</form>
+</sc-if>
+
+</main>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;en&quot;,&quot;es&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;'auto'|'en'|'es'&quot;,&quot;section&quot;:&quot;View&quot;},&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;desktop&quot;,&quot;mobile&quot;],&quot;default&quot;:&quot;auto&quot;,&quot;tsType&quot;:&quot;'auto'|'desktop'|'mobile'&quot;,&quot;section&quot;:&quot;View&quot;},&quot;page&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;login&quot;,&quot;dashboard&quot;,&quot;artworks&quot;,&quot;collections&quot;,&quot;edit&quot;,&quot;analytics&quot;,&quot;settings&quot;],&quot;default&quot;:&quot;dashboard&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;View&quot;}}">
+const C={petrol:'#2F5D5E',mustard:'#D3A238',orange:'#C4672F',sage:'#B9C4A3',sky:'#A9C3CB',plum:'#5B3B5A',moss:'#6E7A52'};
+const ART=[
+[14,'The Frog Who Dressed Up','La rana que se arregló',0,2025,'mustard',1,0,2140,512],
+[19,'The Garden','El jardín',1,2025,'sage',1,1,1284,342],
+[17,'The Diver and the Fish Hood','El buzo y su capucha de pez',3,2025,'petrol',1,1,1102,268],
+[18,'October 22','22 de octubre',2,2024,'plum',1,1,986,301],
+[15,'Ghost in Overalls','Fantasma en overol',2,2025,'orange',1,1,874,190],
+[20,'Firefly Hour','La hora de las luciérnagas',4,2024,'petrol',1,1,640,122],
+[24,'Pumpkin Nap','Siesta de calabaza',4,2025,'plum',1,0,412,0],
+[26,'Untitled (tall witch)','Sin título (bruja alta)',2,2026,'moss',0,0,0,0]];
+const COLS=[['Creatures with Hats','Criaturas con sombrero','Everyone here dressed up. Nobody will say what for.','Aquí todos se arreglaron. Nadie dice para qué.','mustard',2],['Misty Forest','Bosque de niebla','Ferns, fog, and the ones who only come out when it is quiet.','Helechos, niebla y los que solo salen cuando hay silencio.','petrol',2],['October Things','Cosas de octubre','Pumpkins, small witches, and the 22nd in particular.','Calabazas, brujas pequeñas y el día 22 en particular.','orange',3],['Small People','Gente pequeña','Long limbs, small faces, somewhere else to be.','Piernas largas, caras pequeñas y otro lugar a donde ir.','sky',3],['Night Lights','Luces de noche','Fireflies and whoever is still awake to count them.','Luciérnagas y quien siga despierto para contarlas.','plum',2],['Sketchbook','Cuaderno','Unfinished thoughts, kept anyway.','Ideas sin terminar, guardadas de todos modos.','sage',9]];
+const TREND={'7':[120,160,150,210,190,240,214],'30':[90,120,110,150,170,160,210,190,230,260,240,300,280,310],all:[20,40,35,60,90,80,120,150,140,190,230,210,260,300,340,320,380]};
+const TOT={'7':[1284,96],'30':[5920,412],all:[48210,3105]};
+const PAGES=['login','dashboard','artworks','collections','edit','analytics','settings'];
+
+class Component extends DCLogic {
+  state={page:null,lang:null,fl:'en',range:'30',saved:false,vis:'draft',sharedSlug:true,sel:0,w:typeof window!=='undefined'?window.innerWidth:1200,
+    tg:{process:true,inspiration:true,note:false,downloads:true}, order:[0,1,2,3,4,5], pub:[true,true,true,true,true,false],
+    form:{en:{title:'The Frog Who Dressed Up',slug:'the-frog-who-dressed-up',desc:'A small resident, dressed for something important.',story:'I found this one on a Tuesday, at the edge of a page I had meant to leave empty.',insp:'A bow tie in a shop window. Three days of rain.',note:'I repainted the hat four times.',alt:'A frog wearing a party hat and bow tie on a flat mustard background.'},
+          es:{title:'La rana que se arregló',slug:'',desc:'',story:'',insp:'',note:'',alt:''}}};
+  componentDidMount(){ this.onR=()=>this.setState({w:window.innerWidth}); window.addEventListener('resize',this.onR); }
+  componentWillUnmount(){ window.removeEventListener('resize',this.onR); clearTimeout(this.t); }
+  componentDidUpdate(pp){ if(pp.page!==this.props.page) this.setState({page:this.props.page}); if(pp.lang!==this.props.lang) this.setState({lang:null}); }
+  renderVals(){
+    const s=this.state, pl=this.props.lang;
+    let lang=s.lang||(pl==='en'||pl==='es'?pl:null); if(!lang){ try{lang=localStorage.getItem('dakola-lang');}catch(e){} } if(lang!=='es') lang='en';
+    const es=lang==='es', L=(a,b)=>es?b:a, page=s.page||this.props.page||'dashboard';
+    const d=this.props.device||'auto', mob=d==='mobile'||(d==='auto'&&s.w<820), wide=!mob&&s.w>=1300;
+    const nf=n=>n.toLocaleString(es?'es-MX':'en-US');
+    const go={}, is={}; PAGES.forEach(p=>{ go[p]=e=>{e&&e.preventDefault&&e.preventDefault(); this.setState({page:p,saved:false}); window.scrollTo(0,0);}; is[p]=page===p; });
+    const setLang=l=>()=>{ try{localStorage.setItem('dakola-lang',l);}catch(e){} this.setState({lang:l}); };
+    const save=e=>{ e.preventDefault(); this.setState({saved:false},()=>this.setState({saved:true})); clearTimeout(this.t); this.t=setTimeout(()=>this.setState({saved:false}),2400); };
+    const F=s.form[s.fl], esDone=!!(s.form.es.title&&s.form.es.story&&s.form.es.desc);
+    const navDef=[['dashboard','Dashboard','Inicio'],['artworks','Illustrations','Ilustraciones'],['collections','Collections','Colecciones'],['analytics','Analytics','Visitas'],['settings','Settings','Ajustes']];
+    const act=page==='edit'?'artworks':page;
+    const seg=(on)=>({bg:on?'#38291F':'transparent',fg:on?'#F1E8D6':'#38291F'});
+    const sw=on=>({on,tbg:on?'#2F5D5E':'#8E8272',tx:on?'21px':'3px'});
+    const pts=TREND[s.range], mx=Math.max.apply(null,pts), line=pts.map((v,i)=>(i*600/(pts.length-1)).toFixed(0)+','+(150-v/mx*130).toFixed(0)).join(' ');
+    const scale={'7':.06,'30':.28,all:1}[s.range];
+    const bars=(k)=>{ const list=ART.filter(a=>a[k]>0).sort((a,b)=>b[k]-a[k]).slice(0,4), m=list[0][k]; return list.map(a=>({title:L(a[1],a[2]),n:nf(Math.round(a[k]*scale*3)),w:(a[k]/m*100)+'%'})); };
+    const W=[['title','Title','Título',0,'',''],['slug','Slug','Slug',0,'the-frog…','la-rana…'],['desc','Description','Descripción',1,'One quiet line','Una línea tranquila'],['story','Story','Historia',1,'Two or three short paragraphs','Dos o tres párrafos cortos'],['insp','Inspiration','Inspiración',1,'The little things behind it','Las pequeñas cosas detrás'],['note','Artist note','Nota de la artista',1,'In your own voice','Con tu propia voz'],['alt','Image alt text','Texto alternativo de la imagen',0,'What someone would see','Lo que alguien vería']];
+    const ci=s.order[s.sel]!==undefined?s.sel:0, selC=COLS[s.order[ci]];
+    return { lang, frameW:d==='mobile'?'390px':'100%', isDesktop:wide, is, go, app:page!=='login',
+      sideFlex:mob?'1 1 100%':'0 0 216px', sidePad:mob?'10px 16px':'28px 14px', sideDir:mob?'row':'column', sideGap:mob?'16px':'32px', sideAlign:mob?'center':'stretch',
+      numFlex:wide?'0 0':'0 0 auto', numAlign:wide?'right':'left',
+      signIn:go.dashboard, signOut:go.login,
+      nav:navDef.map(n=>({label:L(n[1],n[2]),go:go[n[0]],bg:act===n[0]?'#2F3B4D':'transparent',cur:act===n[0]?'page':undefined})),
+      langs:['en','es'].map(l=>({code:l.toUpperCase(),active:lang===l,set:setLang(l),line:lang===l?'#38291F':'transparent',lineDark:lang===l?'#F1E8D6':'transparent'})),
+      today:L('Thursday · November 26','Jueves · 26 de noviembre'),
+      stats:[[L('Total illustrations','Total de ilustraciones'),'25'],[L('Total views','Total de vistas'),nf(48210)],[L('Total downloads','Total de descargas'),nf(3105)]].map(x=>({k:x[0],v:x[1]})),
+      recent:ART.slice(0,4).map(a=>({title:L(a[1],a[2]),color:C[a[5]]})),
+      top:ART.slice(0,4).map(a=>({title:L(a[1],a[2]),meta:nf(a[8])+' '+L('views','vistas')+' · '+nf(a[9])+' '+L('downloads','descargas')})),
+      activity:es?['El jardín — 1,284 vistas — 342 descargas','Publicaste «Fantasma en overol» hace 2 días','«Siesta de calabaza» aún no tiene español','Nueva colección en borrador: Cuaderno']:['The Garden — 1,284 views — 342 downloads','You published “Ghost in Overalls” 2 days ago','“Pumpkin Nap” is still missing Spanish','New draft collection: Sketchbook'],
+      rows:ART.map(a=>({title:L(a[1],a[2]),no:'Nº '+String(a[0]).padStart(3,'0'),col:L(COLS[a[3]][0],COLS[a[3]][1]),year:a[4],color:C[a[5]],
+        status:a[6]?L('Published','Publicada'):L('Draft','Borrador'),sbg:a[6]?'#2F5D5E':'#E4D9C2',sfg:a[6]?'#F1E8D6':'#38291F',tr:'EN ✓ · ES '+(a[7]?'✓':L('draft','borrador')),
+        views:wide?nf(a[8]):nf(a[8])+' '+L('views','vistas'),dl:wide?nf(a[9]):nf(a[9])+' '+L('downloads','descargas')})),
+      cols:s.order.map((id,i)=>{ const c=COLS[id], mv=dx=>()=>{ const o=s.order.slice(), j=i+dx; if(j<0||j>=o.length) return; const t=o[i]; o[i]=o[j]; o[j]=t; this.setState({order:o,sel:j}); };
+        return Object.assign({name:L(c[0],c[1]),meta:String(i+1).padStart(2,'0')+' · '+c[5]+' '+L('artworks','obras'),color:C[c[4]],bg:i===ci?'#FBF6EA':'transparent',
+          up:mv(-1),down:mv(1),upLabel:L('Move up','Subir'),downLabel:L('Move down','Bajar'),pick:()=>this.setState({sel:i}),pubLabel:s.pub[id]?L('Published','Publicada'):L('Hidden','Oculta'),
+          flip:()=>{const p=s.pub.slice(); p[id]=!p[id]; this.setState({pub:p});}},sw(s.pub[id])); }),
+      sel:{name:L(selC[0],selC[1]),nameL:s.fl==='es'?selC[1]:selC[0],descL:s.fl==='es'?selC[3]:selC[2],color:C[selC[4]],order:ci+1},
+      tabs:['en','es'].map(l=>({active:s.fl===l,set:()=>this.setState({fl:l}),line:s.fl===l?'#38291F':'transparent',label:l.toUpperCase()+(l==='en'||esDone||page!=='edit'?' ✓':' · '+L('draft','borrador'))})),
+      flCode:s.fl.toUpperCase(), saved:s.saved, save,
+      editTitle:s.form[lang].title||s.form.en.title, trStatus:'EN ✓ · ES '+(esDone?'✓':L('draft','borrador')), esMissing:!esDone,
+      vis:[['draft','Draft','Borrador'],['published','Published','Publicada']].map(v=>Object.assign({label:L(v[1],v[2]),on:s.vis===v[0],set:()=>this.setState({vis:v[0]})},seg(s.vis===v[0]))),
+      words:W.map(f=>({k:f[0],label:L(f[1],f[2]),single:!f[3],multi:!!f[3],val:F[f[0]],ph:s.fl==='es'?f[5]:f[4]})),
+      setField:e=>{ const k=e.target.name, v=e.target.value, form=Object.assign({},s.form); form[s.fl]=Object.assign({},form[s.fl],{[k]:v}); this.setState({form}); },
+      sharedSlug:s.sharedSlug, flipSlug:()=>this.setState({sharedSlug:!s.sharedSlug}),
+      facts:[[L('Year','Año'),'2025'],[L('Collection','Colección'),L('Creatures with Hats','Criaturas con sombrero')],[L('Category','Categoría'),L('Character design','Diseño de personajes')],[L('Medium','Técnica'),'Gouache'],[L('Tools','Herramientas'),L('Brushes, pencil','Pinceles, lápiz')],[L('Dimensions','Dimensiones'),'21 × 29.7 cm']].map(x=>({label:x[0],val:x[1]})),
+      uploads:[[L('Main artwork','Obra principal'),L('1 picture · web size, never the original','1 imagen · tamaño web, nunca el original')],[L('Process images','Imágenes del proceso'),L('4 added · drag to reorder','4 agregadas · arrastra para ordenar')],[L('Detail images','Imágenes de detalle'),L('Drop crops here','Suelta aquí los recortes')],[L('Downloads','Descargas'),L('Phone · desktop · printable','Celular · escritorio · para imprimir')]].map(x=>({label:x[0],hint:x[1]})),
+      toggles:[['process','Show process','Mostrar el proceso'],['inspiration','Show inspiration','Mostrar la inspiración'],['note','Show artist note','Mostrar la nota de la artista'],['downloads','Enable downloads','Permitir descargas']].map(t=>Object.assign({label:L(t[1],t[2]),flip:()=>this.setState({tg:Object.assign({},s.tg,{[t[0]]:!s.tg[t[0]]})})},sw(s.tg[t[0]]))),
+      ranges:[['7','7 days','7 días'],['30','30 days','30 días'],['all','All time','Todo']].map(r=>Object.assign({label:L(r[1],r[2]),on:s.range===r[0],set:()=>this.setState({range:r[0]})},seg(s.range===r[0]))),
+      aStats:[[L('Views','Vistas'),nf(TOT[s.range][0])],[L('Downloads','Descargas'),nf(TOT[s.range][1])],[L('Top artwork','La más vista'),L(ART[0][1],ART[0][2])]].map(x=>({k:x[0],v:x[1]})),
+      trend:line, trendArea:'0,160 '+line+' 600,160', trendAlt:L('Views are rising steadily over this period','Las vistas suben de forma constante en este periodo'),
+      charts:[{title:L('Most viewed','Las más vistas'),color:'#2F5D5E',items:bars(8)},{title:L('Most downloaded','Las más descargadas'),color:'#C4672F',items:bars(9)}],
+      settings:[{title:L('Artist profile','Perfil de la artista'),fields:[[L('Name','Nombre'),'DAKOLA'],[L('Tagline · EN','Lema · EN'),'Illustrator & Visual Storyteller'],[L('Tagline · ES','Lema · ES'),'Ilustradora y narradora visual'],['Instagram','@DAKOLA__']]},
+        {title:L('Contact','Contacto'),fields:[[L('Sign-in email','Correo de acceso'),'hello@dakola.studio'],[L('Contact email shown · EN','Correo de contacto visible · EN'),'hello@dakola.studio'],[L('Contact email shown · ES','Correo de contacto visible · ES'),'hola@dakola.studio']]},
+        {title:L('Website details','Datos del sitio'),fields:[[L('Site title · EN','Título del sitio · EN'),'DAKOLA — A field guide to small residents'],[L('Site title · ES','Título del sitio · ES'),'DAKOLA — Guía de campo de pequeños residentes'],[L('Description · EN','Descripción · EN'),'Little worlds painted in gouache.'],[L('Description · ES','Descripción · ES'),'Pequeños mundos pintados con gouache.']]}].map(g=>({title:g.title,fields:g.fields.map(f=>({label:f[0],val:f[1]}))})) };
+  }
+}
+</script>
+</body>
+</html>

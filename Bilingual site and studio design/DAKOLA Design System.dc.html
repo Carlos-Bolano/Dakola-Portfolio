@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DAKOLA — Design system</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500&display=swap">
+<style>
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+--torn:polygon(0 100%,0 55%,4% 30%,9% 62%,15% 22%,22% 50%,28% 18%,35% 58%,41% 28%,48% 52%,55% 15%,62% 48%,68% 25%,75% 60%,81% 20%,88% 46%,94% 24%,100% 52%,100% 100%)}
+body{margin:0;background:#F1E8D6}
+a{color:inherit}a:hover{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+</style>
+</helmet>
+<div style="container-type:inline-size;background:#F1E8D6;color:#38291F;font:400 16px/1.6 'DM Sans',sans-serif;padding:clamp(24px,5cqw,72px) clamp(20px,6cqw,112px) 112px">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" result="t"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="t" scale="1.1"></feDisplacementMap></filter>
+  <symbol id="h-party" viewBox="0 0 24 24"><path d="M12 4 L18.6 19.4 Q12.2 21.6 5.2 19.6 Z"></path><circle cx="12" cy="3.4" r="1.9"></circle></symbol>
+  <symbol id="h-cap" viewBox="0 0 24 24"><path d="M4 16 Q4.5 7.5 12 7.2 Q18 7.4 18.6 15.6 L22.5 16.4 Q22 18.6 18 18 L4.2 17.6 Z"></path></symbol>
+  <symbol id="h-witch" viewBox="0 0 24 24"><path d="M12.6 2 Q11 9 16.2 15.8 L22.4 17.6 Q12 22 1.6 17.8 L7.6 15.8 Q9.4 8 12.6 2 Z"></path></symbol>
+  <symbol id="h-bucket" viewBox="0 0 24 24"><path d="M7.4 6.4 Q12 5 16.8 6.6 L18.4 14.2 L22 17.4 Q12 20.6 2 17.2 L5.8 14 Z"></path></symbol>
+  <symbol id="h-scarf" viewBox="0 0 24 24"><path d="M12 4 Q19.4 4.6 19.8 13 Q19 16 17.8 19.6 L15.6 15.4 Q12 13 8.2 15.6 Q6 17.8 5.4 20 Q3.4 12 5.2 8.4 Q7.6 4.2 12 4 Z"></path></symbol>
+  <symbol id="uline" viewBox="0 0 100 8" preserveAspectRatio="none"><path d="M2 5 Q18 1.5 34 4.5 T66 4 T98 3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></symbol>
+</svg>
+
+<header style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end;margin-bottom:72px">
+  <div><p style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px">Design system · EN / ES</p><h1 style="font:300 clamp(34px,5cqw,64px)/1.05 'Fraunces',serif;letter-spacing:-.015em;margin:0">The Field Guide to Small Residents</h1></div>
+  <nav style="display:flex;gap:20px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase"><a href="DAKOLA Site.dc.html" style="padding:12px 0">Public site →</a><a href="DAKOLA Studio.dc.html" style="padding:12px 0">Studio →</a></nav>
+</header>
+
+<section style="margin-bottom:72px">
+  <h2 style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;margin:0 0 20px">01 · Color &amp; room theming</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px">
+    <sc-for list="{{ colors }}" as="c" hint-placeholder-count="12"><div><div style="height:96px;background:{{ c.hex }};color:{{ c.fg }};border:1px solid #C9BCA3;padding:10px;box-sizing:border-box;font:400 22px/1 'Fraunces',serif;position:relative">Aa ñ<div style="position:absolute;inset:0;background-image:var(--grain);opacity:.2;mix-blend-mode:multiply"></div></div><p style="margin:8px 0 0;font-weight:500">{{ c.name }}</p><p style="margin:0;font:400 11px/1.5 'IBM Plex Mono',monospace">{{ c.hex }} · {{ c.note }}</p></div></sc-for>
+  </div>
+  <p style="max-width:76ch;margin:20px 0 0">Each artwork and collection stores one room token. The page sets <code style="font:400 13px 'IBM Plex Mono',monospace">--room</code> and <code style="font:400 13px 'IBM Plex Mono',monospace">--fg</code>; background and text wash over 400ms. Text is cream on Petrol, Plum and Deep Moss; ink on Sage, Sky, Mustard, Cream; deep ink #1E130C on Burnt Orange (4.6:1). Plain Moss #6E7A52 is for artwork blocks only — text-bearing rooms use Deep Moss. Sparks never carry text.</p>
+</section>
+
+<section style="margin-bottom:72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:48px">
+  <div>
+    <h2 style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;margin:0 0 20px">02 · Type scale</h2>
+    <p style="font:300 clamp(40px,6cqw,72px)/1.04 'Fraunces',serif;letter-spacing:-.02em;margin:0">Pequeños mundos</p><p style="font:400 11px/1.5 'IBM Plex Mono',monospace;margin:4px 0 20px">Display · Fraunces 300 · 40–88 · −0.02em</p>
+    <p style="font:400 clamp(30px,4cqw,48px)/1.08 'Fraunces',serif;margin:0">¿Hacemos algo juntos?</p><p style="font:400 11px/1.5 'IBM Plex Mono',monospace;margin:4px 0 20px">Section title · Fraunces 400 · 30–56 · sentence case, never uppercase</p>
+    <p style="font:italic 400 24px/1.4 'Fraunces',serif;margin:0">“It kept looking too sure of itself.”</p><p style="font:400 11px/1.5 'IBM Plex Mono',monospace;margin:4px 0 20px">Quote / lead · Fraunces italic · 22–30</p>
+    <p style="margin:0;max-width:44ch">Body · DM Sans 400 · 17/1.6. Á É Í Ó Ú Ñ Ü ¿ ¡ á é í ó ú ñ ü — pingüino, niño, ¿dónde?</p><p style="font:400 11px/1.5 'IBM Plex Mono',monospace;margin:4px 0 20px">Body · DM Sans · 15–19</p>
+    <p style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;margin:0">Nº 014 · Colección · Más pequeños mundos →</p><p style="font:400 11px/1.5 'IBM Plex Mono',monospace;margin:4px 0 20px">Caption · IBM Plex Mono 500 · 11 · +0.14em · uppercase · line-height ≥1.5 so Á É Ñ never clip</p>
+    <p style="font:500 28px/1.2 'Caveat',cursive;margin:0;transform:rotate(-3deg);width:max-content">este es tímido → · ¡míralo!</p><p style="font:400 11px/1.5 'IBM Plex Mono',monospace;margin:8px 0 0">Marginalia &amp; signature only · Caveat 500 · 24–56 · ±3–6° · max 2 per screen</p>
+  </div>
+  <div>
+    <h2 style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;margin:0 0 20px">03 · Hat motif set</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:24px;margin-bottom:24px">
+      <sc-for list="{{ hats }}" as="h" hint-placeholder-count="5"><div style="text-align:center"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:64px;height:64px;fill:#38291F;filter:url(#wob)"><use href="{{ h.id }}"></use></svg><p style="font:500 10px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;margin:4px 0 0">{{ h.name }}</p></div></sc-for>
+    </div>
+    <p style="max-width:52ch;margin:0 0 32px">Uses: bullet markers · active-nav hat · favicon · loading state · “new” marker · silhouette on placeholders. Wobble comes from a turbulence displacement filter. Never placed over real artwork.</p>
+    <h2 style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;margin:0 0 20px">04 · Signature, marginalia, torn edge</h2>
+    <p aria-label="Dakola" style="font:500 56px/1 'Caveat',cursive;transform:rotate(-5deg);margin:0 0 24px;width:max-content">Dakola</p>
+    <div style="height:28px;background:#B9C4A3;clip-path:var(--torn)"></div><div style="height:40px;background:#B9C4A3;margin-top:-1px"></div>
+    <p style="margin:12px 0 0">Dividers are hand-cut edges (clip-path), never straight rules. Paper grain overlay ≈4–5%, multiply.</p>
+  </div>
+</section>
+
+<section style="margin-bottom:72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:48px">
+  <div>
+    <h2 style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;margin:0 0 20px">05 · Buttons &amp; links</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:20px">
+      <a href="#" style="display:inline-block;background:#38291F;color:#F1E8D6;text-decoration:none;padding:16px 28px;font:500 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;clip-path:polygon(1% 6%,99% 0,100% 92%,2% 100%)">Get in touch</a>
+      <a href="#" style="display:inline-block;background:#38291F;color:#F1E8D6;text-decoration:none;padding:16px 28px;font:500 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;clip-path:polygon(1% 6%,99% 0,100% 92%,2% 100%)">Enviar mensaje</a>
+      <a href="#" style="border:1.5px solid currentColor;text-decoration:none;padding:14px 20px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase">↓ Fondo para celular</a>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:24px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase">
+      <a href="#" style="padding:12px 0">Sigue el proceso →</a>
+      <span style="position:relative;padding:14px 2px">Colecciones<svg viewBox="0 0 24 24" aria-hidden="true" style="position:absolute;top:-4px;left:50%;margin-left:-8px;width:16px;height:16px;fill:currentColor;filter:url(#wob)"><use href="#h-party"></use></svg><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;bottom:8px;width:100%;height:6px"><use href="#uline"></use></svg></span>
+    </div>
+    <p style="margin:16px 0 0;max-width:52ch">Buttons size to content with 28px side padding — never fixed widths, so the longer Spanish label always fits. Minimum hit area 44px.</p>
+
+    <h2 style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;margin:48px 0 20px">06 · Language toggle</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:40px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em">
+      <div style="display:flex;align-items:center;gap:2px"><span style="position:relative;padding:14px 8px">EN<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:5px;bottom:8px;width:calc(100% - 10px);height:6px"><use href="#uline"></use></svg></span>/<span style="padding:14px 8px">ES</span></div>
+      <div style="display:flex;align-items:center;gap:2px"><span style="padding:14px 8px">EN</span>/<span style="position:relative;padding:14px 8px">ES<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:5px;bottom:8px;width:calc(100% - 10px);height:6px"><use href="#uline"></use></svg></span></div>
+    </div>
+    <p style="margin:8px 0 0;max-width:52ch">Top nav on desktop; inside the menu and in the footer on mobile. Two buttons with aria-pressed; the underline draws in over 250ms.</p>
+  </div>
+  <div>
+    <h2 style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;margin:0 0 20px">07 · Forms · EN/ES tabs · missing translation</h2>
+    <div style="display:grid;gap:16px;background:#FBF6EA;border:1px solid #C9BCA3;padding:20px">
+      <div style="display:flex;gap:4px;border-bottom:1px solid #C9BCA3;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em"><span style="border-bottom:2px solid #38291F;margin-bottom:-1px;padding:10px 12px">EN ✓</span><span style="padding:10px 12px">ES · draft</span></div>
+      <label style="display:grid;gap:6px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase">Title · EN<input defaultValue="The Frog Who Dressed Up" style="padding:11px 12px;background:#F1E8D6;border:1px solid #9C8E78;color:#38291F;font:400 15px/1.4 'DM Sans',sans-serif;border-radius:2px"></label>
+      <p style="margin:0;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em">EN ✓ · ES draft</p>
+      <p style="margin:0;padding:10px 12px;border:1px dashed #38291F;font-size:14px">Studio: “Spanish isn't finished. Visitors reading in Spanish will see the English text with a small note.”</p>
+    </div>
+    <p style="margin:16px 0 8px">Public fallback note (shown above the borrowed text, which keeps its own <code style="font:400 13px 'IBM Plex Mono',monospace">lang</code> attribute):</p>
+    <p style="margin:0;font:500 11px/1.6 'IBM Plex Mono',monospace;letter-spacing:.08em;border:1px dashed currentColor;padding:8px 12px;width:fit-content">Esta historia aún no está traducida · la dejo en inglés por ahora</p>
+    <p style="margin:24px 0 8px">Public form field (underline only):</p>
+    <label style="display:grid;gap:8px;font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;max-width:360px">Correo electrónico<input style="background:transparent;border:0;border-bottom:1.5px solid currentColor;color:inherit;padding:12px 0;font:400 18px/1.4 'DM Sans',sans-serif;border-radius:0"></label>
+  </div>
+</section>
+
+<section style="margin-bottom:72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:48px">
+  <div>
+    <h2 style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;margin:0 0 20px">08 · Specimen plate</h2>
+    <div style="max-width:280px"><dc-import name="Plate" a="{{ sample }}" mode="show" hint-size="280px,460px"></dc-import></div>
+    <p style="margin:16px 0 0;max-width:44ch">Placeholder block (room color + grain + hat silhouette + cream paper tag) · plate number · common name · habitat. Ratios: 3:4, 1:1, 4:3, 2:3. Hover: scale 1.02 / 400ms.</p>
+  </div>
+  <div>
+    <h2 style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;margin:0 0 20px">09 · Spacing &amp; shape</h2>
+    <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;margin-bottom:8px"><sc-for list="{{ space }}" as="s" hint-placeholder-count="10"><div style="text-align:center"><div style="width:{{ s.w }};height:{{ s.px }};background:#C4672F"></div><span style="font:400 10px/1.8 'IBM Plex Mono',monospace">{{ s.n }}</span></div></sc-for></div>
+    <p style="margin:0;max-width:44ch">No rounded cards, no shadows, no heavy borders. Small elements get hand-cut polygon edges. Studio allows 2px radius and 1px hairlines.</p>
+  </div>
+  <div>
+    <h2 style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;margin:0 0 20px">10 · Motion</h2>
+    <dl style="margin:0;display:grid;gap:10px"><sc-for list="{{ motion }}" as="m" hint-placeholder-count="9"><div style="display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #C9BCA3;padding-bottom:8px"><dt>{{ m.k }}</dt><dd style="margin:0;text-align:right;font:400 12px/1.7 'IBM Plex Mono',monospace">{{ m.v }}</dd></div></sc-for></dl>
+  </div>
+</section>
+
+<div aria-hidden="true" style="height:28px;background:#1C2430;clip-path:var(--torn);margin:0 calc(-1 * clamp(20px,6cqw,112px)) -1px"></div>
+<section style="background:#1C2430;color:#F1E8D6;margin:0 calc(-1 * clamp(20px,6cqw,112px)) -112px;padding:72px clamp(20px,6cqw,112px) 112px">
+  <h2 style="font:400 clamp(30px,4cqw,48px)/1.08 'Fraunces',serif;margin:0 0 40px">Notes for the build · Next.js + TypeScript + Supabase + i18n</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px">
+    <sc-for list="{{ notes }}" as="n" hint-placeholder-count="6"><div><h3 style="font:500 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px">{{ n.title }}</h3><ul style="margin:0;padding:0;list-style:none;display:grid;gap:10px"><sc-for list="{{ n.items }}" as="i" hint-placeholder-count="4"><li style="display:flex;gap:10px"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px;height:14px;flex:none;margin-top:5px;fill:#E8D15A"><use href="#h-party"></use></svg><span>{{ i }}</span></li></sc-for></ul></div></sc-for>
+  </div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals(){
+    const c=(name,hex,note,dark)=>({name,hex,note,fg:dark?'#F1E8D6':'#38291F'});
+    return {
+      colors:[c('Cream / parchment','#F1E8D6','base'),c('Ink','#38291F','text',1),c('Petrol','#2F5D5E','room · cream text',1),c('Mustard','#D3A238','room · ink text'),c('Burnt orange','#C4672F','room · deep ink'),c('Sage','#B9C4A3','room · ink text'),c('Dusty sky','#A9C3CB','room · ink text'),c('Plum','#5B3B5A','room · cream text',1),c('Moss','#6E7A52','blocks only',1),c('Deep moss','#4F5A3A','room · cream text',1),c('Coral','#D97C6B','spark'),c('Firefly','#E8D15A','spark'),c('Night blue','#1C2430','studio only',1)],
+      hats:[['party','Party hat'],['cap','Flat cap'],['witch','Witch hat'],['bucket','Bucket hat'],['scarf','Headscarf']].map(h=>({id:'#h-'+h[0],name:h[1]})),
+      space:[4,8,12,16,24,32,48,72,112,160].map(n=>({n,px:n+'px',w:n<16?'16px':'24px'})),
+      sample:{no:'Nº 014',year:2025,title:'La rana que se arregló',habitat:'Criaturas con sombrero',label:'Obra · Nº 014 · vertical',color:'#D3A238',ratio:'3 / 4',hat:'#h-party',alt:'Sample plate'},
+      motion:[['Room color wash','400ms ease'],['Fade-up on enter','12–16px · 500–650ms'],['Stagger','80–120ms'],['Scroll reveal (once)','scale .97 → 1'],['Plate hover','scale 1.02 · 400ms + caption'],['Underline draw','250ms left → right'],['Previous / next','24px cross-fade · 450ms'],['Sketchbook tilt','fixed ±1–2°'],['Studio','150–250ms, no decoration'],['Cursor (desktop)','dot + blur trail · ✦ over art']].map(m=>({k:m[0],v:m[1]})),
+      notes:[
+        {title:'Routing & language',items:['App Router with a [locale] segment: /en/… and /es/…; /studio sits outside it and reads its own UI-language preference.','Middleware: saved cookie first, then Accept-Language, then the Studio default. The toggle rewrites the path and updates the cookie.','Localized slugs: /en/artwork/the-frog-who-dressed-up ↔ /es/obra/la-rana-que-se-arreglo, with hreflang alternates.','UI strings in typed dictionaries (en.ts / es.ts) — a missing key fails the build.']},
+        {title:'Data model (Supabase)',items:['artworks: id, plate_no, year, room, ratio, collection_id, category, medium, tools, dimensions, status, show_process, show_inspiration, show_artist_note, downloads_enabled.','artwork_translations: artwork_id, locale, title, slug, description, story, inspiration, artist_note, alt — one row per language.','collections + collection_translations (name, description), with display_order, cover_artwork_id, published.','images (kind: main | process | detail, sort), downloads (kind: phone | desktop | print), events (views, downloads), settings.']},
+        {title:'Fallback rule',items:['Resolve each field per locale; if empty, borrow the other language and return a flag.','When the flag is set, show the discreet note and mark the borrowed text with its real lang attribute for screen readers.','Studio status: a language is ✓ when title, description and story are filled; otherwise “draft”.']},
+        {title:'Access & files',items:['Supabase Auth with email + password, sign-ups disabled, one artist account.','Row-level security: public read only where status = published; all writes need the artist session.','Storage: originals stay in a private bucket. Only web-sized derivatives and the chosen wallpapers / printables are public.']},
+        {title:'Theming & type',items:['Room token → CSS variables on the layout; transition background-color and color 400ms.','Keep a contrast table per room (see section 01) as a typed map so text color is never chosen by hand.','next/font with latin + latin-ext subsets for Fraunces, DM Sans, IBM Plex Mono and Caveat.','Container query units keep type fluid; Spanish runs 20–30% longer, so no fixed-width labels or truncation.']},
+        {title:'Motion & care',items:['View Transitions for the collection → artwork expansion and the page-turn previous / next.','Honor prefers-reduced-motion everywhere; custom cursor only for fine pointers.','Alt text is required to publish in at least one language; decorative hats are aria-hidden.','Count views server-side, de-duplicated per session; no third-party trackers.']}]
+    };
+  }
+}
+</script>
+</body>
+</html>
