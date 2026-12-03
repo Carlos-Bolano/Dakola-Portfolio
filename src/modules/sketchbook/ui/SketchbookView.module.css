@@ -54,6 +54,12 @@
   padding: 10px 10px 12px;
   background: var(--color-paper);
   transform: rotate(var(--rot));
+  transition: transform var(--duration-hover) var(--ease-standard);
+}
+
+/* The tilt stays fixed; a hover only lifts the sheet a little. */
+.card:hover {
+  transform: rotate(var(--rot)) scale(var(--hover-scale));
 }
 
 .tape {

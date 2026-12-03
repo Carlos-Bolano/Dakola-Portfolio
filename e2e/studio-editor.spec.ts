@@ -310,6 +310,23 @@ test("create, translate, publish, edit, reorder, toggle and unpublish an artwork
       /storage\/v1\/object\/[^"' ]*originals/,
     );
 
+    // Published content reaches the sitemap and gets its own card made from
+    // the derivative; only the English slug exists so far.
+    const sitemapPaths = async () =>
+      [
+        ...(await (await visitor.request.get("/sitemap.xml")).text()).matchAll(
+          /<loc>([^<]+)<\/loc>/g,
+        ),
+      ].map((m) => new URL(m[1]!).pathname);
+    await expect.poll(sitemapPaths).toContain(`/en/artwork/${slugEn}`);
+    expect(await sitemapPaths()).not.toContain(`/es/obra/${slugEs}`);
+    const cardUrl = await visitor
+      .locator('meta[property="og:image"]')
+      .getAttribute("content");
+    const card = await visitor.request.get(new URL(cardUrl!).pathname);
+    expect(card.status()).toBe(200);
+    expect(card.headers()["content-type"]).toBe("image/png");
+
     // --- Spanish, with its own slug ---------------------------------------
     await page.getByRole("tab", { name: /^ES/ }).click();
     await expect(
@@ -508,6 +525,8 @@ test("create, translate, publish, edit, reorder, toggle and unpublish an artwork
         NOT_FOUND,
       );
     }
+    await expect.poll(sitemapPaths).not.toContain(`/en/artwork/${slugEn}`);
+    expect(await sitemapPaths()).not.toContain(`/es/obra/${slugEs}`);
   } finally {
     if (!artworkId) {
       artworkId = (await artworkByEnglishSlug(slugEn))?.id;

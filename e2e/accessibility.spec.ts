@@ -16,6 +16,7 @@ const PAGES = {
     sketchbook: "/en/sketchbook",
     about: "/en/about",
     contact: "/en/contact",
+    "not found": "/en/nothing-lives-here",
   },
   es: {
     home: "/es",
@@ -26,6 +27,7 @@ const PAGES = {
     sketchbook: "/es/cuaderno",
     about: "/es/sobre-mi",
     contact: "/es/contacto",
+    "not found": "/es/aqui-no-vive-nadie",
   },
 } as const;
 
@@ -228,6 +230,7 @@ for (const [viewportName, viewport] of Object.entries(VIEWPORTS)) {
         browser,
         baseURL,
       }) => {
+        test.setTimeout(90_000); // two editor pages and their states, slow under load
         const context = await browser.newContext({
           baseURL,
           viewport,

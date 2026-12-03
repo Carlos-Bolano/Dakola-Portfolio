@@ -7,7 +7,7 @@ import {
   listPublishedCollections,
   listPublishedSketches,
 } from "@/shared/data/public-queries";
-import { buildAlternates } from "@/shared/i18n/alternates";
+import { buildPageMetadata } from "@/shared/seo/page-metadata";
 import { DEFAULT_LOCALE, isLocale } from "@/shared/i18n/locale";
 import { requireLocale } from "@/shared/i18n/require-locale";
 import { PageFrame } from "@/shared/shell/PageFrame";
@@ -17,12 +17,13 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[locale]">): Promise<Metadata> {
   const locale = requireLocale((await params).locale);
-  const t = await getTranslations({ locale, namespace: "Pages" });
-  return {
-    title: { absolute: "DAKOLA" },
-    description: t("home"),
-    alternates: buildAlternates(locale, staticHrefs("/")),
-  };
+  const t = await getTranslations({ locale, namespace: "Seo" });
+  return buildPageMetadata({
+    locale,
+    title: null,
+    description: t("description.home"),
+    hrefs: staticHrefs("/"),
+  });
 }
 
 export default async function HomePage() {

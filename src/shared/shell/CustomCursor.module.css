@@ -1,0 +1,64 @@
+/* The design's cursor: a coral dot on the pointer, a blurred trail behind it,
+   and a firefly star over artwork. Fine pointers only; the native cursor is
+   never hidden and nothing here takes input. */
+.dot,
+.trail {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  background: var(--color-coral);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dot,
+  .trail {
+    display: block;
+  }
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  font: 20px / 8px serif;
+  color: var(--color-firefly);
+  text-indent: -5px;
+  text-shadow: 0 0 2px var(--color-ink);
+}
+
+.dot[data-over="art"] {
+  background: transparent;
+}
+
+.dot[data-over="art"]::before {
+  content: "\2726";
+}
+
+.trail {
+  width: 28px;
+  height: 28px;
+  margin: -14px;
+  filter: blur(8px);
+  transition: transform 0.2s ease-out;
+}
+
+.visible .dot {
+  opacity: 1;
+}
+
+.visible .trail {
+  opacity: 0.3;
+}
+
+/* Reduced motion keeps the dot (it only marks the pointer) but drops the
+   trailing blur and its easing. */
+@media (prefers-reduced-motion: reduce) {
+  .trail {
+    display: none;
+  }
+}

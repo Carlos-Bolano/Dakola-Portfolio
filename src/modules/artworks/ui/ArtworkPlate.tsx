@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { PlateCaption, hatForPlate, type Room } from "@/shared/design-system";
 import { cx } from "@/shared/design-system/primitives/cx";
 import type { Locale } from "@/shared/i18n/locale";
@@ -6,6 +5,7 @@ import { entityLinkHref } from "@/shared/shell/route-alternates";
 import { ArtworkImage } from "@/modules/media/ui/ArtworkImage";
 import type { ArtworkRecord } from "../domain/artwork";
 import { formatPlateNo } from "../domain/plate-number";
+import { PlateLink } from "./PlateLink";
 import styles from "./ArtworkPlate.module.css";
 import {
   getPlaceholderLabeler,
@@ -27,6 +27,8 @@ export interface ArtworkPlateProps {
   caption: "show" | "hover";
   /** CSS `sizes` of the image. */
   sizes: string;
+  /** The page's LCP image: loaded eagerly with high fetch priority. */
+  priority?: boolean;
 }
 
 /** A linked artwork with its specimen-plate caption (Plate in the design). */
@@ -37,6 +39,7 @@ export async function ArtworkPlate({
   imageRoom,
   caption,
   sizes,
+  priority = false,
 }: ArtworkPlateProps) {
   const href = entityLinkHref(
     locale,
@@ -51,7 +54,12 @@ export async function ArtworkPlate({
   const main = record.images.find((i) => i.kind === "main") ?? null;
 
   return (
-    <Link href={href} className={styles.plate}>
+    <PlateLink
+      artworkId={artwork.id}
+      href={href}
+      className={styles.plate}
+      data-reveal={priority ? undefined : ""}
+    >
       <ArtworkImage
         image={main}
         alt={alt}
@@ -60,6 +68,7 @@ export async function ArtworkPlate({
         placeholderLabel={label}
         hat={hatForPlate(artwork.plateNo)}
         sizes={sizes}
+        priority={priority}
         interactive
       />
       <PlateCaption
@@ -69,6 +78,6 @@ export async function ArtworkPlate({
         title={title}
         habitat={habitat}
       />
-    </Link>
+    </PlateLink>
   );
 }

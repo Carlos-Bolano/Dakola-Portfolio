@@ -1,6 +1,10 @@
 import { defineConfig, devices } from "@playwright/test";
 import { webServerEnv } from "./e2e/support/local-supabase";
 
+// E2E_PORT lets the suite run beside another server on 3000.
+const PORT = process.env.E2E_PORT ?? "3000";
+const BASE_URL = `http://localhost:${PORT}`;
+
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
@@ -11,7 +15,7 @@ export default defineConfig({
     toHaveScreenshot: { maxDiffPixelRatio: 0.01 },
   },
   use: {
-    baseURL: "http://localhost:3000",
+    baseURL: BASE_URL,
     trace: "on-first-retry",
   },
   projects: [
@@ -22,7 +26,15 @@ export default defineConfig({
         "studio-editor.spec.ts",
         "studio-admin.spec.ts",
         "analytics.spec.ts",
+        "performance.spec.ts",
       ],
+      use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      // Throttled LCP/CLS budget: alone, so parallel tests cannot skew timing.
+      name: "performance",
+      testMatch: "performance.spec.ts",
+      dependencies: ["chromium", "studio-editor"],
       use: { ...devices["Desktop Chrome"] },
     },
     {
@@ -44,14 +56,14 @@ export default defineConfig({
       testMatch: "dev-console.spec.ts",
       // Alone and last: it is timing sensitive (cold dev compiles) and must not
       // compete with the other projects for the machine.
-      dependencies: ["studio-editor"],
+      dependencies: ["studio-editor", "performance"],
       use: { ...devices["Desktop Chrome"], baseURL: "http://localhost:3100" },
     },
   ],
   webServer: [
     {
-      command: "pnpm build && pnpm start",
-      url: "http://localhost:3000/en",
+      command: `pnpm build && pnpm start -p ${PORT}`,
+      url: `${BASE_URL}/en`,
       reuseExistingServer: !process.env.CI,
       timeout: 180_000,
       // Supabase URL, anon key and (server only) service-role key of the local stack.

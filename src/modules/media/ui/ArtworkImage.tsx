@@ -89,6 +89,7 @@ export function ArtworkImage({
       <div
         className={className}
         style={{ ...style, aspectRatio }}
+        data-art=""
         {...(alt
           ? { role: "img", "aria-label": alt }
           : { "aria-hidden": true })}
@@ -109,6 +110,7 @@ export function ArtworkImage({
     <div
       className={cx(styles.frame, interactive && "ds-hover-scale", className)}
       style={{ ...style, aspectRatio }}
+      data-art=""
     >
       {/* A plain <img>: the derivatives are already generated at fixed widths, so
           the Next.js image optimizer (and its cost) is not needed. */}

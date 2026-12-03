@@ -41,8 +41,10 @@ export async function SketchbookView({
               <li
                 key={record.sketch.id}
                 className={styles.item}
+                data-reveal=""
                 style={
                   {
+                    "--i": index % 3,
                     "--w": `${width}px`,
                     "--mt": `${offset}px`,
                   } as CSSProperties

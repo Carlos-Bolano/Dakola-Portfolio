@@ -8,7 +8,7 @@ import {
   listPublishedArtworks,
   listPublishedCollections,
 } from "@/shared/data/public-queries";
-import { buildAlternates } from "@/shared/i18n/alternates";
+import { buildPageMetadata } from "@/shared/seo/page-metadata";
 import { resolveFields } from "@/shared/i18n/fallback";
 import { LOCALES } from "@/shared/i18n/locale";
 import { decodeSlug, requireLocale } from "@/shared/i18n/require-locale";
@@ -41,11 +41,13 @@ export async function generateMetadata({
     slugsOf(artwork.translations),
   );
   const resolved = resolveFields(locale, artwork.translations, METADATA_FIELDS);
-  return {
+  return buildPageMetadata({
+    locale,
     title: resolved.values.title,
     description: resolved.values.description || undefined,
-    alternates: buildAlternates(locale, pageHrefs),
-  };
+    hrefs: pageHrefs,
+    type: "article",
+  });
 }
 
 export default function ArtworkPage({

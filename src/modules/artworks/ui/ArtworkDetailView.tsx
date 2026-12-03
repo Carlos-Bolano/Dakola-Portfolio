@@ -25,6 +25,9 @@ import { resolveSections } from "../domain/sections";
 import { inspirationItems, storyParagraphs } from "../domain/text-blocks";
 import styles from "./ArtworkDetailView.module.css";
 import { ArtworkPlate } from "./ArtworkPlate";
+import { HeroExpand } from "./HeroExpand";
+import { PagerLink } from "./PagerLink";
+import { PageTurn } from "./PageTurn";
 import {
   blockRoom,
   getPlaceholderLabeler,
@@ -182,8 +185,9 @@ export async function ArtworkDetailView({
       </span>
     );
     return (
-      <Link
+      <PagerLink
         href={href}
+        direction={direction}
         className={direction === "prev" ? styles.prev : styles.next}
       >
         {direction === "prev" ? (
@@ -197,13 +201,14 @@ export async function ArtworkDetailView({
             {thumb}
           </>
         )}
-      </Link>
+      </PagerLink>
     );
   };
 
   return (
     <article className={styles.article}>
       <ViewBeacon artworkId={artwork.id} />
+      <PageTurn />
       <header className={styles.header}>
         <Link href={backHref} className={styles.back}>
           {collection ? t("backToCollection") : t("backToCollections")}
@@ -221,6 +226,7 @@ export async function ArtworkDetailView({
         <span aria-hidden="true" className={styles.stamp}>
           Dakola
         </span>
+        <HeroExpand artworkId={artwork.id} />
         <ArtworkImage
           className={styles.art}
           style={{ "--art-max": HERO_MAX[artwork.ratio] } as CSSProperties}

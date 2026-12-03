@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AboutView } from "@/modules/settings/ui/AboutView";
 import { getSettings } from "@/shared/data/public-queries";
-import { buildAlternates } from "@/shared/i18n/alternates";
+import { buildPageMetadata } from "@/shared/seo/page-metadata";
 import { DEFAULT_LOCALE, isLocale } from "@/shared/i18n/locale";
 import { requireLocale } from "@/shared/i18n/require-locale";
 import { PageFrame } from "@/shared/shell/PageFrame";
@@ -12,11 +12,17 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/about">): Promise<Metadata> {
   const locale = requireLocale((await params).locale);
-  const t = await getTranslations({ locale, namespace: "Pages" });
-  return {
+  const [t, seo] = await Promise.all([
+    getTranslations({ locale, namespace: "Pages" }),
+    getTranslations({ locale, namespace: "Seo" }),
+  ]);
+  return buildPageMetadata({
+    inheritCard: true,
+    locale,
     title: t("about"),
-    alternates: buildAlternates(locale, staticHrefs("/about")),
-  };
+    description: seo("description.about"),
+    hrefs: staticHrefs("/about"),
+  });
 }
 
 export default async function Page() {

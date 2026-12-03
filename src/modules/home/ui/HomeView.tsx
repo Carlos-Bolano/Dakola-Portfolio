@@ -109,6 +109,7 @@ export async function HomeView({
               imageRoom={featured.artwork.room}
               caption="show"
               sizes="(max-width: 760px) 112vw, 56vw"
+              priority
             />
           </div>
         ) : null}
@@ -211,6 +212,7 @@ export async function HomeView({
                 <li
                   key={record.sketch.id}
                   className={styles.sketchItem}
+                  data-reveal=""
                   style={
                     {
                       "--w": `${SKETCH_WIDTHS[index % SKETCH_WIDTHS.length]}px`,

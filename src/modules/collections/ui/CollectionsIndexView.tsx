@@ -88,6 +88,7 @@ export async function CollectionsIndexView({
           placeholderLabel={t("coverLabel", { name: resolved.values.name })}
           hat={hat}
           sizes="(max-width: 760px) 100vw, 45vw"
+          priority={chapters.length === 0}
           interactive
         />
       ) : (

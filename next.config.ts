@@ -6,6 +6,13 @@ const withNextIntl = createNextIntlPlugin("./src/shared/i18n/request.ts");
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // The social cards read the project fonts from disk at request time.
+  outputFileTracingIncludes: {
+    "/**/opengraph-image": [
+      "./node_modules/@fontsource/*/files/*-latin-*.woff",
+    ],
+    "/**/twitter-image": ["./node_modules/@fontsource/*/files/*-latin-*.woff"],
+  },
   async headers() {
     return [
       {

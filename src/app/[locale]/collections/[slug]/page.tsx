@@ -8,7 +8,7 @@ import {
   listPublishedArtworks,
   listPublishedCollections,
 } from "@/shared/data/public-queries";
-import { buildAlternates } from "@/shared/i18n/alternates";
+import { buildPageMetadata } from "@/shared/seo/page-metadata";
 import { resolveFields } from "@/shared/i18n/fallback";
 import { LOCALES } from "@/shared/i18n/locale";
 import { decodeSlug, requireLocale } from "@/shared/i18n/require-locale";
@@ -41,11 +41,13 @@ export async function generateMetadata({
     slugsOf(record.translations),
   );
   const resolved = resolveFields(locale, record.translations, FIELDS);
-  return {
+  return buildPageMetadata({
+    inheritCard: true,
+    locale,
     title: resolved.values.name,
     description: resolved.values.description || undefined,
-    alternates: buildAlternates(locale, pageHrefs),
-  };
+    hrefs: pageHrefs,
+  });
 }
 
 export default function CollectionPage({

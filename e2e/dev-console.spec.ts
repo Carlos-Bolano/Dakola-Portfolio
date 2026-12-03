@@ -224,3 +224,36 @@ test("the studio logs no console errors when navigating signed in", async ({
   expect(problems).toEqual([]);
   await context.close();
 });
+
+test("public pages hydrate without mismatch errors, including reveals and cursor", async ({
+  page,
+}) => {
+  const problems: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error" || message.type() === "warning") {
+      problems.push(message.text());
+    }
+  });
+  page.on("pageerror", (error) => problems.push(error.message));
+
+  for (const path of [
+    "/en",
+    "/es",
+    "/en/collections",
+    HATS.en,
+    FROG.en,
+    "/es/cuaderno",
+    "/en/about",
+    "/es/contacto",
+  ]) {
+    await page.goto(path);
+    await page.waitForLoadState("networkidle"); // hydrated
+    await page.mouse.move(200, 200);
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(400);
+  }
+
+  expect(
+    problems.filter((text) => /hydrat|didn't match|did not match/i.test(text)),
+  ).toEqual([]);
+});

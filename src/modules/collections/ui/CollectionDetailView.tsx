@@ -93,6 +93,7 @@ export async function CollectionDetailView({
             imageRoom={blockRoom(featured.artwork.room, collection.room)}
             caption="show"
             sizes="(max-width: 760px) 100vw, 78vw"
+            priority
           />
         </div>
       ) : null}

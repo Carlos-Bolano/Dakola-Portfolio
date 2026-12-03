@@ -181,5 +181,15 @@
       "rateLimited": "Ya has enviado varios mensajes. Inténtalo de nuevo un poco más tarde.",
       "failed": "Algo salió mal y tu mensaje no se envió. Inténtalo de nuevo."
     }
+  },
+  "Seo": {
+    "description": {
+      "home": "Un portafolio ilustrado y bilingüe de criaturas tranquilas, pequeños mundos y páginas de cuaderno de Dakola.",
+      "collections": "Explora las colecciones: los lugares donde viven los pequeños residentes de Dakola.",
+      "sketchbook": "Medias ideas, pruebas de color y criaturas que aún no eligen sombrero: el cuaderno.",
+      "about": "Sobre Dakola, la ilustradora que pinta criaturas tranquilas, y en qué puede ayudarte.",
+      "contact": "Escribe a Dakola para encargos, trabajo editorial o un pequeño mundo propio."
+    },
+    "fallbackCardTitle": "Pequeños mundos, criaturas tranquilas"
   }
 }

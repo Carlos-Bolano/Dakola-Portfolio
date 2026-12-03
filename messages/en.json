@@ -181,5 +181,15 @@
       "rateLimited": "You've sent a few messages already. Please try again a little later.",
       "failed": "Something went wrong and your message wasn't sent. Please try again."
     }
+  },
+  "Seo": {
+    "description": {
+      "home": "A bilingual illustration portfolio of quiet creatures, small worlds and sketchbook pages by Dakola.",
+      "collections": "Browse the collections: places where Dakola's small residents live.",
+      "sketchbook": "Half-thoughts, color tests and creatures still deciding on a hat: the sketchbook.",
+      "about": "About Dakola, the illustrator who paints quiet creatures, and what she is available for.",
+      "contact": "Write to Dakola about commissions, editorial work or a little world of your own."
+    },
+    "fallbackCardTitle": "Small worlds, quiet creatures"
   }
 }
