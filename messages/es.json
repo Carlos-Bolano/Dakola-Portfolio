@@ -125,5 +125,61 @@
     "sketchbookDescription": "Ideas sin terminar, guardadas de todos modos.",
     "pages": "{count, plural, one {# página} other {# páginas}}",
     "marginalia": "pronto más lugares, el mapa sigue húmedo"
+  },
+  "Sketchbook": {
+    "eyebrow": "Cuaderno",
+    "title": "Cosas que dibujo antes de saber qué son.",
+    "intro": "Medias ideas, pruebas de color, criaturas que aún no eligen sombrero.",
+    "listLabel": "Bocetos",
+    "empty": "Aún no hay nada aquí. El lápiz todavía se está calentando.",
+    "marginalia": "sin terminar. quizá nunca ↑"
+  },
+  "About": {
+    "eyebrow": "Conoce a Dakola",
+    "portraitLabel": "Retrato o autorretrato ilustrado",
+    "artistTitle": "Sobre la artista",
+    "approachTitle": "Cómo trabajo",
+    "obsessionsTitle": "Obsesiones del momento",
+    "availableTitle": "Disponible para",
+    "writeToMe": "Escríbeme →"
+  },
+  "Contact": {
+    "eyebrow": "¿Tienes un pequeño mundo propio?",
+    "title": "¿Hacemos algo juntos?",
+    "intro": "Cuéntame, aunque sea media idea. Esas son mis favoritas.",
+    "emailTerm": "Correo",
+    "instagramTerm": "Instagram",
+    "marginalia": "contesto lento, pero contesto",
+    "form": {
+      "label": "Formulario de contacto",
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "projectType": "¿Qué clase de pequeño mundo?",
+      "message": "Mensaje",
+      "send": "Enviar mensaje",
+      "sending": "Enviando…",
+      "sent": "✓ Enviado. Ya va cruzando los helechos.",
+      "honeypot": "Deja este campo vacío"
+    },
+    "projectTypes": {
+      "editorial": "Editorial",
+      "character": "Diseño de personajes",
+      "commission": "Un encargo",
+      "collaboration": "Una colaboración",
+      "unsure": "Todavía no sé"
+    },
+    "errors": {
+      "nameRequired": "Dime tu nombre, por favor.",
+      "nameTooLong": "Ese nombre es un poco largo. Máximo 200 caracteres.",
+      "emailRequired": "Añade tu correo para que pueda responderte.",
+      "emailInvalid": "Ese correo no parece correcto. ¿Falta algo?",
+      "emailTooLong": "Ese correo es demasiado largo. Máximo 320 caracteres.",
+      "projectTypeInvalid": "Elige una de las opciones.",
+      "messageRequired": "Escribe unas palabras, por favor.",
+      "messageTooLong": "Ese mensaje es demasiado largo. Máximo 5000 caracteres.",
+      "tooFast": "¡Qué rápido! Espera un segundo y vuelve a enviarlo.",
+      "rateLimited": "Ya has enviado varios mensajes. Inténtalo de nuevo un poco más tarde.",
+      "failed": "Algo salió mal y tu mensaje no se envió. Inténtalo de nuevo."
+    }
   }
 }

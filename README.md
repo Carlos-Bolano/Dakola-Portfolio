@@ -34,3 +34,9 @@ pnpm dev
 next-intl 4 with `localePrefix: "always"`. `src/proxy.ts` (Next.js 16's `middleware`) negotiates `/` from the `NEXT_LOCALE` cookie, then `Accept-Language`, then the default language in `settings`, and rewrites localized pathnames (`/es/colecciones` to `/es/collections`). `/api`, `/studio`, `/dev`, `/_next` and files with an extension skip the proxy. Messages live in `messages/{en,es}.json`; a unit test keeps their keys identical.
 
 `pnpm test:e2e` reads the Supabase URL and anon key from `supabase status`, so it needs the local stack running (`pnpm db:start`) but no `.env.local`.
+
+## Contact form
+
+The form posts to a Server Action (works without JavaScript) that stores the message in `messages` through a server-only service-role client, so the server needs `SUPABASE_SERVICE_ROLE_KEY` (add it to `.env.local` from `supabase status`; never expose it to the browser). `pnpm test:e2e` passes it to the web servers automatically. Email notification is a `LogNotifier` placeholder behind the `MessageNotifier` port in `src/modules/messages`; plug a provider such as Resend in by adding an adapter and wiring it in `src/modules/messages/composition.ts`.
+
+`pnpm test:e2e` also runs axe-core (WCAG 2.1 A/AA) over every public page and fails on serious or critical violations.

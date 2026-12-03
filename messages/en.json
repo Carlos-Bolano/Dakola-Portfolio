@@ -125,5 +125,61 @@
     "sketchbookDescription": "Unfinished thoughts, kept anyway.",
     "pages": "{count, plural, one {# page} other {# pages}}",
     "marginalia": "more places soon, the map is still wet"
+  },
+  "Sketchbook": {
+    "eyebrow": "Sketchbook",
+    "title": "Things I draw before I know what they are.",
+    "intro": "Half-thoughts, color tests, creatures still deciding on a hat.",
+    "listLabel": "Sketches",
+    "empty": "Nothing here yet. The pencil is still warming up.",
+    "marginalia": "not finished. maybe never ↑"
+  },
+  "About": {
+    "eyebrow": "Meet Dakola",
+    "portraitLabel": "Portrait or self-illustration",
+    "artistTitle": "About the artist",
+    "approachTitle": "Artistic approach",
+    "obsessionsTitle": "Current obsessions",
+    "availableTitle": "Available for",
+    "writeToMe": "Write to me →"
+  },
+  "Contact": {
+    "eyebrow": "Have a little world of your own?",
+    "title": "Want to make something together?",
+    "intro": "Tell me about it, even if it's only half an idea. Those are my favorite kind.",
+    "emailTerm": "Email",
+    "instagramTerm": "Instagram",
+    "marginalia": "I answer slowly, but I answer",
+    "form": {
+      "label": "Contact form",
+      "name": "Name",
+      "email": "Email",
+      "projectType": "What kind of little world?",
+      "message": "Message",
+      "send": "Send message",
+      "sending": "Sending…",
+      "sent": "✓ Sent. It's on its way through the ferns.",
+      "honeypot": "Leave this field empty"
+    },
+    "projectTypes": {
+      "editorial": "Editorial",
+      "character": "Character design",
+      "commission": "A commission",
+      "collaboration": "A collaboration",
+      "unsure": "Not sure yet"
+    },
+    "errors": {
+      "nameRequired": "Please tell me your name.",
+      "nameTooLong": "That name is a bit long. 200 characters at most.",
+      "emailRequired": "Please add your email so I can answer.",
+      "emailInvalid": "That email doesn't look right. Is something missing?",
+      "emailTooLong": "That email is too long. 320 characters at most.",
+      "projectTypeInvalid": "Please pick one of the options.",
+      "messageRequired": "Please write a few words.",
+      "messageTooLong": "That message is too long. 5000 characters at most.",
+      "tooFast": "That was quick! Give it a second and send it again.",
+      "rateLimited": "You've sent a few messages already. Please try again a little later.",
+      "failed": "Something went wrong and your message wasn't sent. Please try again."
+    }
   }
 }

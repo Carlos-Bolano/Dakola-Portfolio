@@ -133,6 +133,6 @@ Each page: desktop + mobile matched against the prototype, static rendering with
 | Decision | Outcome |
 |---|---|
 | Sketchbook | Its own entity (`sketches` + `sketch_translations`): image, caption, ratio, room, tape flag, sort, published, created_at. No detail page, no plate number, no story. Rotation derived deterministically from the id (fixed, never edited). Appears as a virtual card in the Collections list linking to `/sketchbook`. Studio gets a lightweight "Sketchbook" screen (drop image + caption), built from existing studio components. |
-| Contact form | Messages stored in a `messages` table and listed in the Studio; an email notification is sent to the contact email. |
+| Contact form | Messages stored in a `messages` table and listed in the Studio; an email notification is sent to the contact email. Built hexagonally in `src/modules/messages` (validate, spam screen, rate limit, save, notify). The notifier port is implemented by `LogNotifier` (server log, no PII) until an email provider is chosen; a real provider (e.g. Resend) plugs in by adding one `MessageNotifier` adapter and swapping it in `composition.ts`. Spam: honeypot, minimum fill time (a too-fast send asks to retry; a honeypot hit is silently accepted), and 5 messages per hashed IP per hour (`messages.ip_hash`, HMAC keyed with the service-role key; raw IPs are never stored). Inserts use a server-only service-role client. |
 | Domain | Not yet; launch on the Vercel subdomain. |
 | Supabase plan | Free + daily Vercel Cron keepalive. |

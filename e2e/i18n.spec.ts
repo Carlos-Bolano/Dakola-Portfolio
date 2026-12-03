@@ -273,7 +273,7 @@ test.describe("shell", () => {
       "data-room",
       "mustard",
     );
-    await page.goto("/en/about");
+    await page.goto("/en/sketchbook");
     await expect(page.locator("[data-room]").first()).toHaveAttribute(
       "data-room",
       "base",

@@ -1,0 +1,79 @@
+/* Values copied from the contact screen of "DAKOLA Site" (is.contact). */
+
+.form {
+  position: relative;
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+/* Native option lists draw on a light popup, whatever the room color. */
+.form select option {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+/* Honeypot: off-screen without leaving the layout or creating scroll. */
+.trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+/* The button inverts the room: room text color as fill, room color as text. */
+.form .submit {
+  background: var(--room-fg);
+  color: var(--room-bg);
+  padding: 18px 28px;
+}
+
+.status {
+  margin: 0;
+  font: 500 var(--text-caption) / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+/* Quick confirmation: the line fades in with a short wash of the room's text color. */
+.sent {
+  display: inline-block;
+  padding: 4px 8px;
+  margin: -4px -8px;
+  animation: sent-pulse 1.4s var(--ease-soft) both;
+}
+
+@keyframes sent-pulse {
+  0% {
+    background: color-mix(in srgb, var(--room-fg) 30%, transparent);
+    opacity: 0;
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  100% {
+    background: transparent;
+    opacity: 1;
+  }
+}
+
+.formError {
+  margin: 0;
+  padding: 8px 12px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px dashed currentColor;
+  font: 500 var(--text-caption) / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta-tight);
+}

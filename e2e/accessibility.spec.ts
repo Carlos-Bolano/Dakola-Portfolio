@@ -1,0 +1,104 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+/**
+ * axe-core (WCAG 2.0/2.1 A and AA) over every public page, both languages,
+ * desktop and a 390px phone. Fails on serious or critical violations.
+ */
+const PAGES = {
+  en: {
+    home: "/en",
+    collections: "/en/collections",
+    collection: "/en/collections/creatures-with-hats",
+    "artwork (full)": "/en/artwork/the-frog-who-dressed-up",
+    "artwork (minimal)": "/en/artwork/ghost-in-overalls",
+    sketchbook: "/en/sketchbook",
+    about: "/en/about",
+    contact: "/en/contact",
+  },
+  es: {
+    home: "/es",
+    collections: "/es/colecciones",
+    collection: "/es/colecciones/criaturas-con-sombrero",
+    "artwork (full)": "/es/obra/la-rana-que-se-arreglo",
+    "artwork (minimal)": "/es/obra/fantasma-en-overol",
+    sketchbook: "/es/cuaderno",
+    about: "/es/sobre-mi",
+    contact: "/es/contacto",
+  },
+} as const;
+
+const VIEWPORTS = {
+  desktop: { width: 1440, height: 900 },
+  mobile: { width: 390, height: 844 },
+} as const;
+
+// Still, so animations and the room color wash cannot skew contrast checks.
+test.use({ reducedMotion: "reduce" });
+
+async function seriousViolations(page: Page) {
+  // The paper-grain overlay sits over everything at 4% opacity; axe cannot
+  // resolve text color behind it (reports contrast as incomplete), so drop it
+  // for the check to get real contrast verdicts.
+  await page.addStyleTag({
+    content: "body::after { display: none !important; }",
+  });
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  return results.violations
+    .filter((v) => v.impact === "serious" || v.impact === "critical")
+    .map((v) => ({
+      id: v.id,
+      impact: v.impact,
+      help: v.help,
+      nodes: v.nodes.map((n) => ({
+        target: n.target,
+        summary: n.failureSummary,
+      })),
+    }));
+}
+
+for (const [viewportName, viewport] of Object.entries(VIEWPORTS)) {
+  test.describe(`axe, ${viewportName}`, () => {
+    test.use({ viewport });
+
+    for (const locale of ["en", "es"] as const) {
+      for (const [name, path] of Object.entries(PAGES[locale])) {
+        test(`${locale} ${name} has no serious or critical violations`, async ({
+          page,
+        }) => {
+          await page.goto(path);
+          await page.waitForLoadState("networkidle");
+          expect(await seriousViolations(page)).toEqual([]);
+        });
+      }
+
+      test(`${locale} contact form error state has no serious or critical violations`, async ({
+        page,
+      }) => {
+        await page.goto(PAGES[locale].contact);
+        await page.waitForLoadState("networkidle");
+        await page.locator("form button[type='submit']").click();
+        await expect(page.locator("form [aria-invalid='true']")).toHaveCount(3);
+        expect(await seriousViolations(page)).toEqual([]);
+      });
+    }
+  });
+}
+
+test.describe("axe, mobile menu", () => {
+  test.use({ viewport: VIEWPORTS.mobile });
+
+  for (const locale of ["en", "es"] as const) {
+    test(`${locale} open menu has no serious or critical violations`, async ({
+      page,
+    }) => {
+      await page.goto(PAGES[locale].home);
+      await page.waitForLoadState("networkidle");
+      await page.locator("header button[aria-haspopup='dialog']").click();
+      await expect(page.getByRole("dialog")).toBeVisible();
+      expect(await seriousViolations(page)).toEqual([]);
+    });
+  }
+});

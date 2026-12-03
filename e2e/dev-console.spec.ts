@@ -59,6 +59,14 @@ test("client navigation across public routes logs no console errors", async ({
     await push(path);
   }
 
+  // The contact form's Server Action, reached by client navigation (invalid
+  // submit, so nothing is stored).
+  await push("/en/contact");
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByText("Please tell me your name.")).toBeVisible();
+  await expect(page.getByLabel("Name")).toBeFocused();
+
   // The language switch itself, on an artwork page, in both directions.
   await push(FROG.en);
   await page
