@@ -478,7 +478,8 @@ test("create, translate, publish, edit, reorder, toggle and unpublish an artwork
     expect(await downloadRows(artworkId)).toEqual([]);
     await page.getByRole("switch", { name: "Enable downloads" }).check();
     await saveButton(page).click();
-    await expect(savedNotice()).toBeVisible();
+    // This save renders two wallpapers and a print file, slow under load.
+    await expect(savedNotice()).toBeVisible({ timeout: 30_000 });
     const downloads = await downloadRows(artworkId);
     expect(downloads.map((d) => d.kind).sort()).toEqual([
       "desktop",

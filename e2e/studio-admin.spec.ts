@@ -286,8 +286,14 @@ test("collections: create, translate, room, publish, cover, reorder, unpublish, 
       "“" + otherEn + "” moved to position",
     );
     await expect.poll(orderOf).toBe("mine");
-    const swapped = await publicOrder();
-    expect(swapped.mine).toBeLessThan(swapped.other);
+    // The rows change a moment before the action expires the public cache, so
+    // wait for the site to catch up instead of reading it once.
+    await expect
+      .poll(async () => {
+        const { mine, other } = await publicOrder();
+        return mine < other;
+      })
+      .toBe(true);
 
     await ready(page, "/studio/collections");
     await page
@@ -295,8 +301,12 @@ test("collections: create, translate, room, publish, cover, reorder, unpublish, 
       .focus();
     await page.keyboard.press("Enter");
     await expect.poll(orderOf).toBe("other");
-    const restored = await publicOrder();
-    expect(restored.other).toBeLessThan(restored.mine);
+    await expect
+      .poll(async () => {
+        const { mine, other } = await publicOrder();
+        return other < mine;
+      })
+      .toBe(true);
 
     // Cover: choose an artwork that belongs to the collection.
     await assignArtworkToCollection(artwork.id, id);

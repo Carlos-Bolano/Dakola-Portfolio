@@ -15,6 +15,9 @@ const HATS = {
 };
 
 test.setTimeout(120_000);
+// One worker, in order: `next dev` compiles routes on demand, and parallel
+// tests starve it until navigations and sign-ins outlast their timeouts.
+test.describe.configure({ mode: "default" });
 
 test("client navigation across public routes logs no console errors", async ({
   page,
@@ -70,11 +73,14 @@ test("client navigation across public routes logs no console errors", async ({
 
   // The language switch itself, on an artwork page, in both directions.
   await push(FROG.en);
+  // Let the dev server finish this route's requests, or the click can land
+  // on a navigation that is still settling and be dropped.
+  await page.waitForLoadState("networkidle");
   await page
     .locator("header")
     .getByRole("link", { name: "ES", exact: true })
     .click();
-  await expect(page).toHaveURL(new RegExp(`${FROG.es}$`));
+  await expect(page).toHaveURL(new RegExp(`${FROG.es}$`), { timeout: 30_000 });
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await page
     .locator("header")
@@ -158,7 +164,7 @@ test("the studio logs no console errors when navigating signed in", async ({
   await expect(page).toHaveURL(/\/studio\/artworks$/, { timeout: 30_000 });
 
   await page.getByRole("link", { name: "+ Add new artwork" }).click();
-  await expect(page).toHaveURL(/\/studio\/artworks\/new$/);
+  await expect(page).toHaveURL(/\/studio\/artworks\/new$/, { timeout: 30_000 });
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
   // The editor, by client navigation: type, switch language tabs, flip a
@@ -176,7 +182,7 @@ test("the studio logs no console errors when navigating signed in", async ({
   await page.getByRole("switch", { name: "Show process" }).uncheck();
   await page.getByRole("radio", { name: "Published" }).click();
   await nav.getByRole("link", { name: "Illustrations", exact: true }).click();
-  await expect(page).toHaveURL(/\/studio\/artworks$/);
+  await expect(page).toHaveURL(/\/studio\/artworks$/, { timeout: 30_000 });
   await page
     .getByTestId("artwork-row")
     .filter({ hasText: "The Frog Who Dressed Up" })
@@ -194,9 +200,9 @@ test("the studio logs no console errors when navigating signed in", async ({
     page.getByLabel("Title · ES", { exact: true }).filter({ visible: true }),
   ).toHaveValue("La rana que se arregló");
   await page.getByRole("link", { name: "← Illustrations" }).click();
-  await expect(page).toHaveURL(/\/studio\/artworks$/);
+  await expect(page).toHaveURL(/\/studio\/artworks$/, { timeout: 30_000 });
   await page.getByRole("link", { name: "+ Add new artwork" }).click();
-  await expect(page).toHaveURL(/\/studio\/artworks\/new$/);
+  await expect(page).toHaveURL(/\/studio\/artworks\/new$/, { timeout: 30_000 });
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
   // The language toggle (a Server Action) in both directions.
@@ -219,7 +225,7 @@ test("the studio logs no console errors when navigating signed in", async ({
   // Keyboard, because the dev-tools badge sits over this button in dev mode.
   await page.getByRole("button", { name: "Sign out" }).focus();
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/\/studio\/login$/);
+  await expect(page).toHaveURL(/\/studio\/login$/, { timeout: 30_000 });
 
   expect(problems).toEqual([]);
   await context.close();
