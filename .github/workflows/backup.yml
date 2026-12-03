@@ -1,0 +1,99 @@
+name: Backup
+
+# Weekly dump of the production database plus the `originals` bucket, kept as a
+# workflow artifact. Needs repository secrets (see docs/backups.md); without
+# them the job skips with a message and does nothing else.
+
+on:
+  schedule:
+    - cron: "23 4 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      REPO_IS_PRIVATE: ${{ github.event.repository.private }}
+      # Set the repository variable BACKUP_INCLUDE_MEDIA to "true" to also export
+      # the public `media` bucket (derivatives can be regenerated from originals).
+      INCLUDE_MEDIA: ${{ vars.BACKUP_INCLUDE_MEDIA }}
+    steps:
+      - name: Check configuration
+        id: gate
+        run: |
+          if [ "$REPO_IS_PRIVATE" != "true" ]; then
+            echo "::warning::Backups skipped: the repository is public, and artifacts of public repositories are readable by anyone. Make it private first."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          elif [ -z "$SUPABASE_DB_URL" ] || [ -z "$SUPABASE_ACCESS_TOKEN" ] || [ -z "$SUPABASE_PROJECT_REF" ]; then
+            echo "::warning::Backups skipped: set the repository secrets SUPABASE_DB_URL, SUPABASE_ACCESS_TOKEN and SUPABASE_PROJECT_REF (see docs/backups.md)."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.enabled == 'true'
+      - uses: pnpm/action-setup@v4
+        if: steps.gate.outputs.enabled == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.enabled == 'true'
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install dependencies
+        if: steps.gate.outputs.enabled == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Dump the database
+        if: steps.gate.outputs.enabled == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p backup/db
+          pnpm exec supabase db dump --remote="$SUPABASE_DB_URL" --role-only -f backup/db/roles.sql
+          pnpm exec supabase db dump --remote="$SUPABASE_DB_URL" -f backup/db/schema.sql
+          pnpm exec supabase db dump --remote="$SUPABASE_DB_URL" --data-only --use-copy -f backup/db/data.sql
+          test -s backup/db/schema.sql
+          test -s backup/db/data.sql
+
+      - name: Export the originals bucket
+        if: steps.gate.outputs.enabled == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p backup/storage/originals
+          pnpm exec supabase storage cp -r --remote="$SUPABASE_PROJECT_REF" --jobs 4 ss:///originals backup/storage/originals
+
+      - name: Export the media bucket (optional)
+        if: steps.gate.outputs.enabled == 'true' && env.INCLUDE_MEDIA == 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p backup/storage/media
+          pnpm exec supabase storage cp -r --remote="$SUPABASE_PROJECT_REF" --jobs 4 ss:///media backup/storage/media
+
+      - name: Summarize
+        if: steps.gate.outputs.enabled == 'true'
+        run: |
+          {
+            echo "### Backup $(date -u +%Y-%m-%dT%H:%MZ)"
+            echo '```'
+            du -sh backup/db backup/storage/* || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: steps.gate.outputs.enabled == 'true'
+        with:
+          name: dakola-backup-${{ github.run_id }}
+          path: backup
+          retention-days: 60
+          if-no-files-found: error

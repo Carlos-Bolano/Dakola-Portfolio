@@ -217,3 +217,66 @@ export async function restoreSettings(
     if (result.error) throw result.error;
   }
 }
+
+// --- Fresh database (no settings rows) -----------------------------------------
+
+export interface SettingsRowsBackup {
+  settings: Record<string, unknown>[];
+  translations: Record<string, unknown>[];
+}
+
+/** Every column of both settings tables, so they can be put back exactly. */
+export async function backupSettingsRows(): Promise<SettingsRowsBackup> {
+  const db = admin();
+  const settings = await db.from("settings").select("*");
+  if (settings.error) throw settings.error;
+  const translations = await db.from("settings_translations").select("*");
+  if (translations.error) throw translations.error;
+  return { settings: settings.data, translations: translations.data };
+}
+
+/** Empties both tables, like a production database that never ran seed.sql. */
+export async function deleteSettingsRows(): Promise<void> {
+  const db = admin();
+  const translations = await db
+    .from("settings_translations")
+    .delete()
+    .in("locale", ["en", "es"]);
+  if (translations.error) throw translations.error;
+  const settings = await db.from("settings").delete().eq("id", true);
+  if (settings.error) throw settings.error;
+}
+
+export async function settingsRowCounts(): Promise<{
+  settings: number;
+  translations: number;
+}> {
+  const db = admin();
+  const settings = await db
+    .from("settings")
+    .select("id", { count: "exact", head: true });
+  const translations = await db
+    .from("settings_translations")
+    .select("locale", { count: "exact", head: true });
+  if (settings.error) throw settings.error;
+  if (translations.error) throw translations.error;
+  return {
+    settings: settings.count ?? 0,
+    translations: translations.count ?? 0,
+  };
+}
+
+/** Puts the backed-up rows back (whatever state the tables are in). */
+export async function restoreSettingsRows(
+  backup: SettingsRowsBackup,
+): Promise<void> {
+  const db = admin();
+  const settings = await db
+    .from("settings")
+    .upsert(backup.settings as never, { onConflict: "id" });
+  if (settings.error) throw settings.error;
+  const translations = await db
+    .from("settings_translations")
+    .upsert(backup.translations as never, { onConflict: "locale" });
+  if (translations.error) throw translations.error;
+}

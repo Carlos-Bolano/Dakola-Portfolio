@@ -6,19 +6,18 @@ import type { SettingsStore } from "../application/admin-ports";
 export function createSupabaseSettingsStore(db: DbClient): SettingsStore {
   return {
     async save(draft) {
-      const settings = await db
-        .from("settings")
-        .update({
+      // Upsert, so a fresh database (no rows yet) is initialised by the first save.
+      // Only the form's columns are written: `email` stays as it is.
+      const settings = await db.from("settings").upsert(
+        {
+          id: true,
           artist_name: draft.artistName,
           instagram: draft.instagram,
           default_locale: draft.defaultLocale,
-        })
-        .eq("id", true)
-        .select("id");
+        },
+        { onConflict: "id" },
+      );
       if (settings.error) throw settings.error;
-      if (settings.data.length === 0) {
-        throw new Error("The settings row does not exist.");
-      }
       // Only the columns the form owns: About copy in the same row stays as it is.
       const translations = await db.from("settings_translations").upsert(
         LOCALES.map((locale) => ({

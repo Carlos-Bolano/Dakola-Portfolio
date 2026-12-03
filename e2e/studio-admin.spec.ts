@@ -18,6 +18,10 @@ import {
 } from "./support/studio-admin";
 import {
   assignArtworkToCollection,
+  backupSettingsRows,
+  deleteSettingsRows,
+  restoreSettingsRows,
+  settingsRowCounts,
   collectionByEnglishName,
   collectionRow,
   collectionTranslations,
@@ -733,5 +737,55 @@ test("settings: tagline, contact email per language and default language reach t
     ).toHaveCount(0);
   } finally {
     await restored.close();
+  }
+});
+
+test("settings: the first save on a database with no settings rows creates them", async ({
+  browser,
+  baseURL,
+}) => {
+  const backup = await backupSettingsRows();
+  const tag = tagOf();
+  const tagline = `Fresh tagline ${tag}`;
+  const { context, page } = await openStudio(browser, baseURL!);
+  try {
+    await deleteSettingsRows();
+    expect(await settingsRowCounts()).toEqual({ settings: 0, translations: 0 });
+
+    // The form opens blank instead of failing.
+    await ready(page, "/studio/settings");
+    await page.getByLabel("Name", { exact: true }).fill("Fresh DAKOLA");
+    await page.getByLabel("Tagline · EN", { exact: true }).fill(tagline);
+    await page
+      .getByLabel("Contact email shown · EN", { exact: true })
+      .fill(`fresh-${tag}@dakola.test`);
+    await page
+      .getByLabel("Contact email shown · ES", { exact: true })
+      .fill(`fresh-es-${tag}@dakola.test`);
+    await page.getByRole("button", { name: "Save settings" }).click();
+    await expect(page.getByText("✓ Saved")).toBeVisible();
+
+    expect(await settingsRowCounts()).toEqual({ settings: 1, translations: 2 });
+
+    // The public site shows what was just created.
+    const visitor = await browser.newContext({ baseURL });
+    try {
+      const visitorPage = await visitor.newPage();
+      await visitorPage.goto("/en/contact");
+      await expect(visitorPage.locator("footer")).toContainText(tagline);
+    } finally {
+      await visitor.close();
+    }
+  } finally {
+    // Put the original rows back, then save once through the studio so the
+    // cached public pages show them again.
+    await restoreSettingsRows(backup);
+    try {
+      await ready(page, "/studio/settings");
+      await page.getByRole("button", { name: "Save settings" }).click();
+      await expect(page.getByText("✓ Saved")).toBeVisible();
+    } finally {
+      await context.close();
+    }
   }
 });

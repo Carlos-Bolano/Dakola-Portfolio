@@ -221,4 +221,26 @@ test.describe("sitemap and robots", () => {
       /noindex/,
     );
   });
+
+  test("every response carries the security headers", async ({ request }) => {
+    for (const path of [
+      "/en",
+      "/es/contacto",
+      "/studio/login",
+      "/robots.txt",
+    ]) {
+      const headers = (await request.get(path)).headers();
+      expect(headers["x-content-type-options"], path).toBe("nosniff");
+      expect(headers["referrer-policy"], path).toBe(
+        "strict-origin-when-cross-origin",
+      );
+      expect(headers["x-frame-options"], path).toBe("DENY");
+      expect(headers["permissions-policy"], path).toBe(
+        "camera=(), microphone=(), geolocation=()",
+      );
+    }
+    // The studio keeps its own private headers on top.
+    const studio = (await request.get("/studio/login")).headers();
+    expect(studio["cache-control"]).toContain("no-store");
+  });
 });
