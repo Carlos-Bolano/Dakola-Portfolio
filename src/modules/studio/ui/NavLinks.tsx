@@ -7,6 +7,8 @@ import styles from "./StudioShell.module.css";
 export interface NavItem {
   readonly href: string;
   readonly label: string;
+  /** A count shown after the label (unread messages); `text` is the spoken form. */
+  readonly badge?: { readonly count: number; readonly text: string };
 }
 
 /** Studio section links; the current section is marked with aria-current. */
@@ -33,6 +35,14 @@ export function NavLinks({
             className={styles.navLink}
           >
             {item.label}
+            {item.badge && item.badge.count > 0 ? (
+              <>
+                <span aria-hidden="true" className={styles.badge}>
+                  {item.badge.count}
+                </span>
+                <span className={styles.srOnly}>, {item.badge.text}</span>
+              </>
+            ) : null}
           </Link>
         );
       })}

@@ -1,7 +1,7 @@
 import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/shared/i18n/locale";
-import { localeFromPathname, negotiateLocale } from "@/shared/i18n/negotiate";
+import { decidedLocale, localeFromPathname } from "@/shared/i18n/negotiate";
 import { LOCALE_COOKIE, routing } from "@/shared/i18n/routing";
 import { updateStudioSession } from "@/modules/studio/server/proxy-session";
 import { createPublicSupabase } from "@/shared/supabase/public";
@@ -37,16 +37,11 @@ export default async function proxy(request: NextRequest) {
   if (request.nextUrl.pathname === "/") {
     const cookie = request.cookies.get(LOCALE_COOKIE)?.value;
     const acceptLanguage = request.headers.get("accept-language");
-    // Only hit the database when neither the cookie nor the browser decides.
-    const decided = negotiateLocale({
-      cookie,
-      acceptLanguage,
-      fallback: DEFAULT_LOCALE,
-    });
-    const undecided =
-      !isLocale(cookie) &&
-      negotiateLocale({ cookie, acceptLanguage, fallback: "es" }) !== decided;
-    const locale = undecided ? await settingsDefaultLocale() : decided;
+    // Only hit the database when neither the cookie nor the browser decides:
+    // then the site's default language from the studio settings applies.
+    const locale =
+      decidedLocale({ cookie, acceptLanguage }) ??
+      (await settingsDefaultLocale());
 
     const url = request.nextUrl.clone();
     url.pathname = `/${locale}`;

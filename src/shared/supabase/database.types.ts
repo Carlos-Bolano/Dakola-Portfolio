@@ -434,7 +434,6 @@ export type Database = {
       settings: {
         Row: {
           artist_name: string;
-          contact_email: string | null;
           created_at: string;
           default_locale: Database["public"]["Enums"]["locale"];
           email: string | null;
@@ -445,7 +444,6 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           artist_name: string;
-          contact_email?: string | null;
           created_at?: string;
           default_locale?: Database["public"]["Enums"]["locale"];
           email?: string | null;
@@ -455,7 +453,6 @@ export type Database = {
         };
         Update: {
           artist_name?: string;
-          contact_email?: string | null;
           created_at?: string;
           default_locale?: Database["public"]["Enums"]["locale"];
           email?: string | null;
@@ -472,6 +469,7 @@ export type Database = {
           about_headline: string;
           about_obsessions: string[];
           available_for: string;
+          contact_email: string;
           intro: string;
           locale: Database["public"]["Enums"]["locale"];
           site_description: string;
@@ -485,6 +483,7 @@ export type Database = {
           about_headline?: string;
           about_obsessions?: string[];
           available_for?: string;
+          contact_email?: string;
           intro?: string;
           locale: Database["public"]["Enums"]["locale"];
           site_description?: string;
@@ -497,6 +496,7 @@ export type Database = {
           about_headline?: string;
           about_obsessions?: string[];
           available_for?: string;
+          contact_email?: string;
           intro?: string;
           locale?: Database["public"]["Enums"]["locale"];
           site_description?: string;

@@ -34,3 +34,15 @@ export function orderToSort(
 export function sameOrder(a: readonly string[], b: readonly string[]): boolean {
   return a.length === b.length && a.every((id, i) => id === b[i]);
 }
+
+/** True when both lists hold exactly the same ids (any order, no repeats). */
+export function sameIdSet(
+  current: readonly string[],
+  proposed: readonly string[],
+): boolean {
+  return (
+    current.length === proposed.length &&
+    new Set(proposed).size === proposed.length &&
+    proposed.every((id) => current.includes(id))
+  );
+}

@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { resolveContactEmail } from "@/modules/settings/domain/contact-email";
 import type { SettingsRecord } from "@/modules/settings/domain/settings";
 import { SignatureMark } from "@/shared/design-system";
 import { resolveFields } from "@/shared/i18n/fallback";
@@ -23,7 +24,7 @@ export async function SiteFooter({
     resolveFields(locale, settings?.translations ?? {}, ["tagline"]).values
       .tagline || t("tagline");
   const instagram = instagramUrl(settings?.settings.instagram);
-  const email = settings?.settings.email;
+  const email = resolveContactEmail(locale, settings);
 
   return (
     <footer className={styles.footer}>

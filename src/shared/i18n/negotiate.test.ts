@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  decidedLocale,
   localeFromPathname,
   negotiateLocale,
   parseAcceptLanguage,
@@ -69,5 +70,27 @@ describe("localeFromPathname", () => {
     expect(localeFromPathname("/")).toBeNull();
     expect(localeFromPathname("/fr/about")).toBeNull();
     expect(localeFromPathname("/english")).toBeNull();
+  });
+});
+
+describe("decidedLocale", () => {
+  it("is the remembered cookie when valid", () => {
+    expect(decidedLocale({ cookie: "es", acceptLanguage: "en" })).toBe("es");
+  });
+
+  it("is the first Accept-Language match", () => {
+    expect(
+      decidedLocale({ cookie: undefined, acceptLanguage: "fr, es-MX" }),
+    ).toBe("es");
+  });
+
+  it("is null when neither the cookie nor the browser decides, so the site default applies", () => {
+    expect(
+      decidedLocale({ cookie: undefined, acceptLanguage: "fr-FR" }),
+    ).toBeNull();
+    expect(decidedLocale({ cookie: "xx", acceptLanguage: null })).toBeNull();
+    expect(
+      decidedLocale({ cookie: undefined, acceptLanguage: "*" }),
+    ).toBeNull();
   });
 });

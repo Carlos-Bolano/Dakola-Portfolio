@@ -259,7 +259,7 @@ test.describe("shell", () => {
     ).toHaveAttribute("href", "https://instagram.com/DAKOLA__");
     await expect(footer.getByRole("link", { name: "Correo" })).toHaveAttribute(
       "href",
-      "mailto:hello@dakola.studio",
+      "mailto:hola@dakola.studio",
     );
     await expect(footer.getByRole("img", { name: "Dakola" })).toBeVisible();
     await expect(footer).toContainText("© 2026 DAKOLA");

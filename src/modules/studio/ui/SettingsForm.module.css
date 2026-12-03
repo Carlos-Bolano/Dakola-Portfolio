@@ -1,0 +1,111 @@
+/* Settings (design: DAKOLA Studio, "Settings"): one column, sections with a hairline. */
+
+.form {
+  display: grid;
+  gap: 40px;
+  max-width: 760px;
+}
+
+.title {
+  margin: 0;
+  font: 400 clamp(28px, 4cqw, 40px) / 1.1 var(--font-display);
+}
+
+.banner {
+  padding: 12px 14px;
+  border: 1px dashed var(--studio-danger);
+  font-size: 14px;
+}
+
+.section {
+  display: grid;
+  gap: 18px;
+}
+
+.sectionTitle {
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-hairline);
+  font: 400 22px / 1.2 var(--font-display);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.select {
+  max-width: 320px;
+}
+
+.note {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.save {
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 13px 20px;
+  background: var(--color-ink);
+  color: var(--color-cream);
+  border: 0;
+  border-radius: 2px;
+  font: 500 var(--text-caption) / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta-tight);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity var(--duration-studio) var(--ease-standard);
+}
+
+.save:hover {
+  opacity: 0.85;
+}
+
+.save:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.status {
+  display: inline-block;
+}
+
+.saved,
+.unsaved {
+  display: inline-block;
+  padding: 4px 8px;
+  font: 500 var(--text-caption) / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta-tight);
+  text-transform: uppercase;
+}
+
+.saved {
+  animation: settings-pulse 0.8s ease-out both;
+}
+
+@keyframes settings-pulse {
+  from {
+    background: var(--color-firefly);
+  }
+
+  to {
+    background: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saved {
+    animation: none;
+  }
+}

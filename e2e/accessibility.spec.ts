@@ -164,6 +164,36 @@ for (const [viewportName, viewport] of Object.entries(VIEWPORTS)) {
         await context.close();
       });
 
+      test(`${locale} studio collections, sketchbook, messages and settings have no serious or critical violations`, async ({
+        browser,
+        baseURL,
+      }) => {
+        test.setTimeout(90_000); // four pages, cold on the first run
+        const context = await browser.newContext({
+          baseURL,
+          viewport,
+          reducedMotion: "reduce",
+          storageState: await artistStorageState(browser, baseURL!),
+        });
+        await context.addCookies([
+          { name: "STUDIO_LOCALE", value: locale, url: baseURL! + "/studio" },
+        ]);
+        const page = await context.newPage();
+        const heading = page.getByRole("heading", { level: 1 });
+        for (const path of [
+          "/studio/collections",
+          "/studio/sketchbook",
+          "/studio/messages",
+          "/studio/settings",
+        ]) {
+          await page.goto(path);
+          await expect(heading).toBeVisible();
+          await page.waitForLoadState("networkidle");
+          expect(await seriousViolations(page), path).toEqual([]);
+        }
+        await context.close();
+      });
+
       test(`${locale} studio artwork editor has no serious or critical violations`, async ({
         browser,
         baseURL,

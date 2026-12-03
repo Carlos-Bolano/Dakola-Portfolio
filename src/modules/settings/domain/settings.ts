@@ -4,7 +4,6 @@ export interface SiteSettings {
   readonly artistName: string;
   readonly email: string | null;
   readonly instagram: string | null;
-  readonly contactEmail: string | null;
   readonly defaultLocale: Locale;
 }
 
@@ -19,6 +18,8 @@ export interface SettingsTranslation {
   readonly aboutApproach: string;
   readonly aboutObsessions: readonly string[];
   readonly availableFor: string;
+  /** Address shown to visitors reading this language; may be empty. */
+  readonly contactEmail: string;
 }
 
 export interface SettingsRecord {

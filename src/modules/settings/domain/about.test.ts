@@ -17,6 +17,7 @@ function translation(
     aboutApproach: `approach ${locale}`,
     aboutObsessions: [`one ${locale}`, `two ${locale}`],
     availableFor: `available ${locale}`,
+    contactEmail: "",
     ...overrides,
   };
 }

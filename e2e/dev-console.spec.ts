@@ -111,7 +111,8 @@ test("the studio logs no console errors when navigating signed in", async ({
   page.on("pageerror", (error) => problems.push(error.message));
 
   await signInThroughForm(page, ARTIST);
-  await expect(page).toHaveURL(/\/studio$/);
+  // The first request compiles the studio in dev mode.
+  await expect(page).toHaveURL(/\/studio$/, { timeout: 30_000 });
   await page.waitForLoadState("networkidle"); // wait for hydration
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
@@ -119,13 +120,20 @@ test("the studio logs no console errors when navigating signed in", async ({
   for (const [name, path] of [
     ["Illustrations", "/studio/artworks"],
     ["Collections", "/studio/collections"],
+    ["Sketchbook", "/studio/sketchbook"],
+    ["Messages", "/studio/messages"],
     ["Analytics", "/studio/analytics"],
     ["Settings", "/studio/settings"],
     ["Dashboard", "/studio"],
     ["Illustrations", "/studio/artworks"],
   ] as const) {
-    await nav.getByRole("link", { name, exact: true }).click();
-    await expect(page).toHaveURL(new RegExp(`${path}$`), { timeout: 30_000 });
+    // The Messages link may carry an unread badge after its label.
+    await nav
+      .getByRole("link", {
+        name: new RegExp("^" + name + "[^A-Za-z]|^" + name + "$"),
+      })
+      .click();
+    await expect(page).toHaveURL(new RegExp(path + "$"), { timeout: 30_000 });
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   }
 
@@ -154,7 +162,9 @@ test("the studio logs no console errors when navigating signed in", async ({
     .filter({ hasText: "The Frog Who Dressed Up" })
     .getByRole("link", { name: /^Edit/ })
     .click();
-  await expect(page).toHaveURL(/\/studio\/artworks\/[0-9a-f-]{36}$/);
+  await expect(page).toHaveURL(/\/studio\/artworks\/[0-9a-f-]{36}$/, {
+    timeout: 30_000,
+  });
   await expect(
     page.getByRole("heading", { level: 1, name: "The Frog Who Dressed Up" }),
   ).toBeVisible();

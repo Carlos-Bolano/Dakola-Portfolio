@@ -3,7 +3,7 @@ import { requireArtist } from "../server/auth";
 import { getStudioLocale } from "../server/locale";
 import { StudioPlaceholder } from "./StudioPlaceholder";
 
-type Section = "dashboard" | "collections" | "analytics" | "settings";
+type Section = "dashboard" | "analytics";
 
 /** A studio section a later phase builds; keeps the guard on the page itself. */
 export async function StudioSectionPage({ section }: { section: Section }) {

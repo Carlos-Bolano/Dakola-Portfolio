@@ -17,13 +17,18 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      testIgnore: ["dev-console.spec.ts", "studio-editor.spec.ts"],
+      testIgnore: [
+        "dev-console.spec.ts",
+        "studio-editor.spec.ts",
+        "studio-admin.spec.ts",
+      ],
       use: { ...devices["Desktop Chrome"] },
     },
     {
-      // Creates and removes artworks the public site shows: runs alone, last.
+      // Creates and removes artworks, collections, sketches, messages and settings
+      // the public site shows: runs alone, last.
       name: "studio-editor",
-      testMatch: "studio-editor.spec.ts",
+      testMatch: ["studio-editor.spec.ts", "studio-admin.spec.ts"],
       dependencies: ["chromium"],
       use: { ...devices["Desktop Chrome"] },
     },
@@ -31,6 +36,9 @@ export default defineConfig({
       // Next.js dev-mode validation (instant navigations) only reports in dev.
       name: "dev-console",
       testMatch: "dev-console.spec.ts",
+      // Alone and last: it is timing sensitive (cold dev compiles) and must not
+      // compete with the other projects for the machine.
+      dependencies: ["studio-editor"],
       use: { ...devices["Desktop Chrome"], baseURL: "http://localhost:3100" },
     },
   ],

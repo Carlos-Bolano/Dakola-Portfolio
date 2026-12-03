@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { moveId, moveItem, orderToSort, sameOrder } from "./reorder";
+import { moveId, moveItem, orderToSort, sameIdSet, sameOrder } from "./reorder";
 
 describe("moveItem", () => {
   it("moves an item to a new index", () => {
@@ -44,5 +44,18 @@ describe("sameOrder", () => {
     expect(sameOrder(["a", "b"], ["a", "b"])).toBe(true);
     expect(sameOrder(["a", "b"], ["b", "a"])).toBe(false);
     expect(sameOrder(["a"], ["a", "b"])).toBe(false);
+  });
+});
+
+describe("sameIdSet", () => {
+  it("is true for the same ids in any order", () => {
+    expect(sameIdSet(["a", "b", "c"], ["c", "a", "b"])).toBe(true);
+  });
+
+  it("is false for a missing, extra, unknown or repeated id", () => {
+    expect(sameIdSet(["a", "b"], ["a"])).toBe(false);
+    expect(sameIdSet(["a"], ["a", "b"])).toBe(false);
+    expect(sameIdSet(["a", "b"], ["a", "z"])).toBe(false);
+    expect(sameIdSet(["a", "b"], ["a", "a"])).toBe(false);
   });
 });

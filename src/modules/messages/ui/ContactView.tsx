@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import type { SettingsRecord } from "@/modules/settings/domain/settings";
+import { resolveContactEmail } from "@/modules/settings/domain/contact-email";
 import { Marginalia } from "@/shared/design-system";
 import type { Locale } from "@/shared/i18n/locale";
 import { instagramHandle, instagramUrl } from "@/shared/shell/nav";
@@ -13,7 +14,7 @@ export interface ContactViewProps {
 
 export async function ContactView({ locale, settings }: ContactViewProps) {
   const t = await getTranslations("Contact");
-  const email = settings?.settings.contactEmail ?? settings?.settings.email;
+  const email = resolveContactEmail(locale, settings);
   const instagram = settings?.settings.instagram;
   const igHref = instagramUrl(instagram);
 

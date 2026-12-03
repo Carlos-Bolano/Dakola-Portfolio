@@ -1,15 +1,21 @@
 import type { ReactNode } from "react";
 import type { Locale } from "@/shared/i18n/locale";
-import type { StudioMessages } from "../messages";
+import { fill, type StudioMessages } from "../messages";
 import { signOut } from "./actions";
 import { LanguageToggle } from "./LanguageToggle";
 import { NavLinks, type NavItem } from "./NavLinks";
 import styles from "./StudioShell.module.css";
 
+/**
+ * The design's five sections plus the Sketchbook and Messages screens that the
+ * decisions table adds, placed beside the content they sit with.
+ */
 const SECTIONS = [
   ["/studio", "dashboard"],
   ["/studio/artworks", "artworks"],
   ["/studio/collections", "collections"],
+  ["/studio/sketchbook", "sketchbook"],
+  ["/studio/messages", "messages"],
   ["/studio/analytics", "analytics"],
   ["/studio/settings", "settings"],
 ] as const;
@@ -18,15 +24,23 @@ const SECTIONS = [
 export function StudioShell({
   locale,
   t,
+  unreadMessages = 0,
   children,
 }: {
   locale: Locale;
   t: StudioMessages;
+  unreadMessages?: number;
   children: ReactNode;
 }) {
   const items: NavItem[] = SECTIONS.map(([href, key]) => ({
     href,
     label: t.nav[key],
+    ...(key === "messages" && {
+      badge: {
+        count: unreadMessages,
+        text: fill(t.shell.unread, { n: String(unreadMessages) }),
+      },
+    }),
   }));
   return (
     <div className={styles.frame}>

@@ -23,6 +23,7 @@ import {
 import { UPLOAD_ACCEPT, validateUpload } from "../domain/media-pipeline";
 import { moveId, moveItem } from "../domain/reorder";
 import { fill, type StudioMessages } from "../messages";
+import { contentTypeOf } from "./upload-file";
 import {
   finalizeImageUploadAction,
   removeImageAction,
@@ -59,22 +60,6 @@ export interface PicturesSectionProps {
   /** Language of the text fields being edited. */
   locale: Locale;
   t: PicturesMessages;
-}
-
-const TYPE_BY_EXTENSION: Record<string, string> = {
-  jpg: "image/jpeg",
-  jpeg: "image/jpeg",
-  png: "image/png",
-  webp: "image/webp",
-  tif: "image/tiff",
-  tiff: "image/tiff",
-};
-
-/** Some systems report no type for TIFF files: fall back to the extension. */
-function contentTypeOf(file: File): string {
-  if (file.type) return file.type;
-  const extension = file.name.split(".").pop()?.toLowerCase() ?? "";
-  return TYPE_BY_EXTENSION[extension] ?? "";
 }
 
 function sourcesOf(image: EditorImage) {

@@ -34,13 +34,25 @@ export function negotiateLocale({
   acceptLanguage,
   fallback,
 }: NegotiationInput): Locale {
-  if (isLocale(cookie)) return cookie;
-  for (const tag of parseAcceptLanguage(acceptLanguage)) {
+  return decidedLocale({ cookie, acceptLanguage }) ?? fallback;
+}
+
+/**
+ * The language the visitor's own signals decide (remembered cookie, then
+ * Accept-Language), or null when neither does. Null is when the site's default
+ * language from the studio settings applies.
+ */
+export function decidedLocale(input: {
+  cookie: string | undefined;
+  acceptLanguage: string | null | undefined;
+}): Locale | null {
+  if (isLocale(input.cookie)) return input.cookie;
+  for (const tag of parseAcceptLanguage(input.acceptLanguage)) {
     const language = tag.split("-")[0];
     const match = LOCALES.find((locale) => locale === language);
     if (match) return match;
   }
-  return fallback;
+  return null;
 }
 
 /** The locale in the first path segment, or null when there is none. */

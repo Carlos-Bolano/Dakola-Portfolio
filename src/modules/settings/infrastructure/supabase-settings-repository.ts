@@ -22,7 +22,6 @@ export function createSupabaseSettingsRepository(
           artistName: row.artist_name,
           email: row.email,
           instagram: row.instagram,
-          contactEmail: row.contact_email,
           defaultLocale: row.default_locale,
         },
         translations: byLocale(
@@ -37,6 +36,7 @@ export function createSupabaseSettingsRepository(
             aboutApproach: t.about_approach,
             aboutObsessions: t.about_obsessions,
             availableFor: t.available_for,
+            contactEmail: t.contact_email,
           })),
         ),
       };

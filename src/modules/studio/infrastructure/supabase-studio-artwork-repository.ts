@@ -7,7 +7,7 @@ import type {
 import { buildDeletePlan } from "../domain/delete-plan";
 
 /** Smallest variant of the main image, used as the list thumbnail. */
-function smallestMainVariant(
+export function smallestMainVariant(
   images: readonly { kind: string; variants: unknown }[],
 ): string | null {
   for (const image of images) {
