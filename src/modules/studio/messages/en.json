@@ -27,8 +27,7 @@
     "dashboard": "Your numbers will show up here soon.",
     "collections": "Collection management is coming soon.",
     "analytics": "Analytics are coming soon.",
-    "settings": "Settings are coming soon.",
-    "back": "← Illustrations"
+    "settings": "Settings are coming soon."
   },
   "artworks": {
     "title": "Illustrations",
@@ -67,7 +66,134 @@
     "thumbnailAlt": ""
   },
   "editor": {
+    "back": "← Illustrations",
     "newTitle": "New artwork",
-    "soon": "The artwork editor is coming in the next step."
+    "notFound": "We couldn't find that artwork. It may have been deleted.",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "unsaved": "Unsaved changes",
+    "statusGroup": "Visibility",
+    "words": {
+      "title": "Words",
+      "note": "Write in whichever language comes first. Nothing here is required.",
+      "tabs": "Language of the text",
+      "draftWord": "draft",
+      "esMissing": "Spanish isn't finished. Until it is, visitors reading in Spanish will see the English text with a small note.",
+      "sharedSlug": "Use the same slug for both languages"
+    },
+    "fields": {
+      "title": "Title",
+      "slug": "Slug",
+      "description": "Description",
+      "story": "Story",
+      "inspiration": "Inspiration",
+      "artistNote": "Artist note",
+      "alt": "Image alt text"
+    },
+    "placeholders": {
+      "en": {
+        "slug": "the-frog…",
+        "description": "One quiet line",
+        "story": "Two or three short paragraphs",
+        "inspiration": "The little things behind it",
+        "artistNote": "In your own voice",
+        "alt": "What someone would see"
+      },
+      "es": {
+        "slug": "la-rana…",
+        "description": "Una línea tranquila",
+        "story": "Dos o tres párrafos cortos",
+        "inspiration": "Las pequeñas cosas detrás",
+        "artistNote": "Con tu propia voz",
+        "alt": "Lo que alguien vería"
+      }
+    },
+    "facts": {
+      "title": "Facts",
+      "plateNo": "Plate number",
+      "plateHint": "The next free number is {n}.",
+      "year": "Year",
+      "collection": "Collection",
+      "noCollection": "No collection",
+      "category": "Category",
+      "medium": "Medium",
+      "tools": "Tools",
+      "dimensions": "Dimensions"
+    },
+    "pictures": {
+      "title": "Pictures",
+      "saveFirst": "Save the artwork once, then you can add pictures.",
+      "types": "JPG, PNG, WebP or TIFF · up to 30 MB",
+      "main": "Main artwork",
+      "mainHint": "1 picture · web sizes are made for you, the original stays private",
+      "process": "Process images",
+      "processHint": "Drag to reorder, or use the arrows",
+      "detail": "Detail images",
+      "detailHint": "Close-up crops, in any order",
+      "downloads": "Downloads",
+      "downloadsHint": "Phone, desktop and printable files are made from the main artwork when downloads are on.",
+      "choose": "Add a picture",
+      "replace": "Replace picture",
+      "dropHere": "or drop a file here",
+      "uploading": "Uploading…",
+      "processing": "Making the web sizes…",
+      "uploaded": "Picture added",
+      "refused": {
+        "type": "That file type isn't supported. Use a JPG, PNG, WebP or TIFF.",
+        "size": "That file is too big. The limit is 30 MB.",
+        "empty": "That file is empty.",
+        "notFound": "Save the artwork first, then add pictures.",
+        "failed": "That didn't work — the picture wasn't added. Try again.",
+        "unreadable": "We couldn't read that picture. Try exporting it again."
+      },
+      "listLabel": "{kind} pictures",
+      "item": "Picture {n}",
+      "mainAlt": "Main artwork",
+      "caption": "Caption",
+      "alt": "Alt text",
+      "remove": "Remove",
+      "removeLabel": "Remove picture {n}",
+      "removeMain": "Remove the main picture",
+      "removeQuestion": "Remove this picture for good?",
+      "removeYes": "Yes, remove",
+      "removeNo": "Keep it",
+      "removed": "Picture removed",
+      "removeFailed": "That didn't work — the picture is still there. Try again.",
+      "moveEarlier": "Move picture {n} earlier",
+      "moveLater": "Move picture {n} later",
+      "dragHandle": "Drag picture {n} to reorder",
+      "moved": "Picture moved to position {n}",
+      "reorderFailed": "That didn't work — the order wasn't changed. Try again.",
+      "empty": "No pictures yet."
+    },
+    "toggles": {
+      "title": "What the page shows",
+      "process": "Show process",
+      "inspiration": "Show inspiration",
+      "note": "Show artist note",
+      "downloads": "Enable downloads"
+    },
+    "publish": {
+      "intro": "It can't be published yet. Still needed:",
+      "outro": "Nothing was saved. Save it as a draft to keep your work.",
+      "title": "A title in English",
+      "description": "A one-line description in English",
+      "story": "A story in English",
+      "mainImage": "A main picture",
+      "mainAlt": "Alt text for the main picture, in English"
+    },
+    "errors": {
+      "saveFailed": "That didn't work — nothing was saved. Try again.",
+      "fixBelow": "Nothing was saved yet. Please check the fields marked below.",
+      "invalid": "That doesn't look right.",
+      "tooLong": "That's a little too long.",
+      "slugFormat": "Use letters and numbers, with hyphens between words.",
+      "slugTaken": "Another artwork already uses this slug. Try a different one.",
+      "yearInvalid": "Use a four-digit year, like 2025.",
+      "plateInvalid": "Use a whole number, starting at 1.",
+      "plateTaken": "Another artwork already has this plate number.",
+      "formTaken": "That slug or plate number is already used by another artwork."
+    }
   }
 }

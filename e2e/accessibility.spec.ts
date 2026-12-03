@@ -29,6 +29,9 @@ const PAGES = {
   },
 } as const;
 
+/** A seeded artwork, opened read only by the editor checks. */
+const SEED_ARTWORK_ID = "a0000000-0000-4000-8000-000000000014";
+
 const VIEWPORTS = {
   desktop: { width: 1440, height: 900 },
   mobile: { width: 390, height: 844 },
@@ -157,6 +160,55 @@ for (const [viewportName, viewport] of Object.entries(VIEWPORTS)) {
           .last()
           .click();
         await expect(page.getByRole("group").first()).toBeVisible();
+        expect(await seriousViolations(page)).toEqual([]);
+        await context.close();
+      });
+
+      test(`${locale} studio artwork editor has no serious or critical violations`, async ({
+        browser,
+        baseURL,
+      }) => {
+        const context = await browser.newContext({
+          baseURL,
+          viewport,
+          reducedMotion: "reduce",
+          storageState: await artistStorageState(browser, baseURL!),
+        });
+        await context.addCookies([
+          { name: "STUDIO_LOCALE", value: locale, url: baseURL! + "/studio" },
+        ]);
+        const page = await context.newPage();
+        const tab = (code: "EN" | "ES") =>
+          page.getByRole("tab", { name: new RegExp(`^${code}`) });
+        const heading = page.getByRole("heading", { level: 1 });
+
+        // A saved artwork (read only): both language tabs.
+        await page.goto(`/studio/artworks/${SEED_ARTWORK_ID}`);
+        await expect(heading).toBeVisible();
+        await page.waitForLoadState("networkidle");
+        expect(await seriousViolations(page)).toEqual([]);
+        await tab("ES").click();
+        await expect(tab("ES")).toHaveAttribute("aria-selected", "true");
+        expect(await seriousViolations(page)).toEqual([]);
+
+        // A new artwork with the calm "cannot publish yet" message open
+        // (incomplete, so nothing is saved).
+        await page.goto("/studio/artworks/new");
+        await expect(heading).toBeVisible();
+        await page.waitForLoadState("networkidle");
+        expect(await seriousViolations(page)).toEqual([]);
+        await page
+          .getByRole("radio", {
+            name: locale === "en" ? "Published" : "Publicada",
+          })
+          .click();
+        await page
+          .getByRole("button", {
+            name: locale === "en" ? "Save" : "Guardar",
+            exact: true,
+          })
+          .click();
+        await expect(page.getByTestId("editor-banner")).toBeVisible();
         expect(await seriousViolations(page)).toEqual([]);
         await context.close();
       });

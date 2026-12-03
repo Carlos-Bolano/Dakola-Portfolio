@@ -14,16 +14,3 @@ export async function StudioSectionPage({ section }: { section: Section }) {
     <StudioPlaceholder title={t.nav[section]} note={t.placeholder[section]} />
   );
 }
-
-/** Placeholder for the artwork editor (slice 5b). */
-export async function StudioEditorPage({ isNew }: { isNew: boolean }) {
-  await requireArtist();
-  const t = getStudioMessages(await getStudioLocale());
-  return (
-    <StudioPlaceholder
-      title={isNew ? t.editor.newTitle : t.nav.artworks}
-      note={t.editor.soon}
-      back={t.placeholder.back}
-    />
-  );
-}

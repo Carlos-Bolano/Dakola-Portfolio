@@ -27,8 +27,7 @@
     "dashboard": "Tus números aparecerán aquí pronto.",
     "collections": "La gestión de colecciones llega pronto.",
     "analytics": "Las visitas llegan pronto.",
-    "settings": "Los ajustes llegan pronto.",
-    "back": "← Ilustraciones"
+    "settings": "Los ajustes llegan pronto."
   },
   "artworks": {
     "title": "Ilustraciones",
@@ -67,7 +66,134 @@
     "thumbnailAlt": ""
   },
   "editor": {
+    "back": "← Ilustraciones",
     "newTitle": "Nueva obra",
-    "soon": "El editor de obras llega en el siguiente paso."
+    "notFound": "No encontramos esa obra. Puede que se haya eliminado.",
+    "save": "Guardar",
+    "saving": "Guardando…",
+    "saved": "Guardado",
+    "unsaved": "Cambios sin guardar",
+    "statusGroup": "Visibilidad",
+    "words": {
+      "title": "Palabras",
+      "note": "Escribe en el idioma que te salga primero. Nada de esto es obligatorio.",
+      "tabs": "Idioma del texto",
+      "draftWord": "borrador",
+      "esMissing": "Falta terminar el español. Mientras tanto, quien lea en español verá el texto en inglés con una nota pequeña.",
+      "sharedSlug": "Usar el mismo slug en ambos idiomas"
+    },
+    "fields": {
+      "title": "Título",
+      "slug": "Slug",
+      "description": "Descripción",
+      "story": "Historia",
+      "inspiration": "Inspiración",
+      "artistNote": "Nota de la artista",
+      "alt": "Texto alternativo de la imagen"
+    },
+    "placeholders": {
+      "en": {
+        "slug": "the-frog…",
+        "description": "One quiet line",
+        "story": "Two or three short paragraphs",
+        "inspiration": "The little things behind it",
+        "artistNote": "In your own voice",
+        "alt": "What someone would see"
+      },
+      "es": {
+        "slug": "la-rana…",
+        "description": "Una línea tranquila",
+        "story": "Dos o tres párrafos cortos",
+        "inspiration": "Las pequeñas cosas detrás",
+        "artistNote": "Con tu propia voz",
+        "alt": "Lo que alguien vería"
+      }
+    },
+    "facts": {
+      "title": "Datos",
+      "plateNo": "Número de lámina",
+      "plateHint": "El siguiente número libre es {n}.",
+      "year": "Año",
+      "collection": "Colección",
+      "noCollection": "Sin colección",
+      "category": "Categoría",
+      "medium": "Técnica",
+      "tools": "Herramientas",
+      "dimensions": "Dimensiones"
+    },
+    "pictures": {
+      "title": "Imágenes",
+      "saveFirst": "Guarda la obra una vez y después podrás agregar imágenes.",
+      "types": "JPG, PNG, WebP o TIFF · hasta 30 MB",
+      "main": "Obra principal",
+      "mainHint": "1 imagen · los tamaños web se hacen solos, el original queda privado",
+      "process": "Imágenes del proceso",
+      "processHint": "Arrastra para ordenar, o usa las flechas",
+      "detail": "Imágenes de detalle",
+      "detailHint": "Recortes de cerca, en cualquier orden",
+      "downloads": "Descargas",
+      "downloadsHint": "Los archivos para celular, escritorio e impresión se hacen con la obra principal cuando las descargas están activas.",
+      "choose": "Agregar una imagen",
+      "replace": "Cambiar imagen",
+      "dropHere": "o suelta un archivo aquí",
+      "uploading": "Subiendo…",
+      "processing": "Preparando los tamaños web…",
+      "uploaded": "Imagen agregada",
+      "refused": {
+        "type": "Ese tipo de archivo no se puede usar. Sube un JPG, PNG, WebP o TIFF.",
+        "size": "Ese archivo es demasiado grande. El límite es 30 MB.",
+        "empty": "Ese archivo está vacío.",
+        "notFound": "Guarda primero la obra y luego agrega imágenes.",
+        "failed": "No funcionó — la imagen no se agregó. Inténtalo de nuevo.",
+        "unreadable": "No pudimos leer esa imagen. Prueba a exportarla otra vez."
+      },
+      "listLabel": "Imágenes: {kind}",
+      "item": "Imagen {n}",
+      "mainAlt": "Obra principal",
+      "caption": "Pie de imagen",
+      "alt": "Texto alternativo",
+      "remove": "Quitar",
+      "removeLabel": "Quitar la imagen {n}",
+      "removeMain": "Quitar la imagen principal",
+      "removeQuestion": "¿Quitar esta imagen para siempre?",
+      "removeYes": "Sí, quitar",
+      "removeNo": "Dejarla",
+      "removed": "Imagen quitada",
+      "removeFailed": "No funcionó — la imagen sigue ahí. Inténtalo de nuevo.",
+      "moveEarlier": "Mover la imagen {n} antes",
+      "moveLater": "Mover la imagen {n} después",
+      "dragHandle": "Arrastra la imagen {n} para ordenar",
+      "moved": "Imagen movida a la posición {n}",
+      "reorderFailed": "No funcionó — el orden no cambió. Inténtalo de nuevo.",
+      "empty": "Todavía no hay imágenes."
+    },
+    "toggles": {
+      "title": "Lo que muestra la página",
+      "process": "Mostrar el proceso",
+      "inspiration": "Mostrar la inspiración",
+      "note": "Mostrar la nota de la artista",
+      "downloads": "Permitir descargas"
+    },
+    "publish": {
+      "intro": "Todavía no se puede publicar. Falta:",
+      "outro": "No se guardó nada. Guárdala como borrador para conservar tu trabajo.",
+      "title": "Un título en inglés",
+      "description": "Una descripción de una línea en inglés",
+      "story": "Una historia en inglés",
+      "mainImage": "Una imagen principal",
+      "mainAlt": "Texto alternativo de la imagen principal, en inglés"
+    },
+    "errors": {
+      "saveFailed": "No funcionó — no se guardó nada. Inténtalo de nuevo.",
+      "fixBelow": "Todavía no se guardó nada. Revisa los campos marcados abajo.",
+      "invalid": "Esto no parece correcto.",
+      "tooLong": "Esto es un poco largo.",
+      "slugFormat": "Usa letras y números, con guiones entre palabras.",
+      "slugTaken": "Otra obra ya usa este slug. Prueba con uno distinto.",
+      "yearInvalid": "Usa un año de cuatro cifras, como 2025.",
+      "plateInvalid": "Usa un número entero, desde 1.",
+      "plateTaken": "Otra obra ya tiene este número de lámina.",
+      "formTaken": "Ese slug o número de lámina ya lo usa otra obra."
+    }
   }
 }

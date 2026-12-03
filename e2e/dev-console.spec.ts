@@ -133,6 +133,42 @@ test("the studio logs no console errors when navigating signed in", async ({
   await expect(page).toHaveURL(/\/studio\/artworks\/new$/);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
+  // The editor, by client navigation: type, switch language tabs, flip a
+  // toggle, then open a saved artwork from the list (nothing is saved).
+  await page.waitForLoadState("networkidle");
+  await page
+    .getByLabel("Title · EN", { exact: true })
+    .fill("Dev console check");
+  await expect(page.getByLabel("Slug · EN", { exact: true })).toHaveValue(
+    "dev-console-check",
+  );
+  await page.getByRole("tab", { name: /^ES/ }).click();
+  await page.getByLabel("Title · ES", { exact: true }).fill("Revisión");
+  await page.getByLabel("Use the same slug for both languages").uncheck();
+  await page.getByRole("switch", { name: "Show process" }).uncheck();
+  await page.getByRole("radio", { name: "Published" }).click();
+  await nav.getByRole("link", { name: "Illustrations", exact: true }).click();
+  await expect(page).toHaveURL(/\/studio\/artworks$/);
+  await page
+    .getByTestId("artwork-row")
+    .filter({ hasText: "The Frog Who Dressed Up" })
+    .getByRole("link", { name: /^Edit/ })
+    .click();
+  await expect(page).toHaveURL(/\/studio\/artworks\/[0-9a-f-]{36}$/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "The Frog Who Dressed Up" }),
+  ).toBeVisible();
+  await page.getByRole("tab", { name: /^ES/ }).click();
+  // (The page left behind by client navigation stays mounted but hidden.)
+  await expect(
+    page.getByLabel("Title · ES", { exact: true }).filter({ visible: true }),
+  ).toHaveValue("La rana que se arregló");
+  await page.getByRole("link", { name: "← Illustrations" }).click();
+  await expect(page).toHaveURL(/\/studio\/artworks$/);
+  await page.getByRole("link", { name: "+ Add new artwork" }).click();
+  await expect(page).toHaveURL(/\/studio\/artworks\/new$/);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
   // The language toggle (a Server Action) in both directions.
   await page
     .getByRole("group", { name: "Language" })

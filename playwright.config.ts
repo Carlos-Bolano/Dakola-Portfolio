@@ -17,7 +17,14 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      testIgnore: "dev-console.spec.ts",
+      testIgnore: ["dev-console.spec.ts", "studio-editor.spec.ts"],
+      use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      // Creates and removes artworks the public site shows: runs alone, last.
+      name: "studio-editor",
+      testMatch: "studio-editor.spec.ts",
+      dependencies: ["chromium"],
       use: { ...devices["Desktop Chrome"] },
     },
     {
