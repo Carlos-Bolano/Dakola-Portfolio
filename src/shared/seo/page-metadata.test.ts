@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildPageMetadata, openGraphLocale } from "./page-metadata";
 
+const site = { title: "DAKOLA", description: "Site description." };
 const hrefs = { en: "/en/about", es: "/es/sobre-mi" };
 
 describe("openGraphLocale", () => {
@@ -17,6 +18,7 @@ describe("buildPageMetadata", () => {
       title: "Sobre mí",
       description: "Quien dibuja.",
       hrefs,
+      site,
     });
     expect(m.title).toBe("Sobre mí");
     expect(m.description).toBe("Quien dibuja.");
@@ -36,6 +38,7 @@ describe("buildPageMetadata", () => {
       title: "Sobre mí",
       description: "Quien dibuja.",
       hrefs,
+      site,
     });
     expect(m.openGraph).toMatchObject({
       type: "website",
@@ -59,6 +62,7 @@ describe("buildPageMetadata", () => {
       title: null,
       description: "d",
       hrefs: { en: "/en", es: "/es" },
+      site,
     });
     expect(m.title).toEqual({ absolute: "DAKOLA" });
     expect(m.openGraph).toMatchObject({ title: "DAKOLA" });
@@ -69,13 +73,14 @@ describe("buildPageMetadata", () => {
       locale: "es",
       title: "Obra",
       hrefs: { es: "/es/obra/x" },
+      site,
     });
     expect(m.openGraph).toMatchObject({ alternateLocale: [] });
     expect(m.alternates?.languages).toEqual({
       es: "/es/obra/x",
       "x-default": "/es/obra/x",
     });
-    expect(m.description).toBeUndefined();
+    expect(m.description).toBe("Site description.");
   });
 
   it("names the site card for pages whose segment has none", () => {
@@ -83,6 +88,7 @@ describe("buildPageMetadata", () => {
       locale: "es",
       title: "Sobre mí",
       hrefs,
+      site,
       inheritCard: true,
     });
     expect(m.openGraph).toMatchObject({
@@ -90,7 +96,7 @@ describe("buildPageMetadata", () => {
     });
     expect(m.twitter).toMatchObject({ images: ["/es/opengraph-image"] });
     expect(
-      buildPageMetadata({ locale: "es", title: "x", hrefs }).openGraph,
+      buildPageMetadata({ locale: "es", title: "x", hrefs, site }).openGraph,
     ).not.toHaveProperty("images");
   });
 
@@ -100,7 +106,45 @@ describe("buildPageMetadata", () => {
       title: "T",
       hrefs: { en: "/en/artwork/t" },
       type: "article",
+      site,
     });
     expect(m.openGraph).toMatchObject({ type: "article" });
+  });
+});
+
+describe("buildPageMetadata with the studio's site title and description", () => {
+  const custom = { title: "Little worlds", description: "Painted slowly." };
+
+  it("suffixes titles, titles the home page and defaults the description", () => {
+    const page = buildPageMetadata({
+      locale: "en",
+      title: "About",
+      hrefs: { en: "/en/about" },
+      site: custom,
+    });
+    expect(page.description).toBe("Painted slowly.");
+    expect(page.openGraph).toMatchObject({
+      title: "About — Little worlds",
+      description: "Painted slowly.",
+    });
+    const home = buildPageMetadata({
+      locale: "en",
+      title: null,
+      hrefs: { en: "/en" },
+      site: custom,
+    });
+    expect(home.title).toEqual({ absolute: "Little worlds" });
+    expect(home.openGraph).toMatchObject({ title: "Little worlds" });
+  });
+
+  it("keeps a page's own description", () => {
+    const m = buildPageMetadata({
+      locale: "en",
+      title: "About",
+      description: "Own text.",
+      hrefs: { en: "/en/about" },
+      site: custom,
+    });
+    expect(m.description).toBe("Own text.");
   });
 });

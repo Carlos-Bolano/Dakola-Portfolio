@@ -28,9 +28,17 @@ export async function getPlaceholderLabeler() {
 export function resolveTitleAndAlt(
   locale: Locale,
   translations: ArtworkRecord["translations"],
-): { title: string; alt: string } {
-  const { values } = resolveFields(locale, translations, ["title", "alt"]);
-  return { title: values.title, alt: values.alt || values.title };
+): { title: string; alt: string; altLang?: Locale } {
+  const { values, borrowed } = resolveFields(locale, translations, [
+    "title",
+    "alt",
+  ]);
+  const altLang = values.alt ? borrowed.alt : borrowed.title;
+  return {
+    title: values.title,
+    alt: values.alt || values.title,
+    ...(altLang && { altLang }),
+  };
 }
 
 /**

@@ -332,6 +332,12 @@ test("create, translate, publish, edit, reorder, toggle and unpublish an artwork
     await expect(
       page.getByText("Spanish isn't finished.", { exact: false }),
     ).toBeVisible();
+    // Reloaded after the English-only save: the slug is not shared, and the
+    // Spanish one is empty until its title is typed (no English-slug leftover).
+    await expect(
+      page.getByLabel("Use the same slug for both languages"),
+    ).not.toBeChecked();
+    await expect(field(page, "Slug · ES")).toHaveValue("");
     await field(page, "Title · ES").fill(titleEs);
     await field(page, "Description · ES").fill(
       "Una polilla con un sombrero chico.",
@@ -342,8 +348,7 @@ test("create, translate, publish, edit, reorder, toggle and unpublish an artwork
     await field(page, "Image alt text · ES").fill("Una polilla con sombrero");
     await expect(page.getByRole("tab", { name: /^ES/ })).toHaveText("ES ✓");
     await expect(page.getByText("Spanish isn't finished.")).toHaveCount(0);
-    await page.getByLabel("Use the same slug for both languages").uncheck();
-    await expect(field(page, "Slug · ES")).toHaveValue(slugEs);
+    await expect(field(page, "Slug · ES")).toHaveValue(slugEs); // suggested from its title
     await saveButton(page).click();
     await expect(savedNotice()).toBeVisible();
 

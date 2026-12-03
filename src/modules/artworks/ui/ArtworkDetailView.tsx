@@ -232,6 +232,11 @@ export async function ArtworkDetailView({
           style={{ "--art-max": HERO_MAX[artwork.ratio] } as CSSProperties}
           image={main}
           alt={resolved.values.alt || resolved.values.title}
+          altLang={
+            resolved.values.alt
+              ? resolved.borrowed.alt
+              : resolved.borrowed.title
+          }
           ratio={artwork.ratio}
           room={mate}
           placeholderLabel={labelFor(artwork.plateNo, artwork.ratio)}
@@ -311,6 +316,7 @@ export async function ArtworkDetailView({
                     <ArtworkImage
                       image={image}
                       alt={text.alt}
+                      altLang={text.altLang}
                       ratio={
                         ratioFromDimensions(image.width, image.height) ?? "3/4"
                       }
@@ -354,6 +360,7 @@ export async function ArtworkDetailView({
                     <ArtworkImage
                       image={image}
                       alt={text.alt}
+                      altLang={text.altLang}
                       ratio={ratio}
                       room={mate}
                       sizes="(max-width: 760px) 50vw, 300px"

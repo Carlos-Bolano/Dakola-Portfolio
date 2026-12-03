@@ -6,6 +6,7 @@ import {
 } from "@/shared/design-system";
 import { cx } from "@/shared/design-system/primitives/cx";
 import type { Ratio } from "@/shared/domain/ratio";
+import type { Locale } from "@/shared/i18n/locale";
 import { getSupabaseEnv } from "@/shared/supabase/env";
 import { buildPublicMediaUrl } from "../domain/public-url";
 import { buildSrcSet } from "../domain/srcset";
@@ -28,6 +29,8 @@ export interface ArtworkImageProps {
    * (the surrounding link or caption already names it).
    */
   alt: string;
+  /** Language of `alt` when it was borrowed from the other language. */
+  altLang?: Locale;
   /** Box ratio; reserves the space so the page never shifts when the image loads. */
   ratio: Ratio;
   /** Placeholder color (callers pass the contrasting mate when on a same-room page). */
@@ -66,6 +69,7 @@ export interface ArtworkImageProps {
 export function ArtworkImage({
   image,
   alt,
+  altLang,
   ratio,
   room,
   placeholderLabel,
@@ -91,7 +95,7 @@ export function ArtworkImage({
         style={{ ...style, aspectRatio }}
         data-art=""
         {...(alt
-          ? { role: "img", "aria-label": alt }
+          ? { role: "img", "aria-label": alt, lang: altLang }
           : { "aria-hidden": true })}
       >
         <ArtworkPlaceholder
@@ -123,6 +127,7 @@ export function ArtworkImage({
         width={image.width ?? undefined}
         height={image.height ?? undefined}
         alt={alt}
+        lang={altLang}
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : undefined}
         decoding={priority ? "sync" : "async"}

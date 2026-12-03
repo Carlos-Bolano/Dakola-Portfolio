@@ -182,8 +182,11 @@ test.describe("not found", () => {
       await expect(page.locator("html")).toHaveAttribute("lang", locale);
       await expect(page.getByRole("heading", { name: title })).toBeVisible();
       await expect(page.locator("header")).toBeVisible();
-      // Slugs not known at build time are checked after the shell streams, so
-      // Next.js keeps status 200 and marks the page noindex instead.
+      await expect(page).toHaveTitle(
+        new RegExp(`^${title.replace(/\.$/, "")} — DAKOLA$`),
+      );
+      // Unknown slugs are rewritten to the 404 in the proxy; the page is also
+      // marked noindex.
       await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute(
         "content",
         "noindex",
@@ -196,6 +199,32 @@ test.describe("not found", () => {
   }) => {
     const response = await page.goto("/en/no/such/page");
     expect(response?.status()).toBe(404);
+  });
+
+  test("unknown detail slugs answer 404 on the very first request", async ({
+    request,
+  }) => {
+    const unique = `nope-${Math.random().toString(36).slice(2, 10)}`;
+    for (const path of [
+      `/en/artwork/${unique}`,
+      `/es/obra/${unique}`,
+      `/en/collections/${unique}`,
+      `/es/colecciones/${unique}`,
+    ]) {
+      const response = await request.get(path);
+      expect(response.status(), path).toBe(404);
+    }
+  });
+
+  test("real detail pages still answer 200", async ({ request }) => {
+    for (const path of [
+      FROG.en,
+      FROG.es,
+      "/en/collections/creatures-with-hats",
+      "/es/colecciones/luces-de-noche",
+    ]) {
+      expect((await request.get(path)).status(), path).toBe(200);
+    }
   });
 
   test("an English slug under the Spanish route is not found", async ({
@@ -221,6 +250,19 @@ test.describe("fallback note", () => {
         hasText: "I found this one on a Tuesday",
       }),
     ).toBeVisible();
+  });
+
+  test("marks borrowed English alt text of pictures as English", async ({
+    page,
+  }) => {
+    await page.goto(FROG.es);
+    const hero = page.getByRole("img", {
+      name: "A frog wearing a party hat and bow tie on a flat mustard background.",
+    });
+    await expect(hero.first()).toHaveAttribute("lang", "en");
+    // Alt text written in Spanish carries no language override.
+    await page.goto("/es/obra/fantasma-en-overol");
+    await expect(page.locator('[role="img"][aria-label][lang]')).toHaveCount(0);
   });
 
   test("is absent when the page is fully translated", async ({ page }) => {
@@ -317,6 +359,27 @@ test.describe("mobile menu", () => {
     await page.keyboard.press("Escape");
     await expect(dialog).toBeHidden();
     await expect(open).toBeFocused();
+  });
+
+  test("the menu button reports whether the menu is open", async ({ page }) => {
+    await page.goto("/en/about");
+    const open = page.getByRole("button", { name: "Menu" });
+    await expect(open).toHaveAttribute("aria-expanded", "false");
+    await open.click();
+    await expect(open).toHaveAttribute("aria-expanded", "true");
+    const dialog = page.getByRole("dialog");
+    // The language switch is set at 14px mono, as in the design.
+    const size = await dialog
+      .locator("[hreflang]")
+      .first()
+      .evaluate((el) => getComputedStyle(el).fontSize);
+    expect(size).toBe("14px");
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(open).toHaveAttribute("aria-expanded", "false");
+    await open.click();
+    await dialog.getByRole("button", { name: "Close" }).click();
+    await expect(open).toHaveAttribute("aria-expanded", "false");
   });
 
   test("menu links have large touch targets and Close works", async ({

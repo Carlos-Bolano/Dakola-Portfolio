@@ -9,12 +9,29 @@ import type { ArtworkImage } from "./artwork";
 export function resolveImageText(
   locale: Locale,
   image: Pick<ArtworkImage, "translations">,
-): { caption: string; alt: string } {
+): {
+  caption: string;
+  alt: string;
+  /** Language of the alt text when it was borrowed from the other one. */
+  altLang?: Locale;
+  /** Language of the caption when it was borrowed from the other one. */
+  captionLang?: Locale;
+} {
   const own = image.translations[locale];
-  const other = image.translations[otherLocale(locale)];
+  const otherLang = otherLocale(locale);
+  const other = image.translations[otherLang];
   const pick = (field: "caption" | "alt") =>
     !isBlank(own?.[field]) ? own![field] : (other?.[field] ?? "");
+  const borrowedFrom = (field: "caption" | "alt") =>
+    isBlank(own?.[field]) && !isBlank(other?.[field]) ? otherLang : undefined;
   const caption = pick("caption");
   const alt = pick("alt");
-  return { caption, alt: isBlank(alt) ? caption : alt };
+  const captionLang = borrowedFrom("caption");
+  const altLang = isBlank(alt) ? captionLang : borrowedFrom("alt");
+  return {
+    caption,
+    alt: isBlank(alt) ? caption : alt,
+    ...(altLang && { altLang }),
+    ...(captionLang && { captionLang }),
+  };
 }

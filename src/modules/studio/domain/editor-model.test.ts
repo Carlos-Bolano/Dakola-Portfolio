@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { emptyArtworkForm } from "./artwork-form";
-import { toArtworkForm, toEditorImage } from "./editor-model";
+import { slugsAfterSave, toArtworkForm, toEditorImage } from "./editor-model";
 
 const artwork = {
   plateNo: 14,
@@ -46,8 +46,30 @@ describe("toArtworkForm", () => {
     expect(
       toArtworkForm(artwork, { en, es: { ...es, slug: "frog" } }).sharedSlug,
     ).toBe(true);
-    // No Spanish text yet: it follows the English slug.
-    expect(toArtworkForm(artwork, { en }).sharedSlug).toBe(true);
+  });
+
+  it("does not share the slug before Spanish has any text", () => {
+    // No Spanish row at all.
+    const none = toArtworkForm(artwork, { en });
+    expect(none.sharedSlug).toBe(false);
+    expect(none.es.slug).toBe("");
+    // An English-only draft saved once: Spanish stored with the English slug
+    // as a placeholder. It must come back empty and unshared.
+    const placeholder = toArtworkForm(artwork, {
+      en,
+      es: { ...emptyArtworkForm().es, slug: "frog" },
+    });
+    expect(placeholder.sharedSlug).toBe(false);
+    expect(placeholder.es.slug).toBe("");
+  });
+
+  it("keeps a Spanish slug that has text, even when it equals English", () => {
+    const form = toArtworkForm(artwork, {
+      en,
+      es: { ...es, title: "Frog", slug: "frog" },
+    });
+    expect(form.sharedSlug).toBe(true);
+    expect(form.es.slug).toBe("frog");
   });
 });
 
@@ -88,5 +110,36 @@ describe("toEditorImage", () => {
       translations: [],
     });
     expect(image.variants).toEqual({ "960": "ok.webp" });
+  });
+});
+
+describe("slugsAfterSave", () => {
+  const stored = { en: "frog", es: "frog" };
+
+  it("keeps the English-slug placeholder of an unstarted Spanish row hidden", () => {
+    expect(
+      slugsAfterSave(
+        { sharedSlug: false, es: { ...emptyArtworkForm().es } },
+        stored,
+      ),
+    ).toEqual({ en: "frog", es: "" });
+  });
+
+  it("shows the stored slugs once Spanish has text or the slug is shared", () => {
+    expect(
+      slugsAfterSave(
+        { sharedSlug: false, es: { ...es, slug: "" } },
+        { en: "frog", es: "rana" },
+      ),
+    ).toEqual({ en: "frog", es: "rana" });
+    expect(
+      slugsAfterSave(
+        { sharedSlug: true, es: { ...emptyArtworkForm().es } },
+        stored,
+      ),
+    ).toEqual(stored);
+    expect(
+      slugsAfterSave({ sharedSlug: false, es: { ...es, slug: "x" } }, stored),
+    ).toEqual(stored);
   });
 });

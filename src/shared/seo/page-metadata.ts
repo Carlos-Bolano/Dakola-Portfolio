@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { buildAlternates } from "@/shared/i18n/alternates";
 import { LOCALES, type Locale } from "@/shared/i18n/locale";
+import type { SiteIdentity } from "./site-identity";
 
 export const SITE_NAME = "DAKOLA";
 
@@ -18,8 +19,11 @@ export function openGraphLocale(locale: Locale): string {
 
 export interface PageMetadataInput {
   locale: Locale;
-  /** Page title without the brand; null for the home page (brand only). */
+  /** The site title and description from the studio settings (or built-in). */
+  site: SiteIdentity;
+  /** Page title without the site title; null for the home page (site title only). */
   title: string | null;
+  /** Falls back to the site description when the page has none. */
   description?: string | undefined;
   /** Public path of this page per locale that has it. */
   hrefs: Partial<Record<Locale, string>>;
@@ -39,16 +43,18 @@ export interface PageMetadataInput {
 export function buildPageMetadata({
   locale,
   title,
-  description,
+  site,
+  description: pageDescription,
   hrefs,
   type = "website",
   inheritCard = false,
 }: PageMetadataInput): Metadata {
   const alternates = buildAlternates(locale, hrefs);
   const card = inheritCard ? SITE_CARD[locale] : undefined;
-  const cardTitle = title ? `${title} — ${SITE_NAME}` : SITE_NAME;
+  const description = pageDescription?.trim() || site.description;
+  const cardTitle = title ? `${title} — ${site.title}` : site.title;
   return {
-    title: title ?? { absolute: SITE_NAME },
+    title: title ?? { absolute: site.title },
     description,
     alternates,
     openGraph: {

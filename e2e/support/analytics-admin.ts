@@ -88,3 +88,25 @@ export async function artworkCount(): Promise<number> {
   if (error) throw error;
   return total ?? 0;
 }
+
+/** Points a download row at another path; returns the previous one (to restore it). */
+export async function setDownloadPath(
+  artworkId: string,
+  kind: "phone" | "desktop" | "print",
+  path: string,
+): Promise<string> {
+  const { data, error } = await admin()
+    .from("downloads")
+    .select("path")
+    .eq("artwork_id", artworkId)
+    .eq("kind", kind)
+    .single();
+  if (error) throw error;
+  const { error: updateError } = await admin()
+    .from("downloads")
+    .update({ path })
+    .eq("artwork_id", artworkId)
+    .eq("kind", kind);
+  if (updateError) throw updateError;
+  return data.path;
+}

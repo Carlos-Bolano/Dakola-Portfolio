@@ -4,5 +4,7 @@
   --studio-draft-bg: #e4d9c2;
   --studio-nav-active: #2f3b4d;
   --studio-nav-hover: #2a3443;
+  /* The studio is denser than the public site: DM Sans 15px/1.55 (design). */
+  font: 400 15px / 1.55 var(--font-body);
   min-height: 100vh;
 }

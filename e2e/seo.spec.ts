@@ -1,17 +1,28 @@
 import { expect, test, type Page } from "@playwright/test";
 
+// Site titles seeded in the studio settings: the home title. Every other
+// page is suffixed with the short name only.
+const HOME = {
+  en: "DAKOLA — A field guide to small residents",
+  es: "DAKOLA — Guía de campo de pequeños residentes",
+} as const;
+const SITE = { en: "DAKOLA", es: "DAKOLA" } as const;
+
 const PAGES = [
   {
     name: "home",
     en: "/en",
     es: "/es",
-    title: { en: "DAKOLA", es: "DAKOLA" },
+    title: { en: HOME.en, es: HOME.es },
   },
   {
     name: "collections",
     en: "/en/collections",
     es: "/es/colecciones",
-    title: { en: "Collections — DAKOLA", es: "Colecciones — DAKOLA" },
+    title: {
+      en: `Collections — ${SITE.en}`,
+      es: `Colecciones — ${SITE.es}`,
+    },
   },
   {
     name: "collection",
@@ -27,19 +38,22 @@ const PAGES = [
     name: "sketchbook",
     en: "/en/sketchbook",
     es: "/es/cuaderno",
-    title: { en: "Sketchbook — DAKOLA", es: "Cuaderno — DAKOLA" },
+    title: {
+      en: `Sketchbook — ${SITE.en}`,
+      es: `Cuaderno — ${SITE.es}`,
+    },
   },
   {
     name: "about",
     en: "/en/about",
     es: "/es/sobre-mi",
-    title: { en: "About — DAKOLA", es: "Sobre mí — DAKOLA" },
+    title: { en: `About — ${SITE.en}`, es: `Sobre mí — ${SITE.es}` },
   },
   {
     name: "contact",
     en: "/en/contact",
     es: "/es/contacto",
-    title: { en: "Contact — DAKOLA", es: "Contacto — DAKOLA" },
+    title: { en: `Contact — ${SITE.en}`, es: `Contacto — ${SITE.es}` },
   },
 ] as const;
 
@@ -65,7 +79,7 @@ for (const entry of PAGES) {
       if ("title" in entry) {
         await expect(page).toHaveTitle(entry.title[locale]);
       } else {
-        await expect(page).toHaveTitle(/ — DAKOLA$/);
+        await expect(page).toHaveTitle(new RegExp(` — ${SITE[locale]}$`));
       }
       const description = await meta(page, 'meta[name="description"]');
       expect(description?.length).toBeGreaterThan(20);
@@ -86,7 +100,9 @@ for (const entry of PAGES) {
       expect(await meta(page, 'meta[property="og:locale"]')).toBe(
         locale === "en" ? "en_US" : "es_ES",
       );
-      expect(await meta(page, 'meta[property="og:title"]')).toMatch(/DAKOLA/);
+      expect(await meta(page, 'meta[property="og:title"]')).toContain(
+        SITE[locale],
+      );
       expect(await meta(page, 'meta[property="og:description"]')).toBe(
         description,
       );

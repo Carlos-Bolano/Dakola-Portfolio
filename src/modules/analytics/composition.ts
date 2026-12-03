@@ -5,11 +5,13 @@ import {
 } from "@/shared/supabase/service";
 import { createRecordView } from "./application/record-view";
 import { createResolveDownload } from "./application/resolve-download";
+import { createStorageDownloadFiles } from "./infrastructure/storage-download-files";
 import { hashSession } from "./infrastructure/session-hash";
 import {
   createSupabaseDownloadCatalog,
   createSupabaseEventRecorder,
 } from "./infrastructure/supabase-event-recorder";
+import { getSupabaseEnv } from "@/shared/supabase/env";
 import { isArtistRequest } from "./server/is-artist-request";
 
 /**
@@ -37,6 +39,7 @@ export function composeAnalytics() {
     resolveDownload: createResolveDownload({
       ...common,
       catalog: createSupabaseDownloadCatalog(db),
+      files: createStorageDownloadFiles(getSupabaseEnv().url),
     }),
   };
 }

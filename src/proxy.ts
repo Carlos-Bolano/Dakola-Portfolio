@@ -1,6 +1,8 @@
 import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/shared/i18n/locale";
+import { publishedSlugExists } from "@/shared/data/published-slug";
+import { parseEntityPath } from "@/shared/i18n/entity-route";
 import { decidedLocale, localeFromPathname } from "@/shared/i18n/negotiate";
 import { LOCALE_COOKIE, routing } from "@/shared/i18n/routing";
 import { updateStudioSession } from "@/modules/studio/server/proxy-session";
@@ -48,6 +50,14 @@ export default async function proxy(request: NextRequest) {
     const response = NextResponse.redirect(url);
     response.cookies.set(LOCALE_COOKIE, locale, COOKIE_OPTIONS);
     return response;
+  }
+  // Unknown or unpublished slugs: answer before the page starts streaming (a
+  // streamed notFound() keeps its 200), by rewriting to the localized 404.
+  const entity = parseEntityPath(pathname);
+  if (entity && !(await publishedSlugExists(entity))) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${entity.locale}/not-found`;
+    return NextResponse.rewrite(url);
   }
   const response = handleLocaleRouting(request);
   // Remember the language the visitor last chose, however they got there.

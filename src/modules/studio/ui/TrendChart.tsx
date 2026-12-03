@@ -45,23 +45,25 @@ export function TrendChart({
           vectorEffect="non-scaling-stroke"
         />
       </svg>
-      <table className={styles.srOnly}>
-        <caption>{labels.summary}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{labels.period}</th>
-            <th scope="col">{labels.views}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.period}>
-              <th scope="row">{row.period}</th>
-              <td>{row.views}</td>
+      <div className={styles.srOnly}>
+        <table>
+          <caption>{labels.summary}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{labels.period}</th>
+              <th scope="col">{labels.views}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.period}>
+                <th scope="row">{row.period}</th>
+                <td>{row.views}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

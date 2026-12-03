@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Hat } from "@/shared/design-system";
 import styles from "./MobileMenu.module.css";
 
@@ -32,6 +32,7 @@ export function MobileMenu({
   languageSwitch,
 }: MobileMenuProps) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [expanded, setExpanded] = useState(false);
   const close = () => dialog.current?.close();
 
   return (
@@ -40,12 +41,22 @@ export function MobileMenu({
         type="button"
         className={styles.open}
         aria-haspopup="dialog"
-        onClick={() => dialog.current?.showModal()}
+        aria-expanded={expanded}
+        onClick={() => {
+          dialog.current?.showModal();
+          setExpanded(true);
+        }}
       >
         <Hat name="cap" size={18} />
         {labels.open}
       </button>
-      <dialog ref={dialog} className={styles.dialog} aria-label={labels.title}>
+      <dialog
+        ref={dialog}
+        className={styles.dialog}
+        aria-label={labels.title}
+        // Fires for every way out: Close, a link, Escape.
+        onClose={() => setExpanded(false)}
+      >
         <div className={styles.top}>
           <Link href={homeHref} className={styles.wordmark} onClick={close}>
             Dakola

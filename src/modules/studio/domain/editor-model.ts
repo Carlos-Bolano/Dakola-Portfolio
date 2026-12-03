@@ -29,7 +29,15 @@ export function toArtworkForm(
 ): ArtworkFormInput {
   const blank = emptyArtworkForm();
   const en = translations.en ?? blank.en;
-  const es = translations.es ?? blank.es;
+  const storedEs = translations.es ?? blank.es;
+  // Saving an English-only draft stores the English slug for Spanish too (a
+  // row needs one). Without Spanish text that is a placeholder, not a choice:
+  // show it empty so typing the Spanish title suggests its own slug.
+  const esStarted = storedEs.title.trim() !== "";
+  const es =
+    !esStarted && storedEs.slug === en.slug
+      ? { ...storedEs, slug: "" }
+      : storedEs;
   return {
     plateNo: String(artwork.plateNo),
     year: artwork.year === null ? "" : String(artwork.year),
@@ -40,8 +48,8 @@ export function toArtworkForm(
     showInspiration: artwork.showInspiration,
     showArtistNote: artwork.showArtistNote,
     downloadsEnabled: artwork.downloadsEnabled,
-    // Both languages on one slug (or Spanish not started): they travel together.
-    sharedSlug: es.slug === "" || es.slug === en.slug,
+    // Shared only when Spanish has text and chose the very same slug as English.
+    sharedSlug: esStarted && es.slug === en.slug,
     en,
     es,
   };
@@ -114,4 +122,21 @@ export function mergeImageTexts(
     const existing = known.get(image.id);
     return existing ? { ...image, texts: existing.texts } : image;
   });
+}
+
+/**
+ * The slugs to show after a save. The store falls back to the English slug for
+ * a Spanish row that has no text yet (a row needs a slug); that placeholder is
+ * not shown, so the Spanish title can still suggest its own slug.
+ */
+export function slugsAfterSave(
+  form: Pick<ArtworkFormInput, "sharedSlug" | "es">,
+  stored: Record<Locale, string>,
+): Record<Locale, string> {
+  const placeholder =
+    !form.sharedSlug &&
+    form.es.title.trim() === "" &&
+    form.es.slug.trim() === "" &&
+    stored.es === stored.en;
+  return { en: stored.en, es: placeholder ? "" : stored.es };
 }

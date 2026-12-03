@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale } from "next-intl/server";
 import { HomeView } from "@/modules/home/ui/HomeView";
 import {
   getSettings,
@@ -7,6 +7,7 @@ import {
   listPublishedCollections,
   listPublishedSketches,
 } from "@/shared/data/public-queries";
+import { getSiteIdentity } from "@/shared/seo/get-site-identity";
 import { buildPageMetadata } from "@/shared/seo/page-metadata";
 import { DEFAULT_LOCALE, isLocale } from "@/shared/i18n/locale";
 import { requireLocale } from "@/shared/i18n/require-locale";
@@ -17,11 +18,10 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[locale]">): Promise<Metadata> {
   const locale = requireLocale((await params).locale);
-  const t = await getTranslations({ locale, namespace: "Seo" });
   return buildPageMetadata({
     locale,
     title: null,
-    description: t("description.home"),
+    site: await getSiteIdentity(locale),
     hrefs: staticHrefs("/"),
   });
 }

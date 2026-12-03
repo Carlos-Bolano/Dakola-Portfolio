@@ -35,3 +35,15 @@ export async function deleteCreatedMessages(): Promise<void> {
     .in("email", created);
   if (error) throw error;
 }
+
+/** Inserts an unread message (service role), so the studio nav shows its badge. */
+export async function insertUnreadMessage(label: string): Promise<void> {
+  const email = uniqueEmail(label);
+  const { error } = await admin().from("messages").insert({
+    name: "Layout Tester",
+    email,
+    project_type: "A commission",
+    message: "A message that keeps the unread badge visible.",
+  });
+  if (error) throw error;
+}

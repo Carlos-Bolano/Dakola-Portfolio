@@ -41,7 +41,7 @@ export const typeScale = {
   display: "clamp(40px, 6cqw, 72px)",
   sectionTitle: "clamp(30px, 4cqw, 48px)",
   lead: "24px",
-  body: "16px",
+  body: "17px",
   caption: "11px",
   marginalia: "28px",
   signature: "56px",

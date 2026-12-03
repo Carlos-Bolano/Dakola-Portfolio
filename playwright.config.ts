@@ -1,5 +1,10 @@
 import { defineConfig, devices } from "@playwright/test";
-import { webServerEnv } from "./e2e/support/local-supabase";
+import {
+  provisionFrogDownloads,
+  webServerEnv,
+} from "./e2e/support/local-supabase";
+
+provisionFrogDownloads();
 
 // E2E_PORT lets the suite run beside another server on 3000.
 const PORT = process.env.E2E_PORT ?? "3000";
@@ -26,6 +31,7 @@ export default defineConfig({
         "studio-editor.spec.ts",
         "studio-admin.spec.ts",
         "analytics.spec.ts",
+        "studio-layout.spec.ts",
         "performance.spec.ts",
       ],
       use: { ...devices["Desktop Chrome"] },
@@ -46,6 +52,7 @@ export default defineConfig({
         "studio-editor.spec.ts",
         "studio-admin.spec.ts",
         "analytics.spec.ts",
+        "studio-layout.spec.ts",
       ],
       dependencies: ["chromium"],
       use: { ...devices["Desktop Chrome"] },

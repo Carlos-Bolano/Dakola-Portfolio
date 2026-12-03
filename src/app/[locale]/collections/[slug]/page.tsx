@@ -8,6 +8,7 @@ import {
   listPublishedArtworks,
   listPublishedCollections,
 } from "@/shared/data/public-queries";
+import { getSiteIdentity } from "@/shared/seo/get-site-identity";
 import { buildPageMetadata } from "@/shared/seo/page-metadata";
 import { resolveFields } from "@/shared/i18n/fallback";
 import { LOCALES } from "@/shared/i18n/locale";
@@ -41,7 +42,9 @@ export async function generateMetadata({
     slugsOf(record.translations),
   );
   const resolved = resolveFields(locale, record.translations, FIELDS);
+  const site = await getSiteIdentity(locale);
   return buildPageMetadata({
+    site,
     inheritCard: true,
     locale,
     title: resolved.values.name,

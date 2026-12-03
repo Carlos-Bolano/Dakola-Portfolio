@@ -1,4 +1,5 @@
-import { execSync } from "node:child_process";
+import { execFileSync, execSync } from "node:child_process";
+import { join } from "node:path";
 
 export interface LocalSupabase {
   url: string;
@@ -51,4 +52,19 @@ export function webServerEnv(): Record<string, string> {
     NEXT_PUBLIC_SUPABASE_ANON_KEY: anonKey,
     SUPABASE_SERVICE_ROLE_KEY: serviceRoleKey,
   };
+}
+
+/**
+ * Makes the seeded frog artwork's downloads real (generated placeholder files
+ * in storage plus their rows). Runs once per Playwright run, from the config,
+ * before the web server is built so the prerendered page already lists them.
+ */
+export function provisionFrogDownloads(): void {
+  if (process.env.DAKOLA_FROG_DOWNLOADS === "ready") return;
+  execFileSync(
+    process.execPath,
+    [join(__dirname, "provision-frog-downloads.mjs")],
+    { env: { ...process.env, ...webServerEnv() }, stdio: "inherit" },
+  );
+  process.env.DAKOLA_FROG_DOWNLOADS = "ready";
 }

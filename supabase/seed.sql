@@ -186,11 +186,9 @@ insert into public.image_translations (image_id, locale, caption, alt) values
   ('b0000000-0000-4000-8000-000000000203', 'en', 'One suspicious leaf', 'Close-up of a leaf in the corner'),
   ('b0000000-0000-4000-8000-000000000203', 'es', 'Una hoja sospechosa', 'Detalle de una hoja en la esquina');
 
-insert into public.downloads (artwork_id, kind, path, enabled) values
-  ('a0000000-0000-4000-8000-000000000014', 'phone', 'downloads/the-frog-who-dressed-up-phone.png', true),
-  ('a0000000-0000-4000-8000-000000000014', 'desktop', 'downloads/the-frog-who-dressed-up-desktop.png', true),
-  ('a0000000-0000-4000-8000-000000000014', 'print', 'downloads/the-frog-who-dressed-up-print.pdf', true);
 
+-- No `downloads` rows: a row needs a real file in storage, which a seed cannot
+-- create. Downloads are made through the studio; e2e provisions the frog's.
 select setval(pg_get_serial_sequence('public.artworks', 'plate_no'), (select max(plate_no) from public.artworks));
 
 update public.collections c set cover_artwork_id = (

@@ -61,6 +61,9 @@
 }
 
 .navLink {
+  /* Containing block for the badge's screen-reader text, which would
+     otherwise escape the horizontally scrolling mobile nav. */
+  position: relative;
   display: flex;
   align-items: center;
   min-height: 44px;

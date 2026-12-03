@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type {
   AnalyticsEvent,
   DownloadCatalog,
+  DownloadFiles,
   EventRecorder,
 } from "../domain/event-recorder";
 import { createResolveDownload } from "./resolve-download";
@@ -16,6 +17,7 @@ function setup(
     files?: Record<string, string>;
     artist?: boolean;
     fail?: boolean;
+    missing?: boolean;
   } = {},
 ) {
   const events: AnalyticsEvent[] = [];
@@ -28,6 +30,11 @@ function setup(
       return files[`${artworkId}:${kind}`] ?? null;
     },
   };
+  const filesPort: DownloadFiles = {
+    async exists() {
+      return !options.missing;
+    },
+  };
   const recorder: EventRecorder = {
     async record(event) {
       if (options.fail) throw new Error("database down");
@@ -37,6 +44,7 @@ function setup(
   };
   const resolveDownload = createResolveDownload({
     catalog,
+    files: filesPort,
     recorder,
     hashSession: (id) => `hash(${id})`,
     isArtist: async () => options.artist ?? false,
@@ -110,5 +118,13 @@ describe("resolveDownload", () => {
       path: "downloads/frog-phone.png",
     });
     expect(errors).toHaveLength(1);
+  });
+});
+
+describe("resolveDownload when the file is missing from storage", () => {
+  it("is not found and logs nothing", async () => {
+    const { resolveDownload, events } = setup({ missing: true });
+    expect(await resolveDownload(request)).toEqual({ status: "not-found" });
+    expect(events).toEqual([]);
   });
 });

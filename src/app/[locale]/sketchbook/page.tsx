@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { SketchbookView } from "@/modules/sketchbook/ui/SketchbookView";
 import { listPublishedSketches } from "@/shared/data/public-queries";
+import { getSiteIdentity } from "@/shared/seo/get-site-identity";
 import { buildPageMetadata } from "@/shared/seo/page-metadata";
 import { DEFAULT_LOCALE, isLocale } from "@/shared/i18n/locale";
 import { requireLocale } from "@/shared/i18n/require-locale";
@@ -12,12 +13,14 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/sketchbook">): Promise<Metadata> {
   const locale = requireLocale((await params).locale);
-  const [t, seo] = await Promise.all([
+  const [t, seo, site] = await Promise.all([
     getTranslations({ locale, namespace: "Pages" }),
     getTranslations({ locale, namespace: "Seo" }),
+    getSiteIdentity(locale),
   ]);
   return buildPageMetadata({
     inheritCard: true,
+    site,
     locale,
     title: t("sketchbook"),
     description: seo("description.sketchbook"),

@@ -13,6 +13,7 @@ import {
   eventCounts,
   mostViews,
   sessionHashesFor,
+  setDownloadPath,
 } from "./support/analytics-admin";
 import { artistStorageState } from "./support/studio-auth";
 
@@ -158,6 +159,31 @@ test("a download is logged once per session and file, then redirects to the publ
   }
   expect(await eventCounts()).toEqual(before);
   await context.close();
+});
+
+test("a download whose file is missing from storage is a 404 and is not counted", async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await newVisitor(browser, baseURL!);
+  const before = await downloadsOfKind(FROG.id, "print");
+  const original = await setDownloadPath(
+    FROG.id,
+    "print",
+    "downloads/does-not-exist.pdf",
+  );
+  try {
+    const response = await context.request.get(
+      `/api/downloads/${FROG.id}/print`,
+      { maxRedirects: 0 },
+    );
+    expect(response.status()).toBe(404);
+    expect(response.headers()["content-type"] ?? "").not.toContain("json");
+    expect(await downloadsOfKind(FROG.id, "print")).toBe(before);
+  } finally {
+    await setDownloadPath(FROG.id, "print", original);
+    await context.close();
+  }
 });
 
 test("bots and invalid requests are not counted", async ({ baseURL }) => {

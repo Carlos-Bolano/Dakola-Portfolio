@@ -33,6 +33,30 @@ describe("resolveImageText", () => {
     expect(resolveImageText("es", partial)).toEqual({
       caption: "Blush",
       alt: "A cheek",
+      altLang: "en",
+      captionLang: "en",
+    });
+  });
+
+  it("flags only the language of borrowed text, never own text", () => {
+    expect(resolveImageText("es", both).altLang).toBeUndefined();
+    const altOnly = image({
+      en: { caption: "Blush", alt: "A cheek" },
+      es: { caption: "Rubor", alt: "" },
+    });
+    expect(resolveImageText("es", altOnly)).toMatchObject({
+      alt: "A cheek",
+      altLang: "en",
+    });
+    expect(resolveImageText("es", altOnly).captionLang).toBeUndefined();
+    // Alt falls back to the caption: its language follows the caption's.
+    const captionAlt = image({
+      en: { caption: "Blush", alt: "" },
+      es: { caption: "", alt: "" },
+    });
+    expect(resolveImageText("es", captionAlt)).toMatchObject({
+      alt: "Blush",
+      altLang: "en",
     });
   });
 

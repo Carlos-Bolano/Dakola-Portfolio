@@ -789,3 +789,66 @@ test("settings: the first save on a database with no settings rows creates them"
     }
   }
 });
+
+test("settings: site title and description become the public titles and descriptions", async ({
+  browser,
+  baseURL,
+}) => {
+  const original = await readSettings();
+  const tag = tagOf();
+  const title = `E2E Site ${tag}`;
+  const description = `E2E site description ${tag}, long enough to count.`;
+  const { context, page } = await openStudio(browser, baseURL!);
+  const metaContent = (selector: string) =>
+    page.locator(selector).first().getAttribute("content");
+  try {
+    await ready(page, "/studio/settings");
+    await page.getByLabel("Site title · EN", { exact: true }).fill(title);
+    await page
+      .getByLabel("Description · EN", { exact: true })
+      .fill(description);
+    await page.getByRole("button", { name: "Save settings" }).click();
+    await expect(page.getByText("✓ Saved")).toBeVisible();
+
+    // Home: the site title and description themselves.
+    await page.goto("/en");
+    await expect(page).toHaveTitle(title);
+    expect(await metaContent('meta[name="description"]')).toBe(description);
+    expect(await metaContent('meta[property="og:title"]')).toBe(title);
+
+    // Other pages: suffixed with the short name; a page without its own description
+    // (an artwork with none) takes the site description.
+    await page.goto("/en/about");
+    await expect(page).toHaveTitle("About — DAKOLA");
+    await page.goto("/en/collections");
+    await expect(page).toHaveTitle("Collections — DAKOLA");
+
+    // Spanish keeps its own (unchanged) title.
+    await page.goto("/es");
+    await expect(page).toHaveTitle(
+      original.translations.find((t) => t.locale === "es")?.site_title ??
+        "DAKOLA",
+    );
+
+    // Emptying the fields falls back to the built-in text.
+    await ready(page, "/studio/settings");
+    await page.getByLabel("Site title · EN", { exact: true }).fill("");
+    await page.getByLabel("Description · EN", { exact: true }).fill("");
+    await page.getByRole("button", { name: "Save settings" }).click();
+    await expect(page.getByText("✓ Saved")).toBeVisible();
+    await page.goto("/en");
+    await expect(page).toHaveTitle("DAKOLA");
+    expect(await metaContent('meta[name="description"]')).toMatch(
+      /bilingual illustration portfolio/,
+    );
+  } finally {
+    await restoreSettings(original);
+    try {
+      await ready(page, "/studio/settings");
+      await page.getByRole("button", { name: "Save settings" }).click();
+      await expect(page.getByText("✓ Saved")).toBeVisible();
+    } finally {
+      await context.close();
+    }
+  }
+});

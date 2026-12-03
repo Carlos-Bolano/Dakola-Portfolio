@@ -61,7 +61,7 @@ export async function SketchbookView({
                   {record.sketch.tape ? (
                     <span aria-hidden="true" className={styles.tape} />
                   ) : null}
-                  <div lang={borrowed.alt}>
+                  <div>
                     <ArtworkImage
                       image={
                         hasImage
@@ -73,6 +73,7 @@ export async function SketchbookView({
                           : null
                       }
                       alt={values.alt || values.caption}
+                      altLang={values.alt ? borrowed.alt : borrowed.caption}
                       ratio={record.sketch.ratio}
                       room={record.sketch.room}
                       sizes="(max-width: 760px) 50vw, 300px"

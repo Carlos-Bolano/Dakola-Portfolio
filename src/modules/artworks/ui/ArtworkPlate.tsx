@@ -50,7 +50,10 @@ export async function ArtworkPlate({
 
   const { artwork } = record;
   const label = (await getPlaceholderLabeler())(artwork.plateNo, artwork.ratio);
-  const { title, alt } = resolveTitleAndAlt(locale, record.translations);
+  const { title, alt, altLang } = resolveTitleAndAlt(
+    locale,
+    record.translations,
+  );
   const main = record.images.find((i) => i.kind === "main") ?? null;
 
   return (
@@ -63,6 +66,7 @@ export async function ArtworkPlate({
       <ArtworkImage
         image={main}
         alt={alt}
+        altLang={altLang}
         ratio={artwork.ratio}
         room={imageRoom}
         placeholderLabel={label}

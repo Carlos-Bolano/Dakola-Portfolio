@@ -135,6 +135,8 @@ test("the studio language toggle switches the copy and persists", async ({
   await expect(
     page.getByRole("heading", { level: 1, name: "Ilustraciones" }),
   ).toBeVisible();
+  // The document language follows the studio language, not just a wrapper.
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
   await page.getByRole("link", { name: "Colecciones", exact: true }).click();
   await expect(page.getByRole("button", { name: "Salir" })).toBeVisible();
 
@@ -147,6 +149,7 @@ test("the studio language toggle switches the copy and persists", async ({
     .getByRole("button", { name: "EN" })
     .click();
   await expect(page.getByLabel("Password")).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
 
 test("deleting an artwork removes it from the list, the files and the public site", async ({

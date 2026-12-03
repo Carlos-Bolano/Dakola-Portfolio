@@ -20,7 +20,7 @@ import type {
   LocaleFields,
 } from "../domain/artwork-form";
 import { completenessLabel } from "../domain/artwork-list";
-import type { EditorImage } from "../domain/editor-model";
+import { slugsAfterSave, type EditorImage } from "../domain/editor-model";
 import type { PublishRequirement } from "../domain/publish-readiness";
 import { slugify } from "../domain/slugify";
 import { fill, type StudioMessages } from "../messages";
@@ -226,11 +226,12 @@ export function ArtworkEditor({
       }
 
       if (result.ok) {
+        const slugs = slugsAfterSave(form, result.slugs);
         const next: ArtworkFormInput = {
           ...form,
           status: result.status,
-          en: { ...form.en, slug: result.slugs.en },
-          es: { ...form.es, slug: result.slugs.es },
+          en: { ...form.en, slug: slugs.en },
+          es: { ...form.es, slug: slugs.es },
         };
         setForm(next);
         setSavedStatus(result.status);
@@ -479,6 +480,7 @@ export function ArtworkEditor({
               />
               <Select
                 variant="studio"
+                className={styles.collectionSelect}
                 label={t.facts.collection}
                 value={form.collectionId}
                 onChange={(event) =>

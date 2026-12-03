@@ -1,5 +1,9 @@
 import { isBot } from "../domain/bot";
-import type { DownloadCatalog, EventRecorder } from "../domain/event-recorder";
+import type {
+  DownloadCatalog,
+  DownloadFiles,
+  EventRecorder,
+} from "../domain/event-recorder";
 import { isUuid, parseDownloadKind } from "../domain/identifiers";
 
 export interface ResolveDownloadInput {
@@ -16,6 +20,7 @@ export type ResolveDownloadResult =
 
 export interface ResolveDownloadDeps {
   readonly catalog: DownloadCatalog;
+  readonly files: DownloadFiles;
   readonly recorder: EventRecorder;
   readonly hashSession: (sessionId: string) => string;
   readonly isArtist: () => Promise<boolean>;
@@ -38,6 +43,8 @@ export function createResolveDownload(deps: ResolveDownloadDeps) {
 
     const path = await deps.catalog.find(artworkId, kind);
     if (!path) return { status: "not-found" };
+    // A row without its file would redirect to a storage error and still count.
+    if (!(await deps.files.exists(path))) return { status: "not-found" };
 
     if (!isBot(input.userAgent)) {
       try {

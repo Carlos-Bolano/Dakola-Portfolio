@@ -28,3 +28,9 @@ export interface DownloadCatalog {
   /** Path inside the public `media` bucket, or null when there is nothing to serve. */
   find(artworkId: string, kind: DownloadKind): Promise<string | null>;
 }
+
+/** Knows whether a file really is in the public `media` bucket. */
+export interface DownloadFiles {
+  /** True only when the object exists; any doubt (including errors) is false. */
+  exists(path: string): Promise<boolean>;
+}
