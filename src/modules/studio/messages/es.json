@@ -26,9 +26,59 @@
     "sketchbook": "Cuaderno",
     "messages": "Mensajes"
   },
-  "placeholder": {
-    "dashboard": "Tus números aparecerán aquí pronto.",
-    "analytics": "Las visitas llegan pronto."
+  "dashboard": {
+    "greeting": "Buenos días, Dakola",
+    "stats": {
+      "illustrations": "Total de ilustraciones",
+      "views": "Total de vistas",
+      "downloads": "Total de descargas"
+    },
+    "recentTitle": "Trabajo reciente",
+    "recentEmpty": "Aún no hay ilustraciones.",
+    "topTitle": "Lo más visto",
+    "topEmpty": "Aún no hay vistas. Aparecen en cuanto alguien visite.",
+    "topMeta": "{views} vistas · {downloads} descargas",
+    "activityTitle": "Actividad reciente",
+    "activityEmpty": "Nada que contar todavía.",
+    "activity": {
+      "top": "{title} — {views} vistas — {downloads} descargas",
+      "publishedToday": "Publicaste «{title}» hoy",
+      "publishedYesterday": "Publicaste «{title}» ayer",
+      "publishedDaysAgo": "Publicaste «{title}» hace {days} días",
+      "missingLanguage": "«{title}» aún no tiene {language}",
+      "draftCollection": "Nueva colección en borrador: {name}"
+    },
+    "languages": {
+      "en": "inglés",
+      "es": "español"
+    },
+    "unavailable": "Los números no están disponibles ahora. Inténtalo de nuevo en un momento."
+  },
+  "analytics": {
+    "title": "Quién ha pasado por aquí",
+    "rangeLabel": "Periodo",
+    "ranges": {
+      "7": "7 días",
+      "30": "30 días",
+      "all": "Todo"
+    },
+    "stats": {
+      "views": "Vistas",
+      "downloads": "Descargas",
+      "top": "La más vista"
+    },
+    "noTop": "—",
+    "trendTitle": "Vistas en el tiempo",
+    "trendSummary": "{views} vistas en este periodo. El día con más: {day}, con {peak}.",
+    "trendEmpty": "Aún no hay vistas en este periodo.",
+    "trendTable": {
+      "period": "Periodo",
+      "views": "Vistas"
+    },
+    "mostViewed": "Las más vistas",
+    "mostDownloaded": "Las más descargadas",
+    "nothingYet": "Todavía nada.",
+    "unavailable": "Los números no están disponibles ahora. Inténtalo de nuevo en un momento."
   },
   "artworks": {
     "title": "Ilustraciones",

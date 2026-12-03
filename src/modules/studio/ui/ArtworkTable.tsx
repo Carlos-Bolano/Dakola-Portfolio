@@ -165,11 +165,11 @@ export function ArtworkTable({
                 <span className={styles.completeness}>{row.completeness}</span>
               </span>
               <span className={cx(styles.num, styles.views)}>
-                {row.views}
+                <span data-testid="artwork-views">{row.views}</span>
                 <span className={styles.unit}>{labels.viewsUnit}</span>
               </span>
               <span className={cx(styles.num, styles.downloads)}>
-                {row.downloads}
+                <span data-testid="artwork-downloads">{row.downloads}</span>
                 <span className={styles.unit}>{labels.downloadsUnit}</span>
               </span>
               <span className={styles.actions}>

@@ -26,9 +26,59 @@
     "sketchbook": "Sketchbook",
     "messages": "Messages"
   },
-  "placeholder": {
-    "dashboard": "Your numbers will show up here soon.",
-    "analytics": "Analytics are coming soon."
+  "dashboard": {
+    "greeting": "Good morning, Dakola",
+    "stats": {
+      "illustrations": "Total illustrations",
+      "views": "Total views",
+      "downloads": "Total downloads"
+    },
+    "recentTitle": "Recent work",
+    "recentEmpty": "No illustrations yet.",
+    "topTitle": "Top work",
+    "topEmpty": "No views yet. They show up once someone visits.",
+    "topMeta": "{views} views · {downloads} downloads",
+    "activityTitle": "Recent activity",
+    "activityEmpty": "Nothing to report yet.",
+    "activity": {
+      "top": "{title} — {views} views — {downloads} downloads",
+      "publishedToday": "You published “{title}” today",
+      "publishedYesterday": "You published “{title}” yesterday",
+      "publishedDaysAgo": "You published “{title}” {days} days ago",
+      "missingLanguage": "“{title}” is still missing {language}",
+      "draftCollection": "New draft collection: {name}"
+    },
+    "languages": {
+      "en": "English",
+      "es": "Spanish"
+    },
+    "unavailable": "The numbers aren't available right now. Try again in a moment."
+  },
+  "analytics": {
+    "title": "Who's been visiting",
+    "rangeLabel": "Time range",
+    "ranges": {
+      "7": "7 days",
+      "30": "30 days",
+      "all": "All time"
+    },
+    "stats": {
+      "views": "Views",
+      "downloads": "Downloads",
+      "top": "Top artwork"
+    },
+    "noTop": "—",
+    "trendTitle": "Views over time",
+    "trendSummary": "{views} views over this period. Busiest: {day}, with {peak}.",
+    "trendEmpty": "No views in this period yet.",
+    "trendTable": {
+      "period": "Period",
+      "views": "Views"
+    },
+    "mostViewed": "Most viewed",
+    "mostDownloaded": "Most downloaded",
+    "nothingYet": "Nothing yet.",
+    "unavailable": "The numbers aren't available right now. Try again in a moment."
   },
   "artworks": {
     "title": "Illustrations",

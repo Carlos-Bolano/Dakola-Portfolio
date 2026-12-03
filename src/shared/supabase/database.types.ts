@@ -261,6 +261,8 @@ export type Database = {
           artwork_id: string | null;
           collection_id: string | null;
           created_at: string;
+          day: string | null;
+          download_kind: Database["public"]["Enums"]["download_kind"] | null;
           id: number;
           kind: Database["public"]["Enums"]["event_kind"];
           session_hash: string;
@@ -271,6 +273,8 @@ export type Database = {
           artwork_id?: string | null;
           collection_id?: string | null;
           created_at?: string;
+          day?: never;
+          download_kind?: Database["public"]["Enums"]["download_kind"] | null;
           id?: never;
           kind: Database["public"]["Enums"]["event_kind"];
           session_hash: string;
@@ -280,6 +284,8 @@ export type Database = {
           artwork_id?: string | null;
           collection_id?: string | null;
           created_at?: string;
+          day?: never;
+          download_kind?: Database["public"]["Enums"]["download_kind"] | null;
           id?: never;
           kind?: Database["public"]["Enums"]["event_kind"];
           session_hash?: string;
@@ -571,7 +577,31 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
-      [_ in never]: never;
+      analytics_artwork_totals: {
+        Args: { p_since?: string };
+        Returns: {
+          artwork_id: string;
+          downloads: number;
+          views: number;
+        }[];
+      };
+      analytics_daily: {
+        Args: { p_since?: string };
+        Returns: {
+          day: string;
+          downloads: number;
+          views: number;
+        }[];
+      };
+      record_event: {
+        Args: {
+          p_artwork_id: string;
+          p_download_kind?: Database["public"]["Enums"]["download_kind"];
+          p_kind: Database["public"]["Enums"]["event_kind"];
+          p_session_hash: string;
+        };
+        Returns: boolean;
+      };
     };
     Enums: {
       download_kind: "phone" | "desktop" | "print";

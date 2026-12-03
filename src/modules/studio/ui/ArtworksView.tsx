@@ -3,6 +3,8 @@ import { ROOM_BLOCK_COLOR } from "@/shared/design-system/rooms";
 import { localizedHref } from "@/shared/i18n/routes";
 import { buildPublicMediaUrl } from "@/modules/media/domain/public-url";
 import { getSupabaseEnv } from "@/shared/supabase/env";
+import { createSupabaseAnalyticsReader } from "@/modules/analytics/infrastructure/supabase-analytics-reader";
+import { formatCount } from "../domain/today-label";
 import { completenessLabel, toArtworkListRow } from "../domain/artwork-list";
 import { listArtworksForStudio } from "../infrastructure/supabase-studio-artwork-repository";
 import { fill, getStudioMessages } from "../messages";
@@ -19,6 +21,11 @@ export async function ArtworksView() {
   const a = t.artworks;
   const { artworks, collectionNames } = await listArtworksForStudio(db);
   const { url } = getSupabaseEnv();
+  // The counts are a nicety: if they cannot be read the list still works.
+  const totals = await createSupabaseAnalyticsReader(db)
+    .artworkTotals(null)
+    .then((rows) => new Map(rows.map((row) => [row.artworkId, row])))
+    .catch(() => null);
 
   const rows: ArtworkRowView[] = artworks.map((source) => {
     const row = toArtworkListRow(source, collectionNames, locale);
@@ -42,9 +49,10 @@ export async function ArtworksView() {
             slug: row.view.slug,
           })
         : null,
-      // Analytics arrive in Phase 6.
-      views: "—",
-      downloads: "—",
+      views: totals ? formatCount(totals.get(row.id)?.views ?? 0, locale) : "—",
+      downloads: totals
+        ? formatCount(totals.get(row.id)?.downloads ?? 0, locale)
+        : "—",
       editLabel: fill(a.editLabel, values),
       viewLabel: fill(a.viewLabel, values),
       deleteLabel: fill(a.deleteLabel, values),

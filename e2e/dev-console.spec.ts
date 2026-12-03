@@ -137,6 +137,26 @@ test("the studio logs no console errors when navigating signed in", async ({
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   }
 
+  // The analytics range switch, by client navigation.
+  await nav.getByRole("link", { name: "Analytics", exact: true }).click();
+  await expect(page).toHaveURL(/\/studio\/analytics$/, { timeout: 30_000 });
+  for (const [name, range] of [
+    ["7 days", "7"],
+    ["All time", "all"],
+    ["30 days", "30"],
+  ] as const) {
+    await page
+      .getByRole("navigation", { name: "Time range" })
+      .getByRole("link", { name })
+      .click();
+    await expect(page).toHaveURL(new RegExp(`range=${range}$`), {
+      timeout: 30_000,
+    });
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  }
+  await nav.getByRole("link", { name: "Illustrations", exact: true }).click();
+  await expect(page).toHaveURL(/\/studio\/artworks$/, { timeout: 30_000 });
+
   await page.getByRole("link", { name: "+ Add new artwork" }).click();
   await expect(page).toHaveURL(/\/studio\/artworks\/new$/);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();

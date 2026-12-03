@@ -37,9 +37,10 @@ test.describe("artwork detail", () => {
     await expect(page.getByText("The hat, obviously").first()).toBeVisible();
     const downloads = page.getByRole("link", { name: /wallpaper|Printable/ });
     await expect(downloads).toHaveCount(3);
+    // Downloads go through the endpoint that logs them, then redirects to the file.
     await expect(downloads.first()).toHaveAttribute(
       "href",
-      /\/storage\/v1\/object\/public\/media\/downloads\//,
+      /^\/api\/downloads\/[0-9a-f-]{36}\/phone$/,
     );
   });
 

@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import { getTranslations } from "next-intl/server";
 import type { CollectionRecord } from "@/modules/collections/domain/collection";
 import { ArtworkImage } from "@/modules/media/ui/ArtworkImage";
-import { buildPublicMediaUrl } from "@/modules/media/domain/public-url";
+import { ViewBeacon } from "@/modules/analytics/ui/ViewBeacon";
 import { Hat, hatForPlate, mateRoom, type Room } from "@/shared/design-system";
 import { ratioFromDimensions, type Ratio } from "@/shared/domain/ratio";
 import { resolveFields } from "@/shared/i18n/fallback";
@@ -15,7 +15,6 @@ import {
   entityLinkHref,
   staticHrefs,
 } from "@/shared/shell/route-alternates";
-import { getSupabaseEnv } from "@/shared/supabase/env";
 import type { ArtworkDetail, ArtworkRecord } from "../domain/artwork";
 import { buildDetailRows } from "../domain/details";
 import { resolveImageText } from "../domain/image-text";
@@ -150,7 +149,6 @@ export async function ArtworkDetailView({
     <FallbackNote />
   ) : null;
   const more = selectMoreWorlds(all, artwork.id, MORE_WORLDS_COUNT);
-  const mediaBase = getSupabaseEnv().url;
 
   const pagerLink = (
     record: ArtworkRecord | null,
@@ -205,6 +203,7 @@ export async function ArtworkDetailView({
 
   return (
     <article className={styles.article}>
+      <ViewBeacon artworkId={artwork.id} />
       <header className={styles.header}>
         <Link href={backHref} className={styles.back}>
           {collection ? t("backToCollection") : t("backToCollections")}
@@ -402,13 +401,13 @@ export async function ArtworkDetailView({
             <h2 id="h-dl" className={styles.label}>
               {t("downloads")}
             </h2>
-            {/* Phase 6 swaps these public file links for the logging endpoint. */}
+            {/* The endpoint logs the download, then redirects to the public file. */}
             <div className={`${styles.wide} ${styles.downloads}`}>
               {downloads.map((download) => (
                 <a
                   key={download.kind}
                   className={styles.download}
-                  href={buildPublicMediaUrl(mediaBase, download.path)}
+                  href={`/api/downloads/${artwork.id}/${download.kind}`}
                   rel="noopener"
                 >
                   {t(`download.${download.kind}`)}

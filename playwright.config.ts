@@ -21,14 +21,20 @@ export default defineConfig({
         "dev-console.spec.ts",
         "studio-editor.spec.ts",
         "studio-admin.spec.ts",
+        "analytics.spec.ts",
       ],
       use: { ...devices["Desktop Chrome"] },
     },
     {
       // Creates and removes artworks, collections, sketches, messages and settings
-      // the public site shows: runs alone, last.
+      // the public site shows, and writes analytics events the studio totals are
+      // checked against: runs alone, last.
       name: "studio-editor",
-      testMatch: ["studio-editor.spec.ts", "studio-admin.spec.ts"],
+      testMatch: [
+        "studio-editor.spec.ts",
+        "studio-admin.spec.ts",
+        "analytics.spec.ts",
+      ],
       dependencies: ["chromium"],
       use: { ...devices["Desktop Chrome"] },
     },
