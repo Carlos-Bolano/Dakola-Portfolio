@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { ARTIST, signInThroughForm } from "./support/studio-auth";
 
 /**
  * Runs against `next dev`, where Next.js validates instant navigations and
@@ -94,4 +95,66 @@ test("client navigation across public routes logs no console errors", async ({
   ).toBeVisible();
 
   expect(problems).toEqual([]);
+});
+
+test("the studio logs no console errors when navigating signed in", async ({
+  browser,
+  baseURL,
+}) => {
+  // Its own sign-in: this test signs out, which must not end a shared session.
+  const context = await browser.newContext({ baseURL });
+  const page = await context.newPage();
+  const problems: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") problems.push(message.text());
+  });
+  page.on("pageerror", (error) => problems.push(error.message));
+
+  await signInThroughForm(page, ARTIST);
+  await expect(page).toHaveURL(/\/studio$/);
+  await page.waitForLoadState("networkidle"); // wait for hydration
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
+  const nav = page.getByRole("navigation", { name: "Studio sections" });
+  for (const [name, path] of [
+    ["Illustrations", "/studio/artworks"],
+    ["Collections", "/studio/collections"],
+    ["Analytics", "/studio/analytics"],
+    ["Settings", "/studio/settings"],
+    ["Dashboard", "/studio"],
+    ["Illustrations", "/studio/artworks"],
+  ] as const) {
+    await nav.getByRole("link", { name, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${path}$`), { timeout: 30_000 });
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  }
+
+  await page.getByRole("link", { name: "+ Add new artwork" }).click();
+  await expect(page).toHaveURL(/\/studio\/artworks\/new$/);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+
+  // The language toggle (a Server Action) in both directions.
+  await page
+    .getByRole("group", { name: "Language" })
+    .getByRole("button", { name: "ES" })
+    .click();
+  await expect(
+    page.getByRole("link", { name: "Ilustraciones", exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("group", { name: "Idioma" })
+    .getByRole("button", { name: "EN" })
+    .click();
+  await expect(
+    page.getByRole("link", { name: "Illustrations", exact: true }),
+  ).toBeVisible();
+
+  // Sign out, then the protected route sends us to the login.
+  // Keyboard, because the dev-tools badge sits over this button in dev mode.
+  await page.getByRole("button", { name: "Sign out" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/studio\/login$/);
+
+  expect(problems).toEqual([]);
+  await context.close();
 });

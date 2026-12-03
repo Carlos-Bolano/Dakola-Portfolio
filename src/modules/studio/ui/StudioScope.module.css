@@ -1,0 +1,8 @@
+/* Studio-only values that have no token (they come straight from the design). */
+.root {
+  --studio-danger: #8a3a1a;
+  --studio-draft-bg: #e4d9c2;
+  --studio-nav-active: #2f3b4d;
+  --studio-nav-hover: #2a3443;
+  min-height: 100vh;
+}

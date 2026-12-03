@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { artistStorageState } from "./support/studio-auth";
 
 /**
  * axe-core (WCAG 2.0/2.1 A and AA) over every public page, both languages,
@@ -102,3 +103,63 @@ test.describe("axe, mobile menu", () => {
     });
   }
 });
+
+/** The studio (sign-in and illustrations list), both UI languages. */
+for (const [viewportName, viewport] of Object.entries(VIEWPORTS)) {
+  test.describe(`axe, studio, ${viewportName}`, () => {
+    for (const locale of ["en", "es"] as const) {
+      test(`${locale} studio login has no serious or critical violations`, async ({
+        browser,
+        baseURL,
+      }) => {
+        const context = await browser.newContext({
+          baseURL,
+          viewport,
+          reducedMotion: "reduce",
+        });
+        await context.addCookies([
+          { name: "STUDIO_LOCALE", value: locale, url: baseURL! + "/studio" },
+        ]);
+        const page = await context.newPage();
+        await page.goto("/studio/login");
+        await expect(
+          page.getByLabel(locale === "en" ? "Email" : "Correo electrónico"),
+        ).toBeVisible();
+        await page.waitForLoadState("networkidle");
+        expect(await seriousViolations(page)).toEqual([]);
+        await context.close();
+      });
+
+      test(`${locale} studio illustrations list has no serious or critical violations`, async ({
+        browser,
+        baseURL,
+      }) => {
+        const context = await browser.newContext({
+          baseURL,
+          viewport,
+          reducedMotion: "reduce",
+          storageState: await artistStorageState(browser, baseURL!),
+        });
+        await context.addCookies([
+          { name: "STUDIO_LOCALE", value: locale, url: baseURL! + "/studio" },
+        ]);
+        const page = await context.newPage();
+        await page.goto("/studio/artworks");
+        await expect(page.getByTestId("artwork-row").first()).toBeVisible();
+        await page.waitForLoadState("networkidle");
+        expect(await seriousViolations(page)).toEqual([]);
+
+        // The inline delete confirmation, opened (nothing is deleted).
+        await page
+          .getByTestId("artwork-row")
+          .first()
+          .getByRole("button")
+          .last()
+          .click();
+        await expect(page.getByRole("group").first()).toBeVisible();
+        expect(await seriousViolations(page)).toEqual([]);
+        await context.close();
+      });
+    }
+  });
+}

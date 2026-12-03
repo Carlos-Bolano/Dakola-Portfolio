@@ -1,0 +1,73 @@
+{
+  "login": {
+    "title": "DAKOLA STUDIO",
+    "brand": "Dakola",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "error": "That didn't work — check your email and password."
+  },
+  "shell": {
+    "studio": "STUDIO",
+    "skip": "Skip to content",
+    "primaryNav": "Studio sections",
+    "language": "Language",
+    "viewSite": "View site ↗",
+    "signOut": "Sign out"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "artworks": "Illustrations",
+    "collections": "Collections",
+    "analytics": "Analytics",
+    "settings": "Settings"
+  },
+  "placeholder": {
+    "dashboard": "Your numbers will show up here soon.",
+    "collections": "Collection management is coming soon.",
+    "analytics": "Analytics are coming soon.",
+    "settings": "Settings are coming soon.",
+    "back": "← Illustrations"
+  },
+  "artworks": {
+    "title": "Illustrations",
+    "add": "+ Add new artwork",
+    "listLabel": "All illustrations",
+    "columns": {
+      "title": "Title",
+      "collection": "Collection",
+      "year": "Year",
+      "status": "Status",
+      "views": "Views",
+      "downloads": "Downloads"
+    },
+    "published": "Published",
+    "draft": "Draft",
+    "draftWord": "draft",
+    "viewsUnit": "views",
+    "downloadsUnit": "downloads",
+    "untitled": "Untitled",
+    "noCollection": "—",
+    "noYear": "—",
+    "edit": "Edit",
+    "view": "View",
+    "delete": "Delete",
+    "editLabel": "Edit “{title}”",
+    "viewLabel": "View “{title}” on the site",
+    "deleteLabel": "Delete “{title}”",
+    "confirmQuestion": "Delete “{title}” for good? This can't be undone.",
+    "confirmGroup": "Confirm deletion of “{title}”",
+    "confirmYes": "Yes, delete",
+    "confirmNo": "Keep it",
+    "deleting": "Deleting…",
+    "deleted": "Deleted “{title}”",
+    "deleteFailed": "That didn't work — nothing was deleted. Try again.",
+    "empty": "No illustrations yet.",
+    "thumbnailAlt": ""
+  },
+  "editor": {
+    "newTitle": "New artwork",
+    "soon": "The artwork editor is coming in the next step."
+  }
+}

@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/shared/i18n/locale";
 import { localeFromPathname, negotiateLocale } from "@/shared/i18n/negotiate";
 import { LOCALE_COOKIE, routing } from "@/shared/i18n/routing";
+import { updateStudioSession } from "@/modules/studio/server/proxy-session";
 import { createPublicSupabase } from "@/shared/supabase/public";
 
 const handleLocaleRouting = createMiddleware(routing);
@@ -29,6 +30,10 @@ const COOKIE_OPTIONS = {
 } as const;
 
 export default async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  if (pathname === "/studio" || pathname.startsWith("/studio/")) {
+    return updateStudioSession(request);
+  }
   if (request.nextUrl.pathname === "/") {
     const cookie = request.cookies.get(LOCALE_COOKIE)?.value;
     const acceptLanguage = request.headers.get("accept-language");
@@ -59,6 +64,10 @@ export default async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip /api, /studio, /dev, Next internals and files with an extension.
-  matcher: ["/((?!(?:api|studio|dev|_next|_vercel)(?:/|$)|.*\\..*).*)"],
+  matcher: [
+    // The studio only gets its artist session refreshed (updateStudioSession).
+    "/studio/:path*",
+    // Public routes: skip /api, /studio, /dev, Next internals and files with an extension.
+    "/((?!(?:api|studio|dev|_next|_vercel)(?:/|$)|.*\\..*).*)",
+  ],
 };

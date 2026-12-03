@@ -1,0 +1,29 @@
+.group {
+  display: flex;
+  gap: 2px;
+  font: 500 var(--text-caption) / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta-tight);
+  text-transform: uppercase;
+}
+
+.button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  transition: border-color var(--duration-studio) var(--ease-standard);
+}
+
+.button[aria-pressed="true"] {
+  border-bottom-color: currentColor;
+}
+
+.dark {
+  --room-fg: var(--color-cream);
+}

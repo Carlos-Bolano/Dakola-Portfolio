@@ -1,0 +1,73 @@
+{
+  "login": {
+    "title": "DAKOLA STUDIO",
+    "brand": "Dakola",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "submit": "Entrar",
+    "submitting": "Entrando…",
+    "error": "No funcionó — revisa tu correo y tu contraseña."
+  },
+  "shell": {
+    "studio": "STUDIO",
+    "skip": "Saltar al contenido",
+    "primaryNav": "Secciones del estudio",
+    "language": "Idioma",
+    "viewSite": "Ver el sitio ↗",
+    "signOut": "Salir"
+  },
+  "nav": {
+    "dashboard": "Inicio",
+    "artworks": "Ilustraciones",
+    "collections": "Colecciones",
+    "analytics": "Visitas",
+    "settings": "Ajustes"
+  },
+  "placeholder": {
+    "dashboard": "Tus números aparecerán aquí pronto.",
+    "collections": "La gestión de colecciones llega pronto.",
+    "analytics": "Las visitas llegan pronto.",
+    "settings": "Los ajustes llegan pronto.",
+    "back": "← Ilustraciones"
+  },
+  "artworks": {
+    "title": "Ilustraciones",
+    "add": "+ Agregar nueva obra",
+    "listLabel": "Todas las ilustraciones",
+    "columns": {
+      "title": "Título",
+      "collection": "Colección",
+      "year": "Año",
+      "status": "Estado",
+      "views": "Vistas",
+      "downloads": "Descargas"
+    },
+    "published": "Publicada",
+    "draft": "Borrador",
+    "draftWord": "borrador",
+    "viewsUnit": "vistas",
+    "downloadsUnit": "descargas",
+    "untitled": "Sin título",
+    "noCollection": "—",
+    "noYear": "—",
+    "edit": "Editar",
+    "view": "Ver",
+    "delete": "Eliminar",
+    "editLabel": "Editar «{title}»",
+    "viewLabel": "Ver «{title}» en el sitio",
+    "deleteLabel": "Eliminar «{title}»",
+    "confirmQuestion": "¿Eliminar «{title}» para siempre? No se puede deshacer.",
+    "confirmGroup": "Confirmar la eliminación de «{title}»",
+    "confirmYes": "Sí, eliminar",
+    "confirmNo": "Conservar",
+    "deleting": "Eliminando…",
+    "deleted": "Se eliminó «{title}»",
+    "deleteFailed": "No funcionó — no se eliminó nada. Inténtalo de nuevo.",
+    "empty": "Todavía no hay ilustraciones.",
+    "thumbnailAlt": ""
+  },
+  "editor": {
+    "newTitle": "Nueva obra",
+    "soon": "El editor de obras llega en el siguiente paso."
+  }
+}

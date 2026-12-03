@@ -1,0 +1,18 @@
+.title {
+  margin: 0 0 16px;
+  font: 400 clamp(28px, 4cqw, 40px) / 1.1 var(--font-display);
+}
+
+.note {
+  margin: 0;
+  max-width: 46ch;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 500 var(--text-caption) / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta-tight);
+  text-transform: uppercase;
+}

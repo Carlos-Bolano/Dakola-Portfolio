@@ -1,0 +1,143 @@
+.frame {
+  container-type: inline-size;
+  min-height: 100vh;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.skip {
+  position: absolute;
+  left: 8px;
+  top: -64px;
+  z-index: 200;
+  padding: 12px 16px;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font: 500 var(--text-caption) / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta-tight);
+  text-transform: uppercase;
+}
+
+.skip:focus {
+  top: 8px;
+}
+
+.side {
+  flex: 0 0 216px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 28px 14px;
+  overflow-x: auto;
+  background: var(--color-night-blue);
+  color: var(--color-cream);
+  --room-fg: var(--color-cream);
+}
+
+.brand {
+  flex: none;
+}
+
+.brandName {
+  margin: 0;
+  font: italic 400 24px / 1 var(--font-display);
+}
+
+.brandSub {
+  margin: 4px 0 0;
+  font: 500 10px / 1.5 var(--font-mono);
+  letter-spacing: 0.16em;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  gap: 2px;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 12px 10px;
+  border-radius: 2px;
+  text-decoration: none;
+  white-space: nowrap;
+  font: 500 var(--text-caption) / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta-tight);
+  text-transform: uppercase;
+  transition: background var(--duration-studio) var(--ease-standard);
+}
+
+.navLink:hover {
+  background: var(--studio-nav-hover);
+}
+
+.navLink[aria-current="page"] {
+  background: var(--studio-nav-active);
+}
+
+.tools {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font: 500 var(--text-caption) / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta-tight);
+  text-transform: uppercase;
+}
+
+.toolLink,
+.toolButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 10px;
+  white-space: nowrap;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.toolLink:hover,
+.toolButton:hover {
+  text-decoration: underline;
+}
+
+.main {
+  flex: 1 1 0;
+  min-width: min(100%, 320px);
+  box-sizing: border-box;
+  padding: clamp(20px, 4cqw, 48px);
+}
+
+@media (max-width: 819.98px) {
+  .side {
+    flex: 1 1 100%;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 16px;
+  }
+
+  .nav {
+    flex-direction: row;
+  }
+
+  .tools {
+    flex-direction: row;
+  }
+}

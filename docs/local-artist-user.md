@@ -1,6 +1,6 @@
 # Local artist user
 
-Sign-ups are disabled, so the single artist account is created by hand. Write access
+Sign-ups are disabled, so the single artist account is created by hand (locally, `pnpm db:reset` also seeds test accounts, see the end of this file). Write access
 (RLS and storage) is granted only to a user whose `app_metadata.role` is `artist`.
 `user_metadata` is user-editable and is never used for authorization.
 
@@ -36,3 +36,16 @@ so the new `app_metadata.role` appears in the token.
 - `pnpm db:reset` wipes `auth.users`; repeat steps 2 and 3 afterwards.
 - Production: create the user in the hosted dashboard and set `app_metadata` there
   (or with the Admin API using the service role key, server-side only).
+
+## Seeded test accounts (local only)
+
+`supabase/seed.sql` creates two accounts on `pnpm db:reset` (the seed holds bcrypt
+hashes only; it never runs against production). These are throwaway local test values,
+also used by the Playwright fixtures in `e2e/support/studio-auth.ts`.
+
+| Account | Email | Password | Role |
+|---|---|---|---|
+| Artist | `artist@dakola.test` | `p62S7QhFBsKB6NL8` | `app_metadata.role = 'artist'` |
+| Visitor | `visitor@dakola.test` | `Bm23Z2b9u5yjRE_n` | none (signed-in non-artist, for negative tests) |
+
+With these seeded, steps 2 to 4 above are only needed for a different local account.

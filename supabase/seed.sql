@@ -1,6 +1,6 @@
 -- Local seed reproducing the prototype content (Site + Studio design files).
 -- Generated once from the design data; image paths stay empty (placeholders).
--- No auth user is seeded: see docs/local-artist-user.md.
+-- Local test auth users (artist + visitor) are seeded at the end: see docs/local-artist-user.md.
 
 insert into public.collections (id, display_order, room, published) values
   ('c0000000-0000-4000-8000-000000000001', 1, 'mustard', true),
@@ -236,3 +236,35 @@ values (true, 'DAKOLA', 'hello@dakola.studio', '@DAKOLA__', 'hello@dakola.studio
 insert into public.settings_translations (locale, tagline, site_title, site_description, intro, about_headline, about_artist, about_approach, about_obsessions, available_for) values
   ('en', 'Illustrator & Visual Storyteller', 'DAKOLA — A field guide to small residents', 'Little worlds painted in gouache.', 'I''m Dakola. I paint quiet creatures on flat, stubborn colors — a frog in a bow tie, a ghost in overalls, a turtle who never takes off its goggles. This is where I keep track of them.', 'I keep a notebook of creatures who didn''t ask to be noticed.', 'I''m an illustrator and visual storyteller. I grew up collecting leaves I couldn''t name and I still do roughly the same thing, only now the leaves have faces and somewhere to be.', 'One flat color first, always. Then gouache, slowly, until someone appears. I leave the brush marks in; they''re the weather.', array['Fog that behaves like a character', 'Lemons, still', 'Hats that are slightly too big', 'Fireflies at the edge of the page']::text[], 'Book covers and pages, characters who need a face, a portrait of your odd little someone, and things we haven''t thought of yet.'),
   ('es', 'Ilustradora y narradora visual', 'DAKOLA — Guía de campo de pequeños residentes', 'Pequeños mundos pintados con gouache.', 'Soy Dakola. Pinto criaturas calladas sobre colores planos y tercos: una rana con moño, un fantasma en overol, una tortuga que nunca se quita las gafas. Aquí llevo la cuenta de todas.', 'Llevo un cuaderno de criaturas que no pidieron ser vistas.', 'Soy ilustradora y narradora visual. Crecí juntando hojas que no sabía nombrar y sigo haciendo más o menos lo mismo, solo que ahora las hojas tienen cara y algún lugar a donde ir.', 'Primero un color plano, siempre. Después gouache, despacio, hasta que alguien aparece. Dejo las marcas del pincel: son el clima.', array['La niebla que se porta como personaje', 'Los limones, todavía', 'Sombreros un poco demasiado grandes', 'Luciérnagas en la orilla de la página']::text[], 'Portadas y páginas de libros, personajes que necesitan cara, el retrato de ese alguien raro y querido, y cosas que todavía no se nos ocurren.');
+
+-- Local-only test accounts (never run against production; sign-ups stay disabled).
+-- Only bcrypt hashes live here; the plain test passwords are in docs/local-artist-user.md.
+-- The artist is the only account with app_metadata.role = 'artist'; the visitor
+-- is a signed-in non-artist used for negative tests.
+insert into auth.users (
+  instance_id, id, aud, role, email, encrypted_password, email_confirmed_at,
+  raw_app_meta_data, raw_user_meta_data, created_at, updated_at,
+  confirmation_token, recovery_token, email_change, email_change_token_new
+) values
+  ('00000000-0000-0000-0000-000000000000', 'd0000000-0000-4000-8000-0000000000a1',
+   'authenticated', 'authenticated', 'artist@dakola.test',
+   '$2a$10$WWfl5CzcMmMZPYef2s2lIOdW0uDcL4nHY0luQbLV/QAyoMj5Bzkvq', now(),
+   '{"provider":"email","providers":["email"],"role":"artist"}'::jsonb, '{}'::jsonb, now(), now(),
+   '', '', '', ''),
+  ('00000000-0000-0000-0000-000000000000', 'd0000000-0000-4000-8000-0000000000b2',
+   'authenticated', 'authenticated', 'visitor@dakola.test',
+   '$2a$10$dMOVTgxA/4i2iNnnwOHgJ.te.GFDXBDbA8Uq7s0NS3QMS.AzXzgYS', now(),
+   '{"provider":"email","providers":["email"]}'::jsonb, '{}'::jsonb, now(), now(),
+   '', '', '', '');
+
+insert into auth.identities (
+  id, user_id, provider_id, provider, identity_data, last_sign_in_at, created_at, updated_at
+) values
+  ('d1000000-0000-4000-8000-0000000000a1', 'd0000000-0000-4000-8000-0000000000a1',
+   'd0000000-0000-4000-8000-0000000000a1', 'email',
+   '{"sub":"d0000000-0000-4000-8000-0000000000a1","email":"artist@dakola.test","email_verified":true}'::jsonb,
+   now(), now(), now()),
+  ('d1000000-0000-4000-8000-0000000000b2', 'd0000000-0000-4000-8000-0000000000b2',
+   'd0000000-0000-4000-8000-0000000000b2', 'email',
+   '{"sub":"d0000000-0000-4000-8000-0000000000b2","email":"visitor@dakola.test","email_verified":true}'::jsonb,
+   now(), now(), now());
