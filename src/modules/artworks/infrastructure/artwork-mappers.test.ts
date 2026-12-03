@@ -13,9 +13,6 @@ const row: ArtworkRow = {
   room: "mustard",
   ratio: "3/4",
   collection_id: null,
-  category: null,
-  medium: null,
-  tools: null,
   dimensions: null,
   status: "published",
   show_process: true,
@@ -26,6 +23,7 @@ const row: ArtworkRow = {
   published_at: null,
   created_at: "2025-01-01T00:00:00Z",
   updated_at: "2025-01-01T00:00:00Z",
+  images: [],
   artwork_translations: [
     {
       artwork_id: "a1",
@@ -37,6 +35,9 @@ const row: ArtworkRow = {
       inspiration: "",
       artist_note: "",
       alt: "",
+      category: "Diseño de personajes",
+      medium: "Gouache",
+      tools: "Pinceles",
     },
   ],
 };
@@ -48,6 +49,38 @@ describe("toArtworkRecord", () => {
     expect(record.artwork.downloadsEnabled).toBe(true);
     expect(record.translations.es?.slug).toBe("la-rana");
     expect(record.translations.en).toBeUndefined();
+    expect(record.translations.es).toMatchObject({
+      category: "Diseño de personajes",
+      medium: "Gouache",
+      tools: "Pinceles",
+    });
+    expect(record.images).toEqual([]);
+  });
+
+  it("orders images by kind (main, process, detail) and then by sort", () => {
+    const image = (
+      id: string,
+      kind: "main" | "process" | "detail",
+      sort: number,
+    ) => ({
+      id,
+      kind,
+      sort,
+      variants: {},
+      width: null,
+      height: null,
+      image_translations: [],
+    });
+    const record = toArtworkRecord({
+      ...row,
+      images: [
+        image("d0", "detail", 0),
+        image("p1", "process", 1),
+        image("m0", "main", 0),
+        image("p0", "process", 0),
+      ],
+    });
+    expect(record.images.map((i) => i.id)).toEqual(["m0", "p0", "p1", "d0"]);
   });
 });
 
@@ -71,6 +104,10 @@ describe("toArtworkImage", () => {
         variants: {},
         width: 10,
         height: 20,
+        image_translations: [
+          { locale: "en", caption: "Blush", alt: "A cheek" },
+          { locale: "es", caption: "Rubor", alt: "Una mejilla" },
+        ],
       }),
     ).toEqual({
       id: "i",
@@ -79,6 +116,10 @@ describe("toArtworkImage", () => {
       variants: {},
       width: 10,
       height: 20,
+      translations: {
+        en: { caption: "Blush", alt: "A cheek" },
+        es: { caption: "Rubor", alt: "Una mejilla" },
+      },
     });
   });
 });

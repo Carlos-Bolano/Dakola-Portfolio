@@ -44,5 +44,49 @@
     "contact": "Contacto",
     "collection": "Colección",
     "artwork": "Obra"
+  },
+  "Artwork": {
+    "backToCollection": "← Volver a la colección",
+    "backToCollections": "← Todas las colecciones",
+    "placeholderLabel": "Obra · {plate} · {ratio}",
+    "ratio": {
+      "portrait": "vertical",
+      "square": "cuadrado",
+      "landscape": "horizontal",
+      "tall": "alto"
+    },
+    "story": "La historia",
+    "inspiration": "De dónde vino",
+    "inspirationLead": "Las pequeñas cosas detrás:",
+    "process": "Cómo se hizo",
+    "lookCloser": "Míralo de cerca",
+    "lookCloserNote": "← míralo de cerca",
+    "artistNote": "Nota de la artista",
+    "artistNoteQuote": "«{text}»",
+    "details": "Detalles de la obra",
+    "detail": {
+      "year": "Año",
+      "medium": "Técnica",
+      "tools": "Herramientas",
+      "dimensions": "Dimensiones",
+      "collection": "Colección",
+      "category": "Categoría"
+    },
+    "downloads": "Llévatelo contigo",
+    "download": {
+      "phone": "↓ Fondo para celular",
+      "desktop": "↓ Fondo de escritorio",
+      "print": "↓ Para imprimir"
+    },
+    "moreWorlds": "Más pequeños mundos",
+    "pager": "Anterior / siguiente",
+    "previous": "← Anterior",
+    "next": "Siguiente →"
+  },
+  "Collection": {
+    "backToCollections": "← Todas las colecciones",
+    "chapter": "Capítulo {number}",
+    "residents": "{count, plural, one {# residente} other {# residentes}}",
+    "moreWorlds": "Más pequeños mundos"
   }
 }

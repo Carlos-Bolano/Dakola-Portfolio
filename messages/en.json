@@ -44,5 +44,49 @@
     "contact": "Contact",
     "collection": "Collection",
     "artwork": "Artwork"
+  },
+  "Artwork": {
+    "backToCollection": "← Back to collection",
+    "backToCollections": "← All collections",
+    "placeholderLabel": "Artwork · {plate} · {ratio}",
+    "ratio": {
+      "portrait": "portrait",
+      "square": "square",
+      "landscape": "landscape",
+      "tall": "tall"
+    },
+    "story": "The story",
+    "inspiration": "Where it came from",
+    "inspirationLead": "The little things behind it:",
+    "process": "The making of",
+    "lookCloser": "Look closer",
+    "lookCloserNote": "← look closer",
+    "artistNote": "Artist's note",
+    "artistNoteQuote": "“{text}”",
+    "details": "Artwork details",
+    "detail": {
+      "year": "Year",
+      "medium": "Medium",
+      "tools": "Tools",
+      "dimensions": "Dimensions",
+      "collection": "Collection",
+      "category": "Category"
+    },
+    "downloads": "Take it with you",
+    "download": {
+      "phone": "↓ Phone wallpaper",
+      "desktop": "↓ Desktop wallpaper",
+      "print": "↓ Printable"
+    },
+    "moreWorlds": "More little worlds",
+    "pager": "Previous / next",
+    "previous": "← Previous",
+    "next": "Next →"
+  },
+  "Collection": {
+    "backToCollections": "← All collections",
+    "chapter": "Chapter {number}",
+    "residents": "{count, plural, one {# resident} other {# residents}}",
+    "moreWorlds": "More little worlds"
   }
 }

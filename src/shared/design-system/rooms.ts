@@ -47,3 +47,21 @@ export function roomVariables(room: Room | undefined): {
   const theme = room ? ROOM_THEME[room] : BASE_THEME;
   return { "--room-bg": theme.bg, "--room-fg": theme.fg };
 }
+
+/**
+ * Contrasting room used for artwork blocks that sit on a page of the given
+ * room (the hero, crops, previews), so they never melt into the background.
+ */
+const ROOM_MATE: Readonly<Record<Room, Room>> = {
+  mustard: "petrol",
+  "burnt-orange": "plum",
+  "dusty-sky": "petrol",
+  petrol: "mustard",
+  plum: "mustard",
+  sage: "deep-moss",
+  "deep-moss": "sage",
+};
+
+export function mateRoom(room: Room): Room {
+  return ROOM_MATE[room];
+}

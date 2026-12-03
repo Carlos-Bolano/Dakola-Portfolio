@@ -1,23 +1,22 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { slugsOf } from "@/modules/artworks/ui/artwork-ui";
+import { ArtworkDetailView } from "@/modules/artworks/ui/ArtworkDetailView";
 import {
   getArtworkBySlug,
   listPublishedArtworks,
+  listPublishedCollections,
 } from "@/shared/data/public-queries";
-import { Eyebrow } from "@/shared/design-system";
 import { buildAlternates } from "@/shared/i18n/alternates";
 import { resolveFields } from "@/shared/i18n/fallback";
 import { LOCALES } from "@/shared/i18n/locale";
 import { decodeSlug, requireLocale } from "@/shared/i18n/require-locale";
-import { FallbackNote } from "@/shared/shell/FallbackNote";
-import { FieldText } from "@/shared/shell/FieldText";
 import { PageFallback } from "@/shared/shell/PageFallback";
 import { PageFrame } from "@/shared/shell/PageFrame";
-import styles from "@/shared/shell/PlaceholderPage.module.css";
 import { entityHrefs } from "@/shared/shell/route-alternates";
 
-const FIELDS = ["title", "description", "story"] as const;
+const METADATA_FIELDS = ["title", "description"] as const;
 
 export async function generateStaticParams() {
   const artworks = await listPublishedArtworks();
@@ -27,15 +26,6 @@ export async function generateStaticParams() {
       return slug ? [{ locale, slug }] : [];
     }),
   );
-}
-
-function slugsOf(
-  translations: Partial<Record<(typeof LOCALES)[number], { slug: string }>>,
-) {
-  return {
-    en: translations.en?.slug,
-    es: translations.es?.slug,
-  };
 }
 
 export async function generateMetadata({
@@ -50,7 +40,7 @@ export async function generateMetadata({
     "/collections",
     slugsOf(artwork.translations),
   );
-  const resolved = resolveFields(locale, artwork.translations, FIELDS);
+  const resolved = resolveFields(locale, artwork.translations, METADATA_FIELDS);
   return {
     title: resolved.values.title,
     description: resolved.values.description || undefined,
@@ -76,8 +66,10 @@ async function ArtworkPageContent({
   const locale = requireLocale(rawLocale);
   const artwork = await getArtworkBySlug(locale, decodeSlug(slug));
   if (!artwork) notFound();
-
-  const resolved = resolveFields(locale, artwork.translations, FIELDS);
+  const [all, collections] = await Promise.all([
+    listPublishedArtworks(),
+    listPublishedCollections(),
+  ]);
   const { switchHrefs } = entityHrefs(
     "/artwork/[slug]",
     "/collections",
@@ -89,21 +81,14 @@ async function ArtworkPageContent({
       route="/artwork/[slug]"
       languageHrefs={switchHrefs}
       room={artwork.artwork.room}
+      flush
     >
-      <Eyebrow className={styles.meta}>
-        {String(artwork.artwork.plateNo).padStart(2, "0")}
-      </Eyebrow>
-      <FieldText
-        resolved={resolved}
-        field="title"
-        as="h1"
-        className={styles.title}
+      <ArtworkDetailView
+        locale={locale}
+        detail={artwork}
+        all={all}
+        collections={collections}
       />
-      <div className={styles.body}>
-        {resolved.borrowedFields.length > 0 ? <FallbackNote /> : null}
-        <FieldText resolved={resolved} field="description" />
-        <FieldText resolved={resolved} field="story" />
-      </div>
     </PageFrame>
   );
 }

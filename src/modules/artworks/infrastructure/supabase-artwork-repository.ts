@@ -4,14 +4,14 @@ import type { ArtworkDetail, ArtworkRecord } from "../domain/artwork";
 import type { ArtworkRepository } from "../domain/artwork-repository";
 import { findNeighbors } from "../domain/neighbors";
 import {
-  toArtworkImage,
   toArtworkRecord,
+  toDownload,
   type ArtworkRow,
-  type ImageRow,
 } from "./artwork-mappers";
 
-// Explicit columns: `original_path` is never exposed to the public client.
-const IMAGE_COLUMNS = "id, kind, sort, variants, width, height";
+// Explicit image columns: `original_path` is never exposed to the public client.
+const SELECT =
+  "*, artwork_translations(*), images(id, kind, sort, variants, width, height, image_translations(locale, caption, alt))";
 
 export function createSupabaseArtworkRepository(
   db: DbClient,
@@ -19,29 +19,27 @@ export function createSupabaseArtworkRepository(
   async function listPublished(): Promise<ArtworkRecord[]> {
     const { data, error } = await db
       .from("artworks")
-      .select("*, artwork_translations(*)")
+      .select(SELECT)
       .eq("status", "published")
       .order("sort")
       .order("plate_no");
     if (error) throw error;
-    return (data as ArtworkRow[]).map(toArtworkRecord);
+    return (data as unknown as ArtworkRow[]).map(toArtworkRecord);
   }
 
   return {
     listPublished,
-
     async listPublishedByCollection(collectionId) {
       const { data, error } = await db
         .from("artworks")
-        .select("*, artwork_translations(*)")
+        .select(SELECT)
         .eq("status", "published")
         .eq("collection_id", collectionId)
         .order("sort")
         .order("plate_no");
       if (error) throw error;
-      return (data as ArtworkRow[]).map(toArtworkRecord);
+      return (data as unknown as ArtworkRow[]).map(toArtworkRecord);
     },
-
     async findPublishedBySlug(
       locale: Locale,
       slug: string,
@@ -60,17 +58,16 @@ export function createSupabaseArtworkRepository(
       const record = all.find((r) => r.artwork.id === match.artwork_id);
       if (!record) return null;
 
-      const { data: images, error: imagesError } = await db
-        .from("images")
-        .select(IMAGE_COLUMNS)
-        .eq("artwork_id", record.artwork.id)
-        .order("kind")
-        .order("sort");
-      if (imagesError) throw imagesError;
+      // RLS returns only enabled rows of artworks with downloads switched on.
+      const { data: downloads, error: downloadsError } = await db
+        .from("downloads")
+        .select("kind, path, enabled")
+        .eq("artwork_id", record.artwork.id);
+      if (downloadsError) throw downloadsError;
 
       return {
         ...record,
-        images: (images as ImageRow[]).map(toArtworkImage),
+        downloads: downloads.map(toDownload),
         ...findNeighbors(all, record.artwork.id),
       };
     },

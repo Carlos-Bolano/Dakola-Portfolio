@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { slugsOf } from "@/modules/artworks/ui/artwork-ui";
+import { CollectionDetailView } from "@/modules/collections/ui/CollectionDetailView";
 import {
   getCollectionBySlug,
+  listPublishedArtworks,
   listPublishedCollections,
 } from "@/shared/data/public-queries";
 import { buildAlternates } from "@/shared/i18n/alternates";
 import { resolveFields } from "@/shared/i18n/fallback";
 import { LOCALES } from "@/shared/i18n/locale";
 import { decodeSlug, requireLocale } from "@/shared/i18n/require-locale";
-import { FallbackNote } from "@/shared/shell/FallbackNote";
-import { FieldText } from "@/shared/shell/FieldText";
 import { PageFallback } from "@/shared/shell/PageFallback";
 import { PageFrame } from "@/shared/shell/PageFrame";
-import styles from "@/shared/shell/PlaceholderPage.module.css";
 import { entityHrefs } from "@/shared/shell/route-alternates";
 
 const FIELDS = ["name", "description"] as const;
@@ -26,13 +26,6 @@ export async function generateStaticParams() {
       return slug ? [{ locale, slug }] : [];
     }),
   );
-}
-
-function slugsOf(translations: {
-  en?: { slug: string };
-  es?: { slug: string };
-}) {
-  return { en: translations.en?.slug, es: translations.es?.slug };
 }
 
 export async function generateMetadata({
@@ -73,8 +66,10 @@ async function CollectionPageContent({
   const locale = requireLocale(rawLocale);
   const record = await getCollectionBySlug(locale, decodeSlug(slug));
   if (!record) notFound();
-
-  const resolved = resolveFields(locale, record.translations, FIELDS);
+  const [collections, artworks] = await Promise.all([
+    listPublishedCollections(),
+    listPublishedArtworks(),
+  ]);
   const { switchHrefs } = entityHrefs(
     "/collections/[slug]",
     "/collections",
@@ -86,17 +81,16 @@ async function CollectionPageContent({
       route="/collections/[slug]"
       languageHrefs={switchHrefs}
       room={record.collection.room}
+      flush
     >
-      <FieldText
-        resolved={resolved}
-        field="name"
-        as="h1"
-        className={styles.title}
+      <CollectionDetailView
+        locale={locale}
+        record={record}
+        collections={collections}
+        artworks={artworks.filter(
+          (a) => a.artwork.collectionId === record.collection.id,
+        )}
       />
-      <div className={styles.body}>
-        {resolved.borrowedFields.length > 0 ? <FallbackNote /> : null}
-        <FieldText resolved={resolved} field="description" />
-      </div>
     </PageFrame>
   );
 }

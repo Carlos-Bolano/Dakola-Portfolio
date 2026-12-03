@@ -1,0 +1,72 @@
+/* Values copied from the collection screen of "DAKOLA Site" (is.collection). */
+
+.intro {
+  padding: clamp(24px, 5cqw, 72px) var(--gutter) 48px;
+}
+
+.back {
+  display: inline-block;
+  padding: 14px 0;
+  font: 500 var(--text-caption) / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  margin: 32px 0 16px;
+  font: 500 var(--text-caption) / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0 0 24px;
+  font: 300 clamp(40px, 6.5cqw, 88px) / 1.04 var(--font-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.description {
+  max-width: 36ch;
+  margin: 0;
+  font: 400 clamp(20px, 2.4cqw, 26px) / 1.4 var(--font-display);
+}
+
+.note {
+  margin-top: 24px;
+}
+
+/* The featured artwork sits off-center and bleeds past the right edge. */
+.featured {
+  margin: 0 -6cqw 0 clamp(20px, 22cqw, 400px);
+}
+
+.masonry {
+  columns: 3 240px;
+  column-gap: clamp(24px, 4cqw, 72px);
+  margin: 0;
+  padding: clamp(72px, 10cqw, 112px) var(--gutter);
+  list-style: none;
+}
+
+.item {
+  break-inside: avoid;
+  margin-bottom: 48px;
+}
+
+.next {
+  display: block;
+  padding: clamp(48px, 8cqw, 112px) var(--gutter);
+  text-decoration: none;
+}
+
+.nextLabel {
+  margin: 0 0 16px;
+  font: 500 var(--text-caption) / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.nextName {
+  margin: 0;
+  font: 400 clamp(30px, 4.4cqw, 56px) / 1.08 var(--font-display);
+}

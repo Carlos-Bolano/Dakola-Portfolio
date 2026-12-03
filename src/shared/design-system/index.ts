@@ -1,5 +1,6 @@
 export { contrastRatio, relativeLuminance } from "./contrast";
 export { Hat, HAT_LABELS, HAT_NAMES } from "./hats/Hat";
+export { hatForPlate } from "./hats/hat-for";
 export type { HatName, HatProps } from "./hats/Hat";
 export {
   BucketHat,
@@ -15,6 +16,7 @@ export {
   ROOM_BLOCK_COLOR,
   ROOM_THEME,
   ROOMS,
+  mateRoom,
   roomVariables,
 } from "./rooms";
 export type { Room, Theme } from "./rooms";

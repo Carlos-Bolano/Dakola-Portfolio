@@ -10,10 +10,12 @@ export type ArtworkRatio = (typeof ARTWORK_RATIOS)[number];
 export interface ArtworkPlaceholderProps {
   room: Room;
   ratio?: ArtworkRatio;
-  /** Paper-tag label, e.g. "ARTWORK · Nº 014 · portrait". */
-  label: string;
+  /** Paper-tag label, e.g. "ARTWORK · Nº 014 · portrait". Omit for a blank block. */
+  label?: string;
   /** Faint hat silhouette in the corner. */
   hat?: HatName;
+  /** "hero" sets the tag further in and uncut, as on the artwork page. */
+  variant?: "plate" | "hero";
   /** Scale 1.02 on hover. */
   interactive?: boolean;
   className?: string;
@@ -25,6 +27,7 @@ export function ArtworkPlaceholder({
   ratio = "3/4",
   label,
   hat,
+  variant = "plate",
   interactive = false,
   className,
 }: ArtworkPlaceholderProps) {
@@ -35,13 +38,18 @@ export function ArtworkPlaceholder({
 
   return (
     <div
-      className={cx(styles.block, interactive && "ds-hover-scale", className)}
+      className={cx(
+        styles.block,
+        variant === "hero" && styles.hero,
+        interactive && "ds-hover-scale",
+        className,
+      )}
       style={style}
       data-room={room}
     >
       <div className={styles.grain} />
       {hat ? <Hat name={hat} size="100%" className={styles.hat} /> : null}
-      <span className={styles.tag}>{label}</span>
+      {label ? <span className={styles.tag}>{label}</span> : null}
     </div>
   );
 }

@@ -1,6 +1,6 @@
 -- anon: published rows only; no access to events, messages, original paths or writes.
 begin;
-select plan(24);
+select plan(29);
 
 -- Fixtures (inserted as the postgres role, rolled back at the end)
 insert into public.collections (id, room, published) values
@@ -19,6 +19,8 @@ insert into public.artwork_translations (artwork_id, locale, title, slug) values
   ('f0000000-0000-4000-8000-0000000000a2', 'en', 'Draft', 'test-draft'),
   ('f0000000-0000-4000-8000-0000000000a3', 'en', 'Pub no dl', 'test-pub-no-dl');
 
+update public.artwork_translations set category = 'Cat', medium = 'Gouache', tools = 'Brushes' where slug = 'test-pub';
+
 insert into public.sketches (id, room, published) values
   ('f0000000-0000-4000-8000-0000000000e1', 'sage', true),
   ('f0000000-0000-4000-8000-0000000000e2', 'sage', false);
@@ -31,6 +33,12 @@ insert into public.images (id, artwork_id, sketch_id, kind, original_path) value
   ('f0000000-0000-4000-8000-0000000000b2', 'f0000000-0000-4000-8000-0000000000a2', null, 'main', 'o/2.png'),
   ('f0000000-0000-4000-8000-0000000000b3', null, 'f0000000-0000-4000-8000-0000000000e1', 'sketch', 'o/3.png'),
   ('f0000000-0000-4000-8000-0000000000b4', null, 'f0000000-0000-4000-8000-0000000000e2', 'sketch', 'o/4.png');
+
+insert into public.image_translations (image_id, locale, caption, alt) values
+  ('f0000000-0000-4000-8000-0000000000b1', 'en', 'pub crop', 'a'),
+  ('f0000000-0000-4000-8000-0000000000b2', 'en', 'draft crop', 'a'),
+  ('f0000000-0000-4000-8000-0000000000b3', 'en', 'sketch visible', 'a'),
+  ('f0000000-0000-4000-8000-0000000000b4', 'en', 'sketch hidden', 'a');
 
 insert into public.downloads (artwork_id, kind, path, enabled) values
   ('f0000000-0000-4000-8000-0000000000a1', 'phone', 'd/1.png', true),
@@ -48,6 +56,8 @@ select set_config('request.jwt.claims', '{"role":"anon"}', true);
 select is((select count(*)::int from public.artworks where id = 'f0000000-0000-4000-8000-0000000000a1'), 1, 'anon reads a published artwork');
 select is((select count(*)::int from public.artworks where id = 'f0000000-0000-4000-8000-0000000000a2'), 0, 'anon cannot read a draft artwork');
 select is((select count(*)::int from public.artwork_translations where slug = 'test-pub'), 1, 'anon reads translations of a published artwork');
+select is((select medium from public.artwork_translations where slug = 'test-pub'), 'Gouache', 'anon reads the translated medium');
+select is((select category || '/' || tools from public.artwork_translations where slug = 'test-pub'), 'Cat/Brushes', 'anon reads the translated category and tools');
 select is((select count(*)::int from public.artwork_translations where slug = 'test-draft'), 0, 'anon cannot read translations of a draft');
 select is((select count(*)::int from public.collections where id = 'f0000000-0000-4000-8000-0000000000c1'), 1, 'anon reads a published collection');
 select is((select count(*)::int from public.collections where id = 'f0000000-0000-4000-8000-0000000000c2'), 0, 'anon cannot read an unpublished collection');
@@ -57,9 +67,12 @@ select is((select count(*)::int from public.sketch_translations where caption in
 select is((select count(*)::int from public.images where id in ('f0000000-0000-4000-8000-0000000000b1', 'f0000000-0000-4000-8000-0000000000b2')), 1, 'anon reads images of published artworks only');
 select is((select count(*)::int from public.images where id in ('f0000000-0000-4000-8000-0000000000b3', 'f0000000-0000-4000-8000-0000000000b4')), 1, 'anon reads images of published sketches only');
 select is((select count(*)::int from public.downloads where artwork_id in ('f0000000-0000-4000-8000-0000000000a1', 'f0000000-0000-4000-8000-0000000000a2', 'f0000000-0000-4000-8000-0000000000a3')), 1, 'anon reads only enabled downloads of published artworks with downloads on');
+select is((select count(*)::int from public.image_translations where caption in ('pub crop', 'draft crop')), 1, 'anon reads translations of images of published artworks only');
+select is((select count(*)::int from public.image_translations where caption in ('sketch visible', 'sketch hidden')), 1, 'anon reads translations of images of published sketches only');
 select ok((select count(*) from public.settings) >= 1, 'anon reads settings');
 select ok((select count(*) from public.settings_translations) >= 1, 'anon reads settings translations');
 
+select throws_ok($$insert into public.image_translations (image_id, locale, caption) values ('f0000000-0000-4000-8000-0000000000b1', 'es', 'x')$$, '42501', null, 'anon cannot insert image translations');
 select throws_ok('select original_path from public.images', '42501', null, 'anon cannot read original paths');
 select throws_ok('select 1 from public.events', '42501', null, 'anon cannot read events');
 select throws_ok('select 1 from public.messages', '42501', null, 'anon cannot read messages');

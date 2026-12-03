@@ -5,16 +5,26 @@ import type {
   ArtworkImage,
   ArtworkRecord,
   ArtworkTranslation,
+  Download,
+  ImageKind,
+  ImageTranslation,
 } from "../domain/artwork";
-
-export type ArtworkRow = Tables<"artworks"> & {
-  artwork_translations: Tables<"artwork_translations">[];
-};
+import type { Locale } from "@/shared/i18n/locale";
 
 export type ImageRow = Pick<
   Tables<"images">,
   "id" | "kind" | "sort" | "variants" | "width" | "height"
->;
+> & {
+  image_translations: Pick<
+    Tables<"image_translations">,
+    "locale" | "caption" | "alt"
+  >[];
+};
+
+export type ArtworkRow = Tables<"artworks"> & {
+  artwork_translations: Tables<"artwork_translations">[];
+  images: ImageRow[];
+};
 
 export function toArtwork(row: Tables<"artworks">): Artwork {
   return {
@@ -24,9 +34,6 @@ export function toArtwork(row: Tables<"artworks">): Artwork {
     room: row.room,
     ratio: row.ratio,
     collectionId: row.collection_id,
-    category: row.category,
-    medium: row.medium,
-    tools: row.tools,
     dimensions: row.dimensions,
     status: row.status,
     showProcess: row.show_process,
@@ -50,13 +57,9 @@ export function toArtworkTranslation(
     inspiration: row.inspiration,
     artistNote: row.artist_note,
     alt: row.alt,
-  };
-}
-
-export function toArtworkRecord(row: ArtworkRow): ArtworkRecord {
-  return {
-    artwork: toArtwork(row),
-    translations: byLocale(row.artwork_translations.map(toArtworkTranslation)),
+    category: row.category,
+    medium: row.medium,
+    tools: row.tools,
   };
 }
 
@@ -72,6 +75,10 @@ export function toVariants(value: unknown): Record<string, string> {
 }
 
 export function toArtworkImage(row: ImageRow): ArtworkImage {
+  const translations: Partial<Record<Locale, ImageTranslation>> = {};
+  for (const t of row.image_translations) {
+    translations[t.locale] = { caption: t.caption, alt: t.alt };
+  }
   return {
     id: row.id,
     kind: row.kind,
@@ -79,5 +86,36 @@ export function toArtworkImage(row: ImageRow): ArtworkImage {
     variants: toVariants(row.variants),
     width: row.width,
     height: row.height,
+    translations,
   };
+}
+
+const KIND_ORDER: readonly ImageKind[] = [
+  "main",
+  "process",
+  "detail",
+  "sketch",
+];
+
+/** Images in display order: by kind, then by sort. */
+function sortImages(images: ArtworkImage[]): ArtworkImage[] {
+  return [...images].sort(
+    (a, b) =>
+      KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) ||
+      a.sort - b.sort,
+  );
+}
+
+export function toArtworkRecord(row: ArtworkRow): ArtworkRecord {
+  return {
+    artwork: toArtwork(row),
+    translations: byLocale(row.artwork_translations.map(toArtworkTranslation)),
+    images: sortImages(row.images.map(toArtworkImage)),
+  };
+}
+
+export function toDownload(
+  row: Pick<Tables<"downloads">, "kind" | "path" | "enabled">,
+): Download {
+  return { kind: row.kind, path: row.path, enabled: row.enabled };
 }

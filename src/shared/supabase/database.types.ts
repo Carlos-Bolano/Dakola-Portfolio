@@ -39,35 +39,44 @@ export type Database = {
           alt: string;
           artist_note: string;
           artwork_id: string;
+          category: string;
           description: string;
           inspiration: string;
           locale: Database["public"]["Enums"]["locale"];
+          medium: string;
           slug: string;
           story: string;
           title: string;
+          tools: string;
         };
         ComputedFields: never;
         Insert: {
           alt?: string;
           artist_note?: string;
           artwork_id: string;
+          category?: string;
           description?: string;
           inspiration?: string;
           locale: Database["public"]["Enums"]["locale"];
+          medium?: string;
           slug: string;
           story?: string;
           title?: string;
+          tools?: string;
         };
         Update: {
           alt?: string;
           artist_note?: string;
           artwork_id?: string;
+          category?: string;
           description?: string;
           inspiration?: string;
           locale?: Database["public"]["Enums"]["locale"];
+          medium?: string;
           slug?: string;
           story?: string;
           title?: string;
+          tools?: string;
         };
         Relationships: [
           {
@@ -81,13 +90,11 @@ export type Database = {
       };
       artworks: {
         Row: {
-          category: string | null;
           collection_id: string | null;
           created_at: string;
           dimensions: string | null;
           downloads_enabled: boolean;
           id: string;
-          medium: string | null;
           plate_no: number;
           published_at: string | null;
           ratio: Database["public"]["Enums"]["ratio"];
@@ -97,19 +104,16 @@ export type Database = {
           show_process: boolean;
           sort: number;
           status: Database["public"]["Enums"]["publish_status"];
-          tools: string | null;
           updated_at: string;
           year: number | null;
         };
         ComputedFields: never;
         Insert: {
-          category?: string | null;
           collection_id?: string | null;
           created_at?: string;
           dimensions?: string | null;
           downloads_enabled?: boolean;
           id?: string;
-          medium?: string | null;
           plate_no?: number;
           published_at?: string | null;
           ratio?: Database["public"]["Enums"]["ratio"];
@@ -119,18 +123,15 @@ export type Database = {
           show_process?: boolean;
           sort?: number;
           status?: Database["public"]["Enums"]["publish_status"];
-          tools?: string | null;
           updated_at?: string;
           year?: number | null;
         };
         Update: {
-          category?: string | null;
           collection_id?: string | null;
           created_at?: string;
           dimensions?: string | null;
           downloads_enabled?: boolean;
           id?: string;
-          medium?: string | null;
           plate_no?: number;
           published_at?: string | null;
           ratio?: Database["public"]["Enums"]["ratio"];
@@ -140,7 +141,6 @@ export type Database = {
           show_process?: boolean;
           sort?: number;
           status?: Database["public"]["Enums"]["publish_status"];
-          tools?: string | null;
           updated_at?: string;
           year?: number | null;
         };
@@ -305,6 +305,36 @@ export type Database = {
             columns: ["sketch_id"];
             isOneToOne: false;
             referencedRelation: "sketches";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      image_translations: {
+        Row: {
+          alt: string;
+          caption: string;
+          image_id: string;
+          locale: Database["public"]["Enums"]["locale"];
+        };
+        ComputedFields: never;
+        Insert: {
+          alt?: string;
+          caption?: string;
+          image_id: string;
+          locale: Database["public"]["Enums"]["locale"];
+        };
+        Update: {
+          alt?: string;
+          caption?: string;
+          image_id?: string;
+          locale?: Database["public"]["Enums"]["locale"];
+        };
+        Relationships: [
+          {
+            foreignKeyName: "image_translations_image_id_fkey";
+            columns: ["image_id"];
+            isOneToOne: false;
+            referencedRelation: "images";
             referencedColumns: ["id"];
           },
         ];

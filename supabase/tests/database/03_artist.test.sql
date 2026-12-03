@@ -1,6 +1,6 @@
 -- The artist (app_metadata.role = 'artist') can read drafts and write everything.
 begin;
-select plan(17);
+select plan(21);
 
 insert into public.artworks (id, plate_no, room, status) values
   ('f0000000-0000-4000-8000-0000000000a2', 9002, 'plum', 'draft');
@@ -36,6 +36,9 @@ select lives_ok(
     values ('f0000000-0000-4000-8000-0000000000a9', 'en', 'New', 'test-artist-new')$$,
   'inserts a translation'
 );
+update public.artwork_translations set category = 'Diseño', medium = 'Gouache', tools = 'Pinceles' where slug = 'test-artist-new';
+select is((select medium || '/' || category || '/' || tools from public.artwork_translations where slug = 'test-artist-new'), 'Gouache/Diseño/Pinceles', 'writes translated medium, category and tools');
+select throws_ok($$select medium from public.artworks$$, '42703', null, 'medium no longer lives on artworks');
 update public.artworks set status = 'published', sort = 5 where id = 'f0000000-0000-4000-8000-0000000000a9';
 select is((select sort from public.artworks where id = 'f0000000-0000-4000-8000-0000000000a9'), 5, 'updates an artwork');
 select isnt(
@@ -47,6 +50,14 @@ select throws_ok(
     values ('f0000000-0000-4000-8000-0000000000a2', 'en', 'Dup', 'test-artist-new')$$,
   '23505', null, 'slug is unique per locale'
 );
+select lives_ok(
+  $$with img as (
+      insert into public.images (artwork_id, kind) values ('f0000000-0000-4000-8000-0000000000a2', 'detail') returning id
+    )
+    insert into public.image_translations (image_id, locale, caption) select id, 'en', 'draft crop' from img$$,
+  'inserts an image translation for a draft artwork'
+);
+select is((select count(*)::int from public.image_translations where caption = 'draft crop'), 1, 'reads image translations of drafts');
 select throws_ok(
   $$insert into public.images (artwork_id, sketch_id, kind) values (null, null, 'main')$$,
   '23514', null, 'an image needs exactly one owner'

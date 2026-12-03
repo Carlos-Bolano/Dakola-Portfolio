@@ -1,12 +1,18 @@
 -- A signed-in user who is NOT the artist (no app_metadata.role, and a spoofed user_metadata role).
 begin;
-select plan(13);
+select plan(15);
 
 insert into public.artworks (id, plate_no, room, status) values
   ('f0000000-0000-4000-8000-0000000000a1', 9001, 'petrol', 'published'),
   ('f0000000-0000-4000-8000-0000000000a2', 9002, 'plum', 'draft');
 insert into public.artwork_translations (artwork_id, locale, title, slug) values
   ('f0000000-0000-4000-8000-0000000000a2', 'en', 'Draft', 'test-draft');
+insert into public.images (id, artwork_id, kind) values
+  ('f0000000-0000-4000-8000-0000000000b1', 'f0000000-0000-4000-8000-0000000000a1', 'detail'),
+  ('f0000000-0000-4000-8000-0000000000b2', 'f0000000-0000-4000-8000-0000000000a2', 'detail');
+insert into public.image_translations (image_id, locale, caption) values
+  ('f0000000-0000-4000-8000-0000000000b1', 'en', 'pub crop'),
+  ('f0000000-0000-4000-8000-0000000000b2', 'en', 'draft crop');
 insert into public.messages (name, email, message) values ('n', 'a@b.c', 'hi');
 insert into public.events (kind, session_hash) values ('view', 'h');
 
@@ -21,12 +27,17 @@ select is((select private.is_artist()), false, 'user_metadata role does not make
 select is((select count(*)::int from public.artworks where id = 'f0000000-0000-4000-8000-0000000000a1'), 1, 'reads published artwork');
 select is((select count(*)::int from public.artworks where id = 'f0000000-0000-4000-8000-0000000000a2'), 0, 'cannot read draft artwork');
 select is((select count(*)::int from public.artwork_translations where slug = 'test-draft'), 0, 'cannot read draft translations');
+select is((select count(*)::int from public.image_translations where caption in ('pub crop', 'draft crop')), 1, 'reads image translations of published artworks only');
 select is((select count(*)::int from public.messages), 0, 'cannot read messages');
 select is((select count(*)::int from public.events), 0, 'cannot read events');
 
 select throws_ok(
   $$insert into public.artworks (room) values ('petrol')$$,
   '42501', null, 'cannot insert artworks'
+);
+select throws_ok(
+  $$insert into public.image_translations (image_id, locale, caption) values ('f0000000-0000-4000-8000-0000000000b1', 'es', 'x')$$,
+  '42501', null, 'cannot insert image translations'
 );
 select throws_ok(
   $$insert into public.settings (id, artist_name) values (true, 'x') on conflict (id) do update set artist_name = 'hijacked'$$,

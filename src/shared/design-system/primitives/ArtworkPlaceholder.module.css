@@ -35,3 +35,11 @@
   text-transform: uppercase;
   clip-path: polygon(0 8%, 98% 0, 100% 90%, 2% 100%);
 }
+
+/* Artwork page hero: the design sets the tag at 16px and does not cut it. */
+.hero .tag {
+  left: 16px;
+  top: 16px;
+  max-width: calc(100% - 32px);
+  clip-path: none;
+}

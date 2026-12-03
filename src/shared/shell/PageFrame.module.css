@@ -16,6 +16,10 @@
   padding: clamp(24px, 5cqw, 72px) var(--gutter);
 }
 
+.flush {
+  padding: 0;
+}
+
 .main:focus {
   outline: none;
 }
