@@ -1,6 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { createSupabaseArtworkRepository } from "@/modules/artworks/infrastructure/supabase-artwork-repository";
 import { createSupabaseCollectionRepository } from "@/modules/collections/infrastructure/supabase-collection-repository";
+import { createSupabaseSketchRepository } from "@/modules/sketchbook/infrastructure/supabase-sketch-repository";
 import { createSupabaseSettingsRepository } from "@/modules/settings/infrastructure/supabase-settings-repository";
 import type { Locale } from "@/shared/i18n/locale";
 import { createPublicSupabase } from "@/shared/supabase/public";
@@ -51,4 +52,11 @@ export async function listPublishedCollections() {
   return createSupabaseCollectionRepository(
     createPublicSupabase(),
   ).listPublished();
+}
+
+export async function listPublishedSketches() {
+  "use cache";
+  cacheTag("sketches");
+  cacheLife("hours");
+  return createSupabaseSketchRepository(createPublicSupabase()).listPublished();
 }

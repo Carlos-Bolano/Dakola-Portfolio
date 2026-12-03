@@ -88,5 +88,42 @@
     "chapter": "Chapter {number}",
     "residents": "{count, plural, one {# resident} other {# residents}}",
     "moreWorlds": "More little worlds"
+  },
+  "Home": {
+    "welcome": "Welcome to my little world",
+    "heroTitle": "A field guide to the small residents who live at the edges of my pages.",
+    "heroBody": "Most of them wear hats. Some are shy. All of them were found by accident, usually in October, usually when I was supposed to be drawing something else.",
+    "shy": "this one is shy →",
+    "introEyebrow": "A little introduction",
+    "introFallback": "I'm Dakola. I paint quiet creatures on flat, stubborn colors — a frog in a bow tie, a ghost in overalls, a turtle who never takes off its goggles. This is where I keep track of them.",
+    "placesTitle": "Places they live",
+    "placesLabel": "Featured collections, swipe sideways",
+    "selectedTitle": "Selected little worlds",
+    "seeAll": "See every resident →",
+    "sketchbookTitle": "From the sketchbook",
+    "sketchbookBody": "Unfinished thoughts. Some will grow up to be residents. Some won't.",
+    "meetEyebrow": "Meet the artist",
+    "meetTitle": "The observer behind the notebook.",
+    "meetBody": "I work in gouache and patience. I like mist, lemons, and anyone who dresses up for no reason.",
+    "meetCta": "Meet Dakola →",
+    "portraitLabel": "Portrait · the artist, with hat",
+    "instagramLabel": "Dakola on Instagram",
+    "instagramFollow": "Follow the process →",
+    "ctaTitle": "Have a little world of your own?",
+    "ctaEditorial": "Editorial",
+    "ctaCharacter": "Character design",
+    "ctaCommissions": "Commissions",
+    "ctaCollaborations": "Collaborations",
+    "ctaButton": "Get in touch"
+  },
+  "Collections": {
+    "eyebrow": "Collections",
+    "title": "Chapters of a very small world.",
+    "intro": "Not categories — places. Each one has its own weather and its own color.",
+    "coverLabel": "Cover · {name}",
+    "sketchbookName": "Sketchbook",
+    "sketchbookDescription": "Unfinished thoughts, kept anyway.",
+    "pages": "{count, plural, one {# page} other {# pages}}",
+    "marginalia": "more places soon, the map is still wet"
   }
 }

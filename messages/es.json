@@ -88,5 +88,42 @@
     "chapter": "Capítulo {number}",
     "residents": "{count, plural, one {# residente} other {# residentes}}",
     "moreWorlds": "Más pequeños mundos"
+  },
+  "Home": {
+    "welcome": "Bienvenido a mi pequeño mundo",
+    "heroTitle": "Una guía de campo de los pequeños residentes que viven en las orillas de mis páginas.",
+    "heroBody": "Casi todos llevan sombrero. Algunos son tímidos. A todos los encontré por accidente, casi siempre en octubre, casi siempre cuando debía estar dibujando otra cosa.",
+    "shy": "este es tímido →",
+    "introEyebrow": "Una pequeña introducción",
+    "introFallback": "Soy Dakola. Pinto criaturas calladas sobre colores planos y tercos: una rana con moño, un fantasma en overol, una tortuga que nunca se quita las gafas. Aquí llevo la cuenta de todas.",
+    "placesTitle": "Lugares donde viven",
+    "placesLabel": "Colecciones destacadas, desliza hacia los lados",
+    "selectedTitle": "Pequeños mundos escogidos",
+    "seeAll": "Ver a todos los residentes →",
+    "sketchbookTitle": "Del cuaderno",
+    "sketchbookBody": "Ideas sin terminar. Algunas crecerán hasta ser residentes. Otras no.",
+    "meetEyebrow": "Conoce a la artista",
+    "meetTitle": "La que observa detrás del cuaderno.",
+    "meetBody": "Trabajo con gouache y paciencia. Me gustan la niebla, los limones y cualquiera que se arregle sin motivo.",
+    "meetCta": "Conoce a Dakola →",
+    "portraitLabel": "Retrato · la artista, con sombrero",
+    "instagramLabel": "Dakola en Instagram",
+    "instagramFollow": "Sigue el proceso →",
+    "ctaTitle": "¿Tienes un pequeño mundo propio?",
+    "ctaEditorial": "Editorial",
+    "ctaCharacter": "Diseño de personajes",
+    "ctaCommissions": "Encargos",
+    "ctaCollaborations": "Colaboraciones",
+    "ctaButton": "Escríbeme"
+  },
+  "Collections": {
+    "eyebrow": "Colecciones",
+    "title": "Capítulos de un mundo muy pequeño.",
+    "intro": "No son categorías: son lugares. Cada uno tiene su propio clima y su propio color.",
+    "coverLabel": "Portada · {name}",
+    "sketchbookName": "Cuaderno",
+    "sketchbookDescription": "Ideas sin terminar, guardadas de todos modos.",
+    "pages": "{count, plural, one {# página} other {# páginas}}",
+    "marginalia": "pronto más lugares, el mapa sigue húmedo"
   }
 }

@@ -9,7 +9,10 @@ import { staticHrefs } from "./route-alternates";
  */
 export function PageFallback({ route }: { route: RoutePath }) {
   return (
-    <PageFrame route={route} languageHrefs={staticHrefs("/collections")}>
+    <PageFrame
+      route={route}
+      languageHrefs={staticHrefs(route.includes("[") ? "/collections" : route)}
+    >
       <div className={styles.placeholder} aria-busy="true" />
     </PageFrame>
   );

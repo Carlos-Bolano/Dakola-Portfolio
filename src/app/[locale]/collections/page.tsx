@@ -1,8 +1,15 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { CollectionsIndexView } from "@/modules/collections/ui/CollectionsIndexView";
+import {
+  listPublishedArtworks,
+  listPublishedCollections,
+  listPublishedSketches,
+} from "@/shared/data/public-queries";
 import { buildAlternates } from "@/shared/i18n/alternates";
+import { DEFAULT_LOCALE, isLocale } from "@/shared/i18n/locale";
 import { requireLocale } from "@/shared/i18n/require-locale";
-import { PlaceholderPage } from "@/shared/shell/PlaceholderPage";
+import { PageFrame } from "@/shared/shell/PageFrame";
 import { staticHrefs } from "@/shared/shell/route-alternates";
 
 export async function generateMetadata({
@@ -16,6 +23,27 @@ export async function generateMetadata({
   };
 }
 
-export default function Page() {
-  return <PlaceholderPage route="/collections" titleKey="collections" />;
+export default async function Page() {
+  const rawLocale = await getLocale();
+  const locale = isLocale(rawLocale) ? rawLocale : DEFAULT_LOCALE;
+  const [collections, artworks, sketches] = await Promise.all([
+    listPublishedCollections(),
+    listPublishedArtworks(),
+    listPublishedSketches(),
+  ]);
+
+  return (
+    <PageFrame
+      route="/collections"
+      languageHrefs={staticHrefs("/collections")}
+      flush
+    >
+      <CollectionsIndexView
+        locale={locale}
+        collections={collections}
+        artworks={artworks}
+        sketchCount={sketches.length}
+      />
+    </PageFrame>
+  );
 }

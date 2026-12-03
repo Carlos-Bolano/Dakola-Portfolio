@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { instagramUrl, isNavActive, NAV_ITEMS } from "./nav";
+import { instagramHandle, instagramUrl, isNavActive, NAV_ITEMS } from "./nav";
 
 describe("NAV_ITEMS", () => {
   it("lists the four sections in design order", () => {
@@ -52,5 +52,23 @@ describe("instagramUrl", () => {
   it("returns null for blank values", () => {
     expect(instagramUrl(null)).toBeNull();
     expect(instagramUrl("  ")).toBeNull();
+  });
+});
+
+describe("instagramHandle", () => {
+  it("shows a handle with a single @", () => {
+    expect(instagramHandle("@DAKOLA__")).toBe("@DAKOLA__");
+    expect(instagramHandle("dakola__")).toBe("@dakola__");
+  });
+
+  it("extracts the handle from a profile URL", () => {
+    expect(instagramHandle("https://www.instagram.com/dakola__/")).toBe(
+      "@dakola__",
+    );
+  });
+
+  it("returns null for blank values", () => {
+    expect(instagramHandle(undefined)).toBeNull();
+    expect(instagramHandle(" ")).toBeNull();
   });
 });

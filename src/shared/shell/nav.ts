@@ -31,3 +31,16 @@ export function instagramUrl(value: string | null | undefined): string | null {
   if (/^https?:\/\//i.test(trimmed)) return trimmed;
   return `https://instagram.com/${trimmed.replace(/^@/, "")}`;
 }
+
+/** Display handle (`@name`) from a stored handle or profile URL. */
+export function instagramHandle(
+  value: string | null | undefined,
+): string | null {
+  const trimmed = value?.trim();
+  if (!trimmed) return null;
+  if (/^https?:\/\//i.test(trimmed)) {
+    const name = /instagram\.com\/([^/?#]+)/i.exec(trimmed)?.[1];
+    return name ? `@${name}` : null;
+  }
+  return `@${trimmed.replace(/^@/, "")}`;
+}

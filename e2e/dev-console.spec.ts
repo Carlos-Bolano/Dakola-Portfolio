@@ -51,6 +51,7 @@ test("client navigation across public routes logs no console errors", async ({
     "/es/cuaderno",
     "/es/sobre-mi",
     "/es/colecciones",
+    "/es",
     HATS.es,
     FROG.es,
     "/en",

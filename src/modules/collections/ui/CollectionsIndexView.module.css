@@ -1,0 +1,86 @@
+/* Values copied from the collections screen of "DAKOLA Site" (is.collections). */
+
+.page {
+  padding: clamp(24px, 5cqw, 72px) var(--gutter) clamp(72px, 10cqw, 112px);
+}
+
+.eyebrow {
+  margin: 0 0 24px;
+  font: 500 var(--text-caption) / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.title {
+  max-width: 18ch;
+  margin: 0 0 24px;
+  font: 300 clamp(34px, 5cqw, 68px) / 1.08 var(--font-display);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.intro {
+  max-width: 46ch;
+  margin: 0 0 clamp(72px, 10cqw, 160px);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list > li {
+  margin-bottom: clamp(72px, 10cqw, 160px);
+}
+
+/* Each chapter alternates sides; the cover width varies with its position. */
+.chapter {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 32px clamp(32px, 6cqw, 112px);
+  align-items: end;
+  text-decoration: none;
+}
+
+.cover {
+  order: var(--cover-order);
+  justify-self: var(--cover-justify);
+  width: var(--cover-width);
+}
+
+.text {
+  padding-bottom: 16px;
+}
+
+.number {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 12px;
+  font: 500 var(--text-caption) / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.name {
+  margin: 0 0 16px;
+  font: 400 clamp(30px, 4.4cqw, 56px) / 1.08 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.body {
+  max-width: 38ch;
+  margin: 0 0 16px;
+}
+
+.count {
+  margin: 0;
+  font: 500 var(--text-caption) / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.marginalia {
+  --text-marginalia: 26px;
+}
