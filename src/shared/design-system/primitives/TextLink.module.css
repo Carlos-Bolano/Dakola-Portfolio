@@ -1,7 +1,7 @@
 .link {
   position: relative;
   display: inline-block;
-  padding: 12px 2px;
+  padding: 14px 2px;
   text-decoration: none;
   text-transform: uppercase;
   letter-spacing: var(--tracking-meta);

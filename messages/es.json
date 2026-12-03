@@ -1,0 +1,48 @@
+{
+  "Brand": {
+    "homeLabel": "DAKOLA — Inicio"
+  },
+  "Nav": {
+    "label": "Principal",
+    "collections": "Colecciones",
+    "sketchbook": "Cuaderno",
+    "about": "Sobre mí",
+    "contact": "Contacto",
+    "instagram": "Instagram",
+    "skipToContent": "Saltar al contenido"
+  },
+  "Menu": {
+    "open": "Menú",
+    "close": "Cerrar",
+    "title": "Menú",
+    "ferns": "cuidado con los helechos ↑"
+  },
+  "Language": {
+    "label": "Language / Idioma",
+    "en": "EN",
+    "es": "ES"
+  },
+  "Footer": {
+    "tagline": "Ilustradora y narradora visual",
+    "instagram": "Instagram",
+    "email": "Correo",
+    "copyright": "© 2026 DAKOLA"
+  },
+  "Fallback": {
+    "note": "Esta historia aún no está traducida · la dejo en inglés por ahora"
+  },
+  "NotFound": {
+    "title": "Aquí no vive nadie.",
+    "body": "La página que buscabas se fue a pasear. Prueba con la puerta de entrada.",
+    "home": "← Volver al inicio"
+  },
+  "Pages": {
+    "home": "Inicio",
+    "collections": "Colecciones",
+    "sketchbook": "Cuaderno",
+    "about": "Sobre mí",
+    "contact": "Contacto",
+    "collection": "Colección",
+    "artwork": "Obra"
+  }
+}

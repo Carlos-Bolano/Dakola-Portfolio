@@ -1,0 +1,111 @@
+.open {
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 64px;
+  min-height: 48px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: 500 12px / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .open {
+    display: flex;
+  }
+}
+
+/* Full-screen sheet in base cream, whatever room the page is in. */
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 20px 24px;
+  border: 0;
+  background: var(--color-cream);
+  color: var(--color-ink);
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+}
+
+.dialog[open] {
+  display: flex;
+}
+
+.dialog::backdrop {
+  background: transparent;
+}
+
+.dialog :focus-visible {
+  outline-color: var(--color-ink);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font: italic 400 30px / 1 var(--font-display);
+  text-decoration: none;
+}
+
+.close {
+  min-width: 64px;
+  min-height: 48px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  text-align: right;
+  font: 500 12px / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.nav {
+  display: grid;
+  margin-top: 32px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  font: 400 36px / 1.1 var(--font-display);
+  text-decoration: none;
+}
+
+.hat {
+  color: var(--color-burnt-orange);
+}
+
+.language {
+  margin-top: 32px;
+  font-size: 14px;
+}
+
+.ferns {
+  width: max-content;
+  margin: auto 0 32px;
+  font: 500 24px / 1.2 var(--font-hand);
+  transform: rotate(-3deg);
+}

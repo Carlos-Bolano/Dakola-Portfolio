@@ -1,0 +1,21 @@
+.title {
+  margin: 0;
+  font: 300 var(--text-display) / 1.08 var(--font-display);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.meta {
+  margin: 0 0 24px;
+}
+
+.body {
+  display: grid;
+  gap: 24px;
+  max-width: 46ch;
+  margin-top: 32px;
+}
+
+.body p {
+  margin: 0;
+}

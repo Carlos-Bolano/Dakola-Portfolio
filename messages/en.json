@@ -1,0 +1,48 @@
+{
+  "Brand": {
+    "homeLabel": "DAKOLA — Home"
+  },
+  "Nav": {
+    "label": "Main",
+    "collections": "Collections",
+    "sketchbook": "Sketchbook",
+    "about": "About",
+    "contact": "Contact",
+    "instagram": "Instagram",
+    "skipToContent": "Skip to content"
+  },
+  "Menu": {
+    "open": "Menu",
+    "close": "Close",
+    "title": "Menu",
+    "ferns": "mind the ferns ↑"
+  },
+  "Language": {
+    "label": "Language / Idioma",
+    "en": "EN",
+    "es": "ES"
+  },
+  "Footer": {
+    "tagline": "Illustrator & Visual Storyteller",
+    "instagram": "Instagram",
+    "email": "Email",
+    "copyright": "© 2026 DAKOLA"
+  },
+  "Fallback": {
+    "note": "This story isn't translated yet · I'm leaving it in Spanish for now"
+  },
+  "NotFound": {
+    "title": "Nobody lives here.",
+    "body": "The page you were looking for wandered off. Try the front door.",
+    "home": "← Back home"
+  },
+  "Pages": {
+    "home": "Home",
+    "collections": "Collections",
+    "sketchbook": "Sketchbook",
+    "about": "About",
+    "contact": "Contact",
+    "collection": "Collection",
+    "artwork": "Artwork"
+  }
+}

@@ -1,0 +1,60 @@
+.footer {
+  position: relative;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 32px;
+  align-items: end;
+  padding: 72px var(--gutter) 48px;
+}
+
+.wordmark {
+  margin: 0 0 8px;
+  font: italic 400 30px / 1 var(--font-display);
+}
+
+.tagline {
+  margin: 0;
+  font-size: 15px;
+}
+
+.links {
+  display: grid;
+  font: 500 var(--text-caption) / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.link:hover,
+.link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.language {
+  margin-left: -8px;
+}
+
+.signature {
+  justify-self: end;
+  text-align: right;
+}
+
+.signature > span {
+  margin-bottom: 16px;
+}
+
+.copyright {
+  margin: 0;
+  font: 500 var(--text-caption) / 1.5 var(--font-mono);
+  letter-spacing: var(--tracking-meta);
+  text-transform: uppercase;
+}
